@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Rational sections and Pell conics},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+
+\title{\color{ink}\bfseries Rational sections and Pell conics\\[4pt]\large A cube minus a square and a fourth power}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed nonzero rational target we exclude degree-one coordinates
+in a rational parametrization. We then examine polynomial identities on
+a real Pell conic with the fourth-power coordinate as base. At positive
+integer targets a construction of this type with quadratic cube base
+can produce integer solutions in at most 60 residue classes modulo 448.
+This is a restriction on a method. The original existence question
+remains open. The last section identifies the part checked in Lean.
+\end{abstract}
+
+\section{No rational section over the fourth-power coordinate}
+\label{sec:nosection}
+
+\begin{theorem}\label{thm:nosection}
+Let \(n\) be any nonzero rational number. The elliptic curve
+\[
+ E_n:\quad Z^2=X^3-(t^4+n)
+\]
+over \(\mathbb Q(t)\) has only its point at infinity over that field.
+In particular there are no rational functions \(X(t),Z(t)\)
+parametrizing solutions with the fourth-power coordinate equal to \(t\).
+\end{theorem}
+
+\begin{proof}
+We will use complex curves to constrain the coefficients of a
+differential, and then descend the resulting algebraic identity.
+
+\paragraph{A three-dimensional space of differentials.}
+Let \(C\) be the smooth projective complex curve with function field
+given by \(w^6=t^4+n\). The polynomial in \(w\) is Eisenstein at any
+root of \(t^4+n\), since these roots are simple. In particular \(C\)
+is connected and the map to the \(t\)-line has degree six.
+An affine solution over \(\mathbb C(t)\) gives a map to the fixed
+smooth plane cubic
+\[
+ E_0:\quad v^2=u^3-1,\qquad (u,v)=(X/w^2,Z/w^3).
+\]
+The map extends across every pole by clearing denominators in
+projective coordinates locally and removing the common vanishing
+order. It cannot be constant. Indeed replacing \(w\) by \(\xi w\)
+for a primitive sixth root \(\xi\) replaces \((u,v)\) by
+\((\xi^{-2}u,\xi^{-3}v)\), an automorphism with no affine fixed point.
+
+The differential \(\omega=du/v\) is holomorphic and nonzero on \(E_0\).
+At a zero of \(v\) use \(du/v=2\,dv/(3u^2)\), and at infinity
+\(u,v\) have poles of orders two and three, respectively.
+Its pullback \(\theta\) is nonzero by nonconstancy in characteristic
+zero. Differentiating the coordinates gives
+\begin{equation}\label{eq:sectdiff}
+ \theta=h(t)\frac{dt}{w^5},\qquad
+ h(t)=\frac{(t^4+n)X'(t)-\tfrac43 t^3 X(t)}{Z(t)} .
+\end{equation}
+Here \(Z\) cannot vanish identically, since \(t^4+n\) is not a cube.
+At every finite branch point \(w\) is a local parameter and
+\(dt/w^5\) is regular and nonvanishing. The same holds at all other
+finite points since the projection is unramified there.
+Thus \(h\) has no finite pole. At infinity, writing
+\(a=-\operatorname{ord}(t)>0\) gives
+\(\operatorname{ord}(w)=-2a/3\) and
+\(\operatorname{ord}(dt)=-a-1\). In particular if \(\deg h\ge3\)
+then \(\theta\) has a pole, since its order is
+\(7a/3-1-a\deg h\). Consequently \(\deg h\le2\).
+
+\paragraph{Three independent pullbacks.}
+Let \(b\) be the real cube root of \(n\), let \(i^2=-1\), and put
+\(s=\sqrt3\). One affine solution over \(\mathbb C(t)\) is
+\((X,Z)=(b,it^2)\). For each \(\epsilon\in\{1,-1\}\) choose \(r_\epsilon\)
+with
+\[
+ r_\epsilon^4=\frac{1}{b(3-2\epsilon s)} .
+\]
+There are two further solutions given by
+\[
+ X=r_\epsilon^2 t^2+b,\qquad
+ Z=r_\epsilon^3 t^3+\epsilon s\, r_\epsilon b t.
+\]
+Indeed the \(t^6,t^2\) coefficients in \(X^3-Z^2\) cancel and the
+\(t^4\) coefficient is \(r_\epsilon^4 b(3-2\epsilon s)=1\).
+Formula \eqref{eq:sectdiff} gives, respectively,
+\[
+ h_0=\frac{4ib}{3}t,\qquad
+ h_\epsilon=\frac{2}{3r_\epsilon}t^2
+                +\epsilon\,\frac{2r_\epsilon b^2}{s}.
+\]
+The two even polynomials are independent, since proportionality
+would require \(r_+^2=-r_-^2\) and hence \(r_+^4=r_-^4\).
+Together with \(h_0\) they form a basis of the degree-at-most-two
+polynomials.
+
+\paragraph{The field of the coefficients.}
+Write \(K=\mathbb Q(\zeta_3)\) where \(\zeta_3\) is a primitive
+cube root of unity. For any affine solution over \(\mathbb C(t)\)
+we claim that
+\begin{equation}\label{eq:periodlinear}
+ h=c_0h_0+c_+h_++c_-h_-,\qquad c_0,c_+,c_-\in K.
+\end{equation}
+For clarity we give the period argument. The periods of \(\omega\)
+over closed paths on \(E_0\) span a vector space of dimension at most
+two over \(\mathbb Q\). This uses only that a smooth plane cubic has
+genus one and its first integral homology has rank two. Equivalently,
+the degree-two map \(u\) to the sphere is branched over three simple
+roots and infinity, so its Euler characteristic is \(2\cdot2-4=0\).
+Some period \(P\) is nonzero, since otherwise integration would give
+a globally defined holomorphic function with derivative \(\omega\)
+on the compact curve. The automorphism \((u,v)\mapsto(\zeta_3 u,v)\)
+multiplies \(\omega\) by \(\zeta_3\), so \(P,\zeta_3 P\) are independent
+over \(\mathbb Q\). Every period thus belongs to \(P K\).
+
+The three basis pullbacks on \(C\) have linearly independent period
+functionals over \(\mathbb C\). Otherwise a nonzero holomorphic
+linear combination would integrate to zero on every closed path,
+again giving a global holomorphic primitive on a compact connected
+curve. Choose three paths for which their period matrix is invertible.
+Each entry, and the period of any other pullback over each of the
+three paths, lies in \(P K\), by mapping the paths to \(E_0\).
+Divide through by \(P\) and solve the linear system over \(K\).
+This proves \eqref{eq:periodlinear} without any assertion about the
+algebraicity of the period \(P\) itself.
+
+\paragraph{Descent.}
+Suppose now that \(X,Z\in\mathbb Q(t)\). Then \(h\in\mathbb Q[t]\)
+by \eqref{eq:sectdiff}. Put \(F=\mathbb Q(i,s,b)\), which contains
+\(K=\mathbb Q(is)\). We show that an automorphism fixing \(F\)
+simultaneously negates \(r_+\) and \(r_-\). First
+\[
+ \frac{r_+^4}{r_-^4}
+ =\frac{3+2s}{3-2s}=-(2+s)^2
+ =\left(\frac{(1+i)(1+s)}2\right)^4 .
+\]
+All fourth roots of unity lie in \(F\), so \(r_+/r_-\in F\).
+
+Let \(v\) be an integer-normalized valuation of \(F\) at a prime above
+three. In \(\mathbb Q(i,s)\) the ramification index above three
+is two, since \(3\) is inert in \(\mathbb Q(i)\) and \(T^2-3\)
+is Eisenstein there. The extension \(F/\mathbb Q(i,s)\) is Galois
+of degree one or three, since the base contains the cube roots of
+unity. Consequently \(v(3)=2e\) and \(v(s)=e\) with \(e\) odd.
+We have \(v(3-2s)=e\), whereas \(v(b)\) is even because
+\(3v(b)=2e\,v_3(n)\). Hence \(v(r_+^4)\) is odd.
+Extending \(v\) with its original normalization gives \(v(r_+)\)
+of reduced denominator four. The powers \(1,r_+,r_+^2,r_+^3\)
+are linearly independent over \(F\), since their valuations have
+distinct fractional parts. Therefore the minimal polynomial is the
+quartic \(T^4-r_+^4\), and \(r_+\mapsto-r_+\) defines an
+\(F\)-automorphism of \(F(r_+)\). It also negates \(r_-\).
+
+Apply this automorphism to \eqref{eq:periodlinear}. The left side,
+the three coefficients and \(h_0\) are fixed, while \(h_+,h_-\)
+change sign. Independence gives \(c_+=c_-=0\). Finally
+\([K(b):K]\) is one or three, so \(i\notin K(b)\) since
+\([K(i):K]=2\). The automorphism of \(F=K(b,i)\) fixing \(K(b)\)
+and negating \(i\) now negates \(h_0\), forcing \(c_0=0\) as well.
+This contradicts \(\theta\ne0\).
+\end{proof}
+
+The conclusion excludes a rational section over \(t\). It leaves open
+individual rational or integral points on specialized fibers, and
+does not exclude solutions after a higher-degree change of base.
+
+\begin{theorem}\label{thm:others}
+Fix \(n\in\mathbb Q^\times\), and suppose
+\(y^3-z^2-x^4=n\) with \(x,y,z\in\mathbb Q(u)\).
+No nonconstant coordinate can have degree one as a rational function
+of \(u\). Moreover \(z\) cannot have degree two.
+\end{theorem}
+
+\begin{proof}
+A coordinate of degree one is itself a parameter. The case of \(x\)
+is Theorem~\ref{thm:nosection}. Taking \(y\) as parameter is impossible
+even over \(\mathbb R\), since \(y^3-n=x^4+z^2\) would have to hold
+for all sufficiently negative real \(y\) outside the poles.
+
+For the remaining assertions we show first that
+\[
+ Z^2=X^3-(t^2+n)
+\]
+has no affine point over \(\mathbb Q(t)\).
+Use \(w^6=t^2+n\) and the same map to \(E_0\) as in the previous
+proof. The pullback of \(\omega\) is now
+\[
+ h(t)\frac{dt}{w^5},\qquad
+ h(t)=\frac{(t^2+n)X'(t)-\tfrac23 t X(t)}{Z(t)} .
+\]
+As before, \(h\) is a nonzero polynomial. Above infinity, if
+\(\operatorname{ord}(t)=-a\) then \(\operatorname{ord}(w)=-a/3\),
+so the differential has order \(2a/3-1-a\deg h\). Thus \(h\)
+is constant. The affine solution \((b,it)\) over \(\mathbb C(t)\)
+has \(h=2ib/3\), with \(b^3=n\) as above. The same period argument,
+using one path on which this pullback has nonzero period, forces
+every \(h\) to be a multiple of \(2ib/3\) by an element of
+\(K=\mathbb Q(\zeta_3)\). The automorphism fixing \(K(b)\) and
+negating \(i\) excludes any nonzero rational \(h\).
+
+Now put \(t=z(u)\). If \(z\) is of degree one, the point
+\((X,Z)=(y,x^2)\) contradicts what we just proved. If \(z\) is of
+degree two, the extension \(\mathbb Q(u)/\mathbb Q(t)\) is quadratic.
+Write \(\sigma\) for its nontrivial automorphism. The point
+\(P=(y,x^2)\) on the displayed elliptic curve has trace \(P+\sigma P\)
+defined over \(\mathbb Q(t)\), so this trace is the point at infinity.
+Thus \(\sigma P=-P=(y,-x^2)\). If \(x=0\), then \(P\) already descends
+to an affine point over \(\mathbb Q(t)\). Otherwise
+\((\sigma(x)/x)^2=-1\) in the real rational function field
+\(\mathbb Q(u)\), which is impossible.
+\end{proof}
+
+\section{Quadratic solutions over a Pell conic}
+
+Let \(n>0\) be an integer. Write \(T\) for the fourth-power coordinate.
+A natural way to search for unbounded solutions at \(n\) is to find a
+polynomial identity on a conic \(R^2=D(T)\) and to iterate a Pell unit.
+Here \(D\in\mathbb Q[T]\) is a squarefree quadratic with positive
+nonsquare leading coefficient. Consider the identity
+\begin{equation}\label{conicid}
+  Y^3=Z^2+T^4+n
+\end{equation}
+in \(\mathbb Q[T,R]/(R^2-D(T))\). We allow \(Y,Z\) to be polynomials
+in \emph{both} coordinates. A polynomial of total degree at most two
+in \(T,R\) can for example include an \(RT\) term.
+
+\begin{theorem}\label{conic}
+Every such identity has \(Y\in\mathbb Q[T]\) of degree \(2,4,6\)
+or \(8\), and \(Z=R\,U(T)\) with a polynomial \(U\).
+If the total degree of the initial expression for \(Y\) is at most
+two, then \(Y=aT^2+c\), \(U\) and \(D\) are even polynomials, and
+the construction reduces to the centered quadratic Pell ansatz.
+In this last case, if the conic has a rational point at which
+\(T,Y\) are integers, then
+\[
+ n=v^3-s^2\quad(v,s\in\mathbb Z_{\ge0}),\quad
+ n\bmod64\in\{0,4,15,20,31,36,47,48,52,63\},\qquad n\not\equiv1\pmod7.
+\]
+\end{theorem}
+
+\subsection{First reduction}
+
+Take the point \(P=(Y,Z)\) on the elliptic curve over the quadratic
+extension of \(\mathbb Q(T)\) in \eqref{conicid}. Its trace under the
+involution \(R\mapsto-R\) is a rational point over \(\mathbb Q(T)\),
+so it is the identity by the preceding no-section result.
+Thus the conjugate is \(-P=(Y,-Z)\). Reducing polynomials to degree at
+most one in \(R\) now gives
+\[
+ Y\in\mathbb Q[T],\qquad Z=R\,U,\qquad
+ Y^3-f=D U^2,\qquad f=T^4+n .
+\]
+In particular \(U\ne0\). The leading coefficient of \(D\) is positive,
+so \(\deg Y=h\ge2\), \(3h=2+2\deg U\), and the leading coefficient of
+\(Y\) is positive and nonsquare. Differentiation gives
+\[
+ Y f'-3Y'f=U\big((3Y'U-2YU')D-YU D'\big).
+\]
+The left side is nonzero, since its leading term has a factor \(4-3h\).
+Consequently \((3h-2)/2\le h+3\), proving the degree assertion.
+Reduction modulo \(R^2-D\) never raises total degree, so in the
+low-degree case \(h=2\).
+
+\subsection{A small elliptic curve}
+
+We record the exact rational points required below:
+\begin{equation}\label{smallcurve}
+ E'\colon b^2=x^3+6x^2-3x,\qquad
+ E'(\mathbb Q)=\{O,(0,0),(-3,\pm6),(1,\pm2)\}.
+\end{equation}
+For completeness use the standard descent by a 2-isogeny
+\cite{DescentReference}, starting with \(E\colon b^2=x^3-3x^2+3x\)
+and its partner \(E'\). For a curve \(b^2=x^3+Ax^2+Bx\),
+the square classes in the descent image are represented by signed
+squarefree divisors \(d\) of \(B\), with the class \(B\) at \((0,0)\).
+The two image sizes multiply to \(4\cdot2^{\operatorname{rank}E(\mathbb Q)}\).
+On \(E\) the image is \(\{1,3\}\), since \(x\) cannot be negative.
+On \(E'\) it contains \(1,-3\), so excluding \(-1\) suffices.
+This class would give
+\[
+ w^2=-r^4+6r^2s^2+3s^4,\qquad \gcd(r,s)=1 .
+\]
+Modulo 3 it forces \(3\mid r,w\), and then modulo 9 it forces \(3\mid s\),
+a contradiction. Thus both curves have rank zero. The good reductions
+of \(E'\) at 5 and 7 have respectively 6 and 12 points by counting.
+Injectivity of prime-to-residue-characteristic torsion under good
+reduction bounds the torsion order by 6. The six displayed points
+give equality.
+
+\subsection{The two tangencies}
+
+Write \(Y=aT^2+bT+c\), so \(a>0\) is nonsquare, and \(\deg U=2\).
+At each root \(x_i\) of \(U\), put \(y_i=Y(x_i)\). Then
+\[
+ y_i^3=x_i^4+n,\qquad 3y_i^2Y'(x_i)=4x_i^3 .
+\]
+In particular \(y_i\ne0\). A repeated root would be rational
+and would give contact of order at least four with
+\(g(x)=(x^4+n)^{1/3}\). Direct differentiation gives
+\[
+ g'''(x)=\frac{8x(27n^2-54nx^4-x^8)}
+                   {27(x^4+n)^{8/3}}.
+\]
+At zero, \(g''(0)=0\) is incompatible with \(Y''=2a>0\).
+At any other rational argument \(g'''\) cannot vanish since
+\(x^4/n\) would solve \(u^2+54u-27=0\) with nonsquare discriminant.
+Hence the roots are distinct.
+
+Because \(Y\) is quadratic its secant slope is the average of the two
+tangent slopes:
+\begin{equation}\label{secant}
+ \frac{y_1-y_2}{x_1-x_2}=
+ \frac23\left(\frac{x_1^3}{y_1^2}+\frac{x_2^3}{y_2^2}\right).
+\end{equation}
+If \(x_1+x_2=0\) and \(y_1=y_2\), we have the required symmetry.
+If \(x_1+x_2=0\) but \(y_1\ne y_2\), the common cube \(x_1^4+n\)
+and \eqref{secant} give \(x_1^4=3n\). The two distinct values \(y_i\)
+are conjugate nonreal cube roots of \(4n\), so the quadratic field is
+\(\mathbb Q(\sqrt{-3})\). Write \(x_1=k\sqrt{-3}\), \(k\in\mathbb Q\),
+and \(b_0=(4n)^{1/3}\in\mathbb Q_{>0}\) (the negative of the trace).
+Tangency gives \(x_1Y'(x_1)=y_1\), so \(a x_1^2=c\) and
+\(4c=-b_0\). Hence \(a=b_0/(12k^2)\).
+Since \(b_0^3=12k^4\), this equals \((k/b_0)^2\),
+contrary to nonsquareness.
+
+Suppose now that \(x_1+x_2\ne0\). Write
+\(x_{1,2}=\alpha(1\pm t)\), with \(\alpha\in\mathbb Q^\times\),
+\(d=t^2\in\mathbb Q^\times\). If \(y_1=-y_2\), subtraction of
+the two cube identities gives \(y_1^3=4\alpha^4t(1+d)\),
+while \eqref{secant} gives \(3y_1^3=4\alpha^4t(1+3d)\),
+an impossibility. If \(y_1=y_2\), then both the cubes and fourth
+powers of the \(x_i\) agree by \eqref{secant}, again impossible.
+Thus \(y_{1,2}=\beta(1\pm rt)\), with
+\(\beta,r\in\mathbb Q^\times\) by symmetry.
+Put \(T_0=\alpha^4/\beta^3\). Subtraction and \eqref{secant} give
+\[
+ r(3+r^2d)=4T_0(1+d),\qquad
+ 3r(1-r^2d)^2=4T_0\big((1+3d)(1+r^2d)-2rd(3+d)\big).
+\]
+Eliminating \(T_0\) by cross multiplication and cancelling nonzero
+factors gives
+\[
+ r^3 d^2+(r^4+3r^3-9r^2+3r)d-5r^2+9r-3=0 .
+\]
+Its discriminant is \(r^2(r-1)^3(r+3)(r^2+6r-3)\).
+At \(r=1\) we would have \(d=1\) and one \(y_i=0\).
+Otherwise \((r-1)(r+3)(r^2+6r-3)\) is a rational square, say \(s^2\).
+Then \(x=1+4/(r-1),\ b'=2s/(r-1)^2\) satisfy \eqref{smallcurve}.
+Only \(x=0\) is possible since \(r\ne0\) is finite. Thus
+\(r=-3,\ d=-5/3,\ T_0=-27/2\). Comparing the two derivative
+conditions yields \(a\alpha^2/\beta=3/2\) (substitute
+\(Y'(\alpha(1+t))=\beta(r+2a\alpha^2 t/\beta)/\alpha\)).
+But \(T_0<0\) implies \(\beta<0\), contrary to \(a>0\).
+
+\subsection{Return to the integer problem}
+
+We are left with opposite roots and \(b=0\). Write \(U=k(T^2-\delta)\).
+Then \(D\) is even by \(DU^2=Y^3-f\), and comparison of leading terms
+gives \(k^2\operatorname{lc}(D)=a^3\). Put \(w=kR/a\). We have
+\[
+ w^2=aT^2+K,\quad
+ Y=w^2+(c-K),\quad T^2=(w^2-K)/a,\quad
+ Z=w(w^2-K-a\delta)
+\]
+with \(K\in\mathbb Q\). These are identities, and \(w\) is rational at
+a rational point. Clearing denominators as described below gives the
+quadratic Pell obstruction, proving the stated necessary conditions.
+This does not assert that every surviving residue occurs.
+
+\section{The integer obstruction checked in Lean}
+
+Consider rational polynomials
+\[
+ Y(w)=w^2+A,\qquad Z(w)=w^3+Bw^2+Cw+D_0,\qquad
+ P(w)=cw^2+ew+f
+\]
+satisfying \(Y^3=Z^2+P^2+n\), with \(n\) a positive integer.
+Suppose that at some rational \(w_0\) we have \(P(w_0)=X^2\) and
+\(Y(w_0)=Y_0\), where \(X,Y_0\) are nonnegative integers.
+The preceding conic construction satisfies these conditions with
+\(P=T^2\) and \(X=|T|\). Indeed \(Y_0\) is positive at a rational point
+by the equation. There is no need to assume \(Z(w_0)\) integral.
+
+Choose a positive integer \(d\) divisible by the denominators of
+all coefficients and of \(w_0\). Replace \(Y,Z,P\) by
+\(d^2Y(w/d),d^3Z(w/d),d^3P(w/d)\) respectively.
+These are integral polynomials of the same shape, with target
+\(nd^6\), and the parameter \(dw_0\) now gives \(d^3X^2,d^2Y_0\)
+as the sampled values of \(P,Y\).
+This reduction from rational input is on paper. From here on the
+hypotheses are those of \texttt{ViaPell} in \texttt{A266004Barrier.lean}.
+
+Reusing letters for the new coefficients, comparison forces
+\(B=e=D_0=0\). In fact \(B=0,D_0=-ce,e(f-cC)=0\),
+and if \(e\ne0\), substitution would give
+\(e^2=3(A-C)^2\). Put \(V=A-C\), \(S=f-cC\). Then
+\[
+ A+2V=c^2,\qquad 2cS=3V^2,\qquad V^3=S^2+nd^6.
+\]
+Consequently \(v=V/d^2,\ s'=S/d^3\) satisfy
+\[
+ v^3=(s')^2+n,\qquad 2s'X^2+v^3+2n=3v^2Y_0.
+\]
+Eliminating \(s'\) gives a monic sextic in \(v\),
+\[
+ (v^3-3v^2Y_0+2n)^2-4X^4(v^3-n)=0 .
+\]
+Hence \(v\) is an integer, as is \(s'\), and \(v>0\).
+Writing \(s=|s'|\), the identity \((dw_0)^2+c^2=d^2(Y_0+2v)\)
+also gives
+\[
+ m^2+9v^4=4s^2(Y_0+2v),\qquad m=|2s w_0|\in\mathbb Z,
+\]
+because a rational number whose square is integral is itself an integer.
+The two files \texttt{A266004Rigidity.lean} and \texttt{A266004Descent.lean}
+prove these relations with all denominators cleared.
+We can now reduce the three equalities modulo small powers of two and
+modulo seven. The computation in \texttt{A266004Residues.lean} gives
+\[
+ n\equiv4,15\pmod{16}\quad\text{or}\quad n\equiv0,48\pmod{64},
+ \qquad\text{and in all cases}\quad n\not\equiv1\pmod7 .
+\]
+The resulting list has length 60 modulo 448. No sufficiency
+is asserted.
+
+For a concrete distinction, let \(u\) be any odd positive integer. The
+identity
+\[
+ (4u^6+1)^3=1^4+(8u^9+3u^3)^2+3u^6
+\]
+gives a solution. No solution with fourth-power coordinate zero exists
+by \texttt{A266004NoMordell.lean}. Thus the smallest fourth-power base
+is exactly one, and this entire infinite family is missed by the
+quadratic construction.
+
+\begin{thebibliography}{9}
+\bibitem{DescentReference} A. Dujella,
+\href{https://web.math.pmf.unizg.hr/~duje/pdf/section15-5.pdf}{Rank of elliptic curves},
+\S15.5, equation~(15.31) and the descent algorithm.
+\end{thebibliography}
+\end{document}

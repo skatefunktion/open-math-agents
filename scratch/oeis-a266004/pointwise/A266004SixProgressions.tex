@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Six progressions and rational points},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Six progressions and rational points\\[4pt]\large A cube minus a square and a fourth power}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An explicit polynomial identity gives integer solutions on six arithmetic
+progressions. We classify exactly when rational parameters in this family
+yield integral triples. For each positive integer \(n\) we also obtain
+unbounded rational solutions supported on six denominator primes and
+prove real density when denominator primes are unrestricted. A separate
+construction gives squarefree multipliers with at most two prime factors.
+These are partial results for \(y^3-z^2-x^4=n\). The universal integral
+statement remains open. The paper identifies which steps are verified
+in Lean.
+\end{abstract}
+
+\section{The identity}
+Set
+\[
+ D=2\cdot11\cdot1069=23518,\qquad
+ M=2^4 3^4 7^2 17^9=7530804509065488,\qquad K=MD^{12}.
+\]
+The following recipe gives the coefficients without listing large integers.
+Take
+\[
+ \theta=\tfrac{133}{22},\quad \lambda=(1+\theta^2)^{-1}=\tfrac{484}{18173},
+ \quad P=-17178,\quad b=1713558,
+\]
+\[
+ a=-\tfrac{251}{818},\quad R=\tfrac{2640}{3709},\quad s=\tfrac{249077}{669124}.
+\]
+Write \(x_0(u)=u^3+aPu+b\) and
+\(y_0(u)=u^4+Pu^2+Rbu+sP^2\). Let \(z_0(u)\) be the unique monic
+sextic obtained by matching the coefficients of degrees \(12\) down to
+\(6\) in the equation
+\[
+ z_0^2=\frac{y_0^3-\lambda x_0^4}{1-\lambda}
+       +\text{terms of degree at most five}.
+\]
+Existence and uniqueness follow successively, since the next unknown
+coefficient enters with multiplier two. Define
+\[
+ c=(22\cdot18173)^2,\qquad d=22^2\cdot18173^3,\qquad e=\theta c^2
+\]
+and homogenize the translated polynomials by setting
+\[
+ X(T,V)=cV^3x_0(T/V-32),\quad Y(T,V)=dV^4y_0(T/V-32),
+ \quad Z(T,V)=eV^6z_0(T/V-32).
+\]
+Here and below the expressions denote polynomials, including at \(V=0\).
+Their coefficients are integers. Direct expansion gives
+\begin{equation}\label{identity}
+ Y(T,V)^3-X(T,V)^4-Z(T,V)^2=K T V^{11}.
+\end{equation}
+The expanded forms and a formal verification of this equation appear
+in \texttt{A266004Universal.lean}. The companion script
+\texttt{verify\_universal.py} uses exact rational arithmetic to reconstruct
+the coefficients by this recipe, compare them with the Lean source and
+verify the finite computations below.
+
+For a prescribed \(n\in\Z\) one may take \(V=1\), \(T=n/K\)
+for rational coordinates. For \(n>0\), taking positive rational \(V\)
+sufficiently small and \(T=n/(K V^{11})\) gives positive rational
+coordinates, since all three leading coefficients are positive.
+The fixed target then has unbounded \(X\).
+Taking \(T=m,\ V=1\) represents every positive multiple \(Km\)
+in integers, with absolute values allowed for \(X,Z\).
+
+\paragraph{How the constants were found.}
+The search imposed the vanishing of degrees \(5,4,3,2\) in
+\(y_0^3-\lambda x_0^4-(1-\lambda)z_0^2\). Weight homogeneity allows
+the calculation with \(P=1\) and \(b^2\) replaced by \(H=b^2/P^3\),
+after removing the factor \(b\) in the odd coefficients.
+Generically the degree-five and degree-three equations solve successively
+for \(s\) and \(H\). Elimination of \(a\) between the two remaining
+equations gives a resultant with factors of degrees seven and twenty-one
+in \(R\), as well as exceptional factors. Testing rational \(\theta\)
+by modular root conditions and then by exact rational roots recovered
+the above \(\theta,R\) on the degree-twenty-one factor. Substitution
+gives the above \(a,s\) and \(H=-1664558401/2873553018\).
+The shift by \(32\) removes the constant term of the linear remainder.
+This search motivated the recipe. The proof of \eqref{identity}
+requires only polynomial expansion, with no assumption of exhaustiveness.
+
+\section{Which rational arguments give integers?}
+
+\begin{theorem}
+Let \(T,V\in\Q\). The three values \(X(T,V),Y(T,V),Z(T,V)\)
+are all integers if and only if
+\[
+ T=u+rv/D,\qquad V=v/D,\qquad
+ u,v\in\Z,\qquad
+ r\in\mathcal R=\{887,7273,7971,15825,15853,22937\}.
+\]
+In particular the targets arising from this family with integral
+coordinates are precisely
+\begin{equation}\label{targets}
+ M(Du+rv)v^{11}\qquad (u,v\in\Z,\ r\in\mathcal R).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(p\) divide the least common denominator of \(T,V\), and
+let \(j\ge1\) be its exponent there. Write \(t=p^jT,\ v=p^jV\)
+temporarily, so both are \(p\)-integral and at least one is a unit.
+Integrality of the three coordinates requires divisibility of
+\(X(t,v),Y(t,v),Z(t,v)\) by \(p^{3j},p^{4j},p^{6j}\), respectively.
+
+We first show that \(t,v\) are both units. If just one were a unit,
+reduction modulo \(p\) would force the three pure coefficients at
+that end to vanish. The gcd of the three leading coefficients,
+and also that of the three trailing coefficients, is
+\((2\cdot11\cdot17\cdot1069)^2\).
+For \(p=11,17,1069\) all coefficients of \(X\) are divisible by
+\(p^2\), and both pure coefficients have valuation exactly two.
+For \(p=2\) the analogous statement holds for \(Y\).
+Reducing the indicated form after division by \(p^2\) contradicts
+the required divisibility. This proves the assertion.
+
+By \eqref{identity}, \(12j\le v_p(K)\). Hence \(p=2,11\) or \(1069\)
+and \(j=1\). In particular \(T'=DT,\ V'=DV\) are integers. If a
+prime \(p\mid D\) does not occur in the denominator, both \(T',V'\)
+are zero modulo \(p\). Otherwise they are units. In the latter case
+put \(w=T'/V'\bmod p\). At \(2\) one has \(w=1\). At \(11\)
+and \(1069\) reduction of the relevant divided form gives
+\begin{align*}
+ \frac{Y(w,1)}{11^2}&\equiv 4(w-2)^2(w-7)^2 \pmod {11},\\
+ \frac{X(w,1)}{1069^2}&\equiv
+ 906(w-488)(w-859)(w-887)\pmod {1069}.
+\end{align*}
+Here the division applies to the coefficients before reduction.
+The required divisibility forces \(w\) to be a root. The Chinese
+remainder theorem now gives \(T'\equiv r V'\bmod D\) for one of
+the six \(r\) displayed above. This proves necessity.
+
+For sufficiency substitute the displayed expressions for \(T,V\).
+The coefficient of \(u^i v^{h-i}\) in any transformed form
+\(\sum_{j=0}^h c_j T^jV^{h-j}\) is
+\[
+ D^{i-h}\sum_{j=i}^{h} c_j\binom ji r^{j-i}.
+\]
+For each of the six \(r\) these coefficients are all positive integers.
+This finite calculation is checked in the companion script by the
+displayed formula. For all six residues the resulting identities over the naturals
+are also verified in \texttt{A266004Progressions.lean}. Substitution into \eqref{identity} gives
+\eqref{targets}.
+\end{proof}
+
+Taking \(v=1\) gives positive witnesses for every \(u\ge0\) on all
+six progressions \(MDu+Mr\). The first is
+\[
+ 177109460444202146784 u + 6679823599541087856.
+\]
+Moreover the gcd of all positive targets from integral triples in
+this family is exactly \(M\), since \(\gcd(887,D)=1\).
+The restriction to multiples of \(M\) is a property of this
+parametrization. It does not apply to arbitrary solutions of
+\(y^3-z^2-x^4=n\).
+
+\section{Optimality of the two constants within this family}
+
+Although \(M\) is the gcd, it is natural to ask how small a single
+multiplier can work for \emph{every} positive target. In the binary
+family of \eqref{identity}, the answer is exactly \(K\).
+
+\begin{theorem}
+Let \(L\) be a positive integer. There exist rational parameters
+giving an integral triple with target \(Ln\) for every positive
+integer \(n\), with parameters allowed to depend on \(n\), if and
+only if \(K\mid L\).
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from \eqref{identity} with \(T=Ln/K,\ V=1\).
+Conversely \(M\mid L\) by taking \(n=1\) in \eqref{targets}.
+For any prime \(p\mid D\), every nonzero value
+\((Du+rv)v^{11}\) has \(p\)-adic valuation zero or at least twelve.
+Indeed all \(r\in\mathcal R\) are units modulo \(p\). If \(p\nmid v\)
+then neither factor is divisible by \(p\), while if \(p\mid v\)
+then both \(Du+rv\) and \(v\) are divisible by \(p\).
+Taking \(n=1\) excludes valuations one through eleven for \(L/M\),
+and taking \(n=p\) excludes valuation zero. Since \(D\) is squarefree,
+\(D^{12}\mid L/M\). This proves \(K\mid L\).
+\end{proof}
+
+As a consequence the least positive integer \(S\) for which
+\(S^{12}n\) is attainable for every positive integer \(n\) is
+\[
+ S=2^2\cdot3\cdot7\cdot11\cdot17\cdot1069=16791852,
+\]
+by rounding each prime exponent of \(K\) up to a multiple of twelve.
+Equivalently, this is the least common scale for rational witnesses
+from these forms with \(S^3 X,S^4 Y,S^6 Z\) integral. This equivalence
+uses homogeneity under \((T,V)\mapsto(ST,SV)\). The conclusion pertains
+only to \eqref{identity}, leaving arbitrary integral solutions unrestricted.
+
+\section{Rational points at every positive integer}
+
+For clarity on denominators, write \(S=16791852\) and
+\(H=S^{12}/K=2330972593661198592\).
+When \(n,d\) are positive integers, take
+\(T=Hnd^{12}, V=1\) in \eqref{identity}. This gives integral coordinates
+at \(n(Sd)^{12}\). Division by \((Sd)^3,(Sd)^4,(Sd)^6\), respectively,
+gives a rational point at \(n\). All coordinates are positive, as seen
+by translating \(T\) by 512 and expanding in \(T-512\).
+The fourth-power numerator is \(8\bmod16\).
+Choosing \(d\) to run over powers of two gives an unbounded fourth-power
+base and unbounded reduced denominators using only the six primes
+dividing \(S\). The cleared statements and the growth of the base are
+verified in \texttt{A266004Rational.lean}.
+
+\begin{theorem}
+For any nonnegative integer \(k\), every positive multiple of
+\((S\,2^k)^{12}\) has at least \(k+1\) positive integral
+representations with distinct fourth-power bases.
+\end{theorem}
+\begin{proof}
+For a target \(n(S\,2^k)^{12}\), use the preceding construction
+at \(d=2^{k-i}\) for each \(0\le i\le k\). Multiply the coordinates
+of this integral triple by \(2^{3i},2^{4i},2^{6i}\), respectively.
+The new target is the required one. The exact exponent of two in
+the fourth-power coordinate is \(3+3i\), so the bases are distinct.
+This is formalized in \texttt{A266004Multiplicity.lean}.
+\end{proof}
+
+\begin{theorem}\label{real}
+For each positive integer \(n\), the rational points are dense in the real
+surface
+\[
+ \mathcal S_n\colon y^3=x^4+z^2+n .
+\]
+This assertion does not restrict the primes in the denominators.
+\end{theorem}
+
+\begin{proof}
+We use the elementary group law on two elliptic curves. The only
+arithmetic input on torsion we need is injectivity on prime-to-\(p\)
+torsion under good reduction \cite[Chapter VII]{Silverman}.
+The real identity component is a circle group, since it is a compact
+connected one-dimensional Lie group. A nontorsion point in that component
+has dense multiples.
+
+\paragraph{Varying \(y,z\) with \(x\) fixed.}
+For rational \(B>0\), let \(E_B\colon z^2=y^3-B\). For any sufficiently
+large prime \(p\equiv2\bmod3\) the reduced curve has \(p+1\) points by
+bijectivity of cubing. Thus the order of any rational torsion point
+divides six. Indeed, by Dirichlet's theorem, for any prime \(\ell>3\)
+one can also impose \(p\equiv1\bmod\ell\) to exclude \(\ell\)-torsion.
+For the two remaining primes take \(p\equiv5\bmod36\), which bounds the
+2-part and 3-part by two and three. A point of order two has \(z=0\),
+and a point of order three must have \(y^3=4B\) by the doubling formula
+(the other possibility \(y=0\) is not real). Order six would require
+both \(B\) and \(4B\) to be rational cubes, an impossibility.
+Consequently a rational point with \(y^3>4B\) has infinite order.
+Since \(E_B(\mathbb R)\) is connected, its multiples are dense.
+
+Apply this with \(B=x^4+n\) at one of the rational points above,
+taking \(d\) large. The leading coefficients of the forms show that
+\[
+ \lim_{d\to\infty}\frac{y^3}{x^4+n}=\frac{18173}{484}>4 ,
+\]
+since \(x\to\infty\). Fix such an \(x=x_0>0\).
+By taking multiples we therefore have rational points at this same
+\(x_0\) with \(z>0\) and arbitrarily large \(y\).
+
+\paragraph{Varying \(x,z\) with \(y\) fixed.}
+Let \(A=y^3-n>0\). A point \(x,z>0\) gives the point
+\((a,b)=(-x^2,xz)\) on
+\[
+ E'\colon b^2=a^3-Aa .
+\]
+For large primes \(p\equiv3\bmod4\), pairing \(a,-a\) gives \(p+1\)
+points on reduction. Thus rational torsion has order dividing four,
+by imposing \(p\equiv1\bmod\ell\) for odd primes \(\ell\) and
+\(p\equiv3\bmod8\) for the 2-part, as above.
+Our point \(P\) has \(b\ne0\). If it had order four, doubling would give
+a positive first coordinate
+\[
+ \frac{(a^2+A)^2}{4b^2}=r,\qquad r=\sqrt A\in\mathbb Q .
+\]
+Rearrangement gives \((a^2-2ra-r^2)^2=0\), impossible for rational
+\(a,r\) with \(r>0\). Thus \(P\) has infinite order.
+
+For all its positive odd multiples the first coordinate is the negative
+of a rational square. In fact, the product of the three first coordinates
+on a secant or tangent is the square of its intercept. Applying this
+to \(jP,P,-(j+1)P\) proves by induction that the first coordinate of
+\(jP\) has square class \((-1)^j\). No nonzero multiple has zero
+first or second coordinate. Now \(P\) lies on the bounded component
+\(-\sqrt A\le a\le0\), and \(2P\) generates a dense subgroup of the
+identity component. Thus the odd multiples are dense on the bounded
+component. Setting \(x=\sqrt{-a}, z=b/x\) at these points gives rational
+points with \(x\) dense in \([0,A^{1/4}]\).
+
+\paragraph{Returning to the first family.}
+For any desired real point \((x_*,y_*,z_*)\), choose the intermediate
+rational \(y\) so large that
+\(y^3>4((|x_*|+1)^4+n)\).
+At this \(y\) we obtain rational \(x\) arbitrarily near \(x_*\),
+allowing a sign change. For these \(x\) the first argument applies
+again, so rational \(z\) can be made arbitrarily close to \(z_*\).
+Continuity of \((x^4+z^2+n)^{1/3}\) proves the claim.
+\end{proof}
+
+\subsection{Why real approximation does not clear these denominators}
+Suppose \(p=2\) or \(p\equiv3\bmod4\), and write \(v=v_p\).
+If \(v(y)<0\) at a rational point of \(\mathcal S_n\), a move at fixed
+\(y\), or replacement by a nonzero integral multiple on the elliptic
+curve at fixed \(x\) whenever the result is affine, cannot increase
+\(v(y)\).
+
+For the fixed-\(y\) move this is immediate. For the other move use
+\[
+ v(x^4+z^2)=\min(4v(x),2v(z))+\delta
+\]
+with \(\delta=0\) except that \(\delta=1\) at a tie for \(p=2\).
+This follows by reduction of units modulo \(p\), or modulo four for
+\(p=2\). If the minimum is \(4v(x)\), any point at this \(x\) has
+\(3v(y')\le4v(x)+1<0\), which implies \(v(y')\le v(y)\) by integrality
+of the valuation. Otherwise \(3v(y)=2v(z)=-6e\) with \(e>0\).
+Scale the vertical curve by replacing \(y,z\) with
+\(p^{2e}y,p^{3e}z\). The scaled integral equation reduces to
+\(Z^2=Y^3\), and the point reduces to a nonsingular point with unit
+coordinates. Points with nonsingular reduction form a subgroup
+\cite[Chapter VII]{Silverman}. Each affine multiple thus has scaled
+first coordinate a unit or of negative valuation, as the only finite
+point with zero first coordinate on the reduction is singular.
+This proves the assertion.
+
+In particular the local necessity argument for \eqref{targets} shows
+that at \(p=2,3,7\), if \(v_p(n)<v_p(M)\), the binary construction
+cannot give a triple integral at \(p\). Then \(v_p(y)<0\), by the
+same valuation formula. The operations in the density proof cannot
+reach an integral triple from such a seed. This does not impose any
+condition on unrelated solutions.
+
+\section{Two prime factors suffice for a square multiplier}
+
+We give a separate result about integer points using Iwaniec's
+quadratic almost-prime theorem \cite{Iwaniec}. Write \(\Omega(m)\)
+for the number of prime factors counted with multiplicity.
+\begin{theorem}
+For every positive integer \(n\) and every finite set of primes \(F\),
+there exist infinitely many positive squarefree \(m\) with
+\(\Omega(m)\le2\), divisible by no prime of \(F\), for which
+\[
+ y^3=x^4+z^2+nm^2,\qquad
+ \gcd(x,y)=\gcd(y,z)=\gcd(m,nxyz)=1
+\]
+with \(x,y,z\) positive integers.
+\end{theorem}
+
+\begin{proof}
+Put \(C=4n+1\), \(L=48n^2-24n-1\) and
+\[
+ x=8nt,\quad y=C^2t^2+n,\quad z=t(C^3t^2+n(1-12n)),\quad m=Lt^2-n.
+\]
+For \(t>0\) coprime to \(n\) and of opposite parity, these give
+positive integers and the stated equation with
+\(\gcd(x,y)=\gcd(y,z)=\gcd(m,nx)=1\), as checked in
+\texttt{A266004PrimitiveAll.lean}. In particular \(m\) is odd.
+A prime dividing both \(m\) and \(yz\) must divide
+\[
+ J=(C^2+L)(C^3+(1-12n)L)
+\]
+by reducing the formulas using \(Lt^2\equiv n\) and
+\(\gcd(m,nt)=1\). Here \(C^2+L=16n(4n-1)\), and
+\(C^3+(1-12n)L=128n^2(3-4n)\ne0\) for \(n\ge1\).
+
+Use the Chinese remainder theorem to take \(t=t_0+qj\), with
+\(0<t_0\le q\), where \(q\) is the product of all primes dividing
+\(2nJ\) and all primes of \(F\), each taken once. Impose
+\(t_0\equiv1\) at primes dividing \(n\) and \(t_0\equiv0\) at the
+others. Then \(m\) is coprime to \(q\) since \(L\equiv-1\bmod n\).
+All the desired coprimalities follow.
+
+The polynomial \(G(j)=L(t_0+qj)^2-n\) has positive leading coefficient,
+odd constant term and content one. A prime dividing its content would
+divide \(Lq\), impossible by the preceding coprimality and
+\(\gcd(L,n)=1\). It is irreducible since \(n/L\) is not a rational
+square, as \(L\equiv7\bmod8\) and \(\gcd(n,L)=1\).
+By Iwaniec's theorem there are \(\gg_{n,F} W/\log W\) positive
+\(j\le W\) for which \(\Omega(G(j))\le2\).
+To discard squares, if \(Lt^2-n=b^2\) for \(U\le t<2U\), \(b>0\),
+then \(b/t\) is within \(O_n(U^{-2})\) of \(\sqrt L\).
+These fractions are distinct because \(n>0\), and are separated by
+at least \(1/(4U^2)\). There are \(O_n(1)\) per dyadic interval,
+hence \(O_{n,F}(\log(2W))\) in total. This leaves infinitely many
+squarefree choices, since a nonsquare with at most two prime factors
+is squarefree.
+\end{proof}
+
+The theorem still gives no choice of \(m=1\). In fact the three
+coordinates are coprime to the multiplier, preventing straightforward
+division of this representation.
+
+\begin{thebibliography}{9}
+\bibitem{Silverman} J. H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, second edition, Springer,
+2009, Chapter VII, reduction and torsion.
+\bibitem{Iwaniec} H. Iwaniec,
+\href{https://doi.org/10.1007/BF01578070}{Almost-primes represented by quadratic polynomials},
+Inventiones Mathematicae \textbf{47} (1978), 171--188, theorem on p.~172.
+\end{thebibliography}
+\end{document}

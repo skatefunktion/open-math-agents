@@ -1,0 +1,550 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Obstructions to progression formulas},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+
+\title{\color{ink}\bfseries Obstructions to progression formulas\\[4pt]\large A cube minus a square and a fourth power}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study identities
+\begin{equation}\label{eq:affine}
+ y(t)^3-z(t)^2-x(t)^4=A t+B,\qquad A\ne0 .
+\end{equation}
+The first result excludes formulas with a constant or linear fourth-power
+base, including rational formulas that give integral triples infinitely
+often. The second excludes rational formulas of arbitrary degree having
+good reduction at \(2\) when \(A\) is odd. The next result also
+excludes a single factor of two in the denominator of the fourth-power
+base for formulas giving an integral triple. Finally we show that a formula
+valid for every sufficiently large integer argument on an odd-step
+progression must have a fourth-power base of degree at least six with a reduced coefficient denominator divisible by \(16\).
+These results do not rule out
+individual representations of any integer.
+\end{abstract}
+
+\section{A constant or linear fourth-power base}
+
+\begin{theorem}\label{thm:linear}
+There is no identity \eqref{eq:affine} with \(A,B\in\Q\),
+\(x,y,z\in\Q[t]\), and \(x\) constant or linear.
+\end{theorem}
+
+\begin{proof}
+Write \(f=x^4+At+B\). Its degree \(d\) is \(1\) or \(4\).
+Neither degree is a multiple of \(3\), so \(y^3\) cannot be the sole
+leading term in \(y^3-z^2=f\). The term \(-z^2\) cannot lead alone
+either, since \(d=1\) is odd and for \(d=4\) the leading coefficient
+of \(f\) is positive. The highest powers must therefore cancel.
+In particular both polynomials are
+nonconstant, with \(\deg y=2k,\ \deg z=3k\) for \(k\ge1\).
+Put \(G=3y'z-2yz'\). Then
+\[
+ zG=y f'-3y'f .
+\]
+If \(G=0\), the rational function \(y^3/z^2\) has zero derivative,
+hence is constant in characteristic zero. Its leading terms force
+the constant to be one, contradicting \(f\ne0\). Consequently
+\[
+ 3k\le\deg(zG)\le 2k+d-1,\qquad k\le d-1.
+\]
+This settles the constant case and leaves \(k=1,2,3\) in the linear case.
+
+Let \(L,M\) be the leading coefficients of \(y,z\). Changing the sign
+of \(z\) if necessary, we have \(M>0\) and \(L^3=M^2\).
+Thus \(r=M/L\) is a positive rational number with \(L=r^2,\ M=r^3\).
+Divide \(y,z\) by \(r^2,r^3\) respectively and translate the parameter
+by a rational constant to make the coefficient of \(t^{2k-1}\) in \(y\)
+zero. Renaming the resulting monic polynomials \(y,z\), we obtain
+\begin{equation}\label{eq:normal}
+ y^3-z^2=C(t+h)^4+a t+b,\qquad
+ C\in(\Q^\times)^2,\quad a\ne0.
+\end{equation}
+Indeed, if the original slope of \(x\) was \(c\ne0\), then
+\(C=(c^2/r^3)^2\) and \(a=A/r^6\).
+
+\paragraph{Case \(k=1\).}
+Write \(y=t^2+u\). The coefficient of \(t^5\) gives
+\(z=t^3+v t+w\). The coefficients of \(t^4,t^2\) give
+\[
+ 3u-2v=C,\qquad 3u^2-v^2=6Ch^2 .
+\]
+It follows that \(3(u+C)^2=4C^2+24Ch^2\), hence
+\[
+ 3\left(\frac{u+C}{2C}\right)^2
+ -6\left(\frac{h}{\sqrt C}\right)^2=1 .
+\]
+Clearing denominators would give \(3p^2-6q^2=r_0^2\) for a primitive
+integer triple. Modulo \(3\) we get \(3\mid r_0\), and after dividing
+by \(3\) we get \(p^2\equiv 2q^2\bmod 3\). This forces \(3\mid p,q\)
+as well, which is impossible.
+
+\paragraph{Cases \(k=2,3\).}
+Write \(y=Q^2+R\) with \(Q\) monic of degree \(k\) having zero
+coefficient of \(t^{k-1}\), and \(\deg R<k\). One obtains \(Q\) by
+matching the coefficients of \(y\) down to degree \(k\).
+Let \(P\) be the quotient in polynomial division of \(R^2\) by \(Q\).
+Then
+\[
+ z=Q^3+\tfrac32 QR+\tfrac38P .
+\]
+To see this, the square of the proposed monic polynomial differs from
+\(y^3\) by the polynomial
+\begin{equation}\label{eq:expand}
+ \tfrac34 Q^2(R^2-QP)+R^3-\tfrac98 QRP-\tfrac9{64}P^2
+\end{equation}
+with sign chosen as \(y^3\) minus that square. Its degree is less than
+\(3k\) since \(\deg P\le k-2\). As \(4<3k\), the desired \(z\) also
+has this property. Two different monic polynomials of degree \(3k\)
+cannot have squares differing in degree less than \(3k\), by factoring
+the difference. Thus \eqref{eq:expand} is exactly \(y^3-z^2\).
+
+When \(k=2\) write \(Q=t^2+u,\ R=vt+w\), so \(P=v^2\).
+The coefficient of \(t^5\) in \eqref{eq:expand} is \(3vw/2\), hence
+\(vw=0\). If \(v=0\), the polynomial in \eqref{eq:expand} is even.
+In \eqref{eq:normal} the cubic coefficient then forces \(h=0\) and
+the linear coefficient forces \(a=0\), a contradiction. If \(v\ne0\)
+then \(w=0\), and the coefficients of degrees four and two give
+\[
+ C=-\tfrac34 u v^2,\qquad 6Ch^2=-\tfrac32 u^2 v^2 .
+\]
+Since \(C>0\), these equations are incompatible.
+
+When \(k=3\) write
+\(Q=t^3+ut+v,\ R=wt^2+rt+s\), so \(P=w^2t+2wr\).
+If \(w=0\) and \(R\ne0\), the term \(\tfrac34Q^2R^2\) in
+\eqref{eq:expand} has degree at least six and dominates \(R^3\).
+If \(R=0\) the expression vanishes. Thus \(w\ne0\).
+The coefficients of degrees eight and seven now imply
+\[
+ r^2+2sw-uw^2=0,\qquad 2rs-2uwr-vw^2=0 .
+\]
+In particular \(R^2-QP\) is constant. Since \(Q^2\) has no term of
+degree five, the coefficient of degree five in \eqref{eq:expand} is
+\(3w^2r-\tfrac98(3w^2r)=-3w^2r/8\). It follows that \(r=0\),
+and then \(v=0\). Now \(Q,P\) are odd and \(R\) is even, so
+\eqref{eq:expand} is even. As above this contradicts \(a\ne0\).
+\end{proof}
+
+\begin{corollary}
+Suppose \(A,B\in\Q,\ A\ne0\) and \(x,y,z\in\Q(t)\) satisfy
+\eqref{eq:affine} with integral values for all three coordinates at
+infinitely many integer arguments. Then all three functions are
+polynomials, and \(\deg x\ge2\). This conclusion also holds if the
+identity is assumed only at those arguments.
+\end{corollary}
+
+\begin{proof}
+A rational function vanishing at infinitely many arguments is zero.
+For each coordinate write its polynomial division as \(P+R/S\) with
+\(\deg R<\deg S\), and take a positive integer \(m\) clearing the
+coefficients of \(P\). At each of the specified integer arguments,
+\(mR/S\) is an integer. It tends to zero as the absolute value of the
+argument tends to infinity, so \(R=0\). Apply Theorem~\ref{thm:linear}.
+\end{proof}
+
+\section{Reduction at the prime two}
+
+Use the \(2\)-adic Gauss valuation on \(\Q_2(t)\). On a nonzero
+polynomial it is the minimum valuation of its coefficients, and on
+a quotient it is the difference of the two valuations. A function
+with nonnegative Gauss valuation has a presentation as a quotient of
+polynomials in \(\Z_2[t]\) whose denominator has at least one unit
+coefficient. It therefore reduces to an element of \(\F_2(t)\).
+This reduction commutes with formal differentiation by the quotient rule.
+
+\begin{theorem}\label{thm:two}
+Let \(A\in\Z_2^\times,\ B\in\Z_2\).
+There is no identity \eqref{eq:affine} with \(x,y,z\in\Q_2(t)\)
+all of nonnegative Gauss valuation.
+\end{theorem}
+
+\begin{proof}
+Differentiating the reduction of \eqref{eq:affine} gives
+\(\bar y^2\bar y'=1\) in \(\F_2(t)\). Thus \(b=1/\bar y\ne0\)
+satisfies \(b'=b^4\) in characteristic two. At any finite pole
+over the algebraic closure, of order \(e\ge1\), the derivative has
+pole order at most \(e+1\), whereas \(b^4\) has order \(4e\).
+Hence \(b\) has no finite poles and is a polynomial. Neither a
+nonzero constant nor a positive-degree polynomial satisfies this
+differential equation.
+\end{proof}
+
+\begin{corollary}
+Under the same assumptions on \(A,B\), suppose that
+\(x,y,z\in\Q_2[t]\) satisfy \eqref{eq:affine} and the three values
+are in \(\Z_2\) at some \(t_0\in\Z_2\). Then \(x\notin\Z_2[t]\).
+\end{corollary}
+
+\begin{proof}
+Suppose \(x\in\Z_2[t]\), so \(f=x^4+At+B\) is integral and
+\(\bar f'=1\). By Theorem~\ref{thm:two}, \(y\) or \(z\) has negative
+Gauss valuation. As \(y^3-z^2=f\), these valuations must be
+\(-2r,-3r\), respectively, for some integer \(r>0\).
+Set \(Y=2^{2r}y,\ Z=2^{3r}z\). Their nonzero reductions satisfy
+\(\bar Y^3=\bar Z^2\), hence \(\bar Y=w^2,\ \bar Z=w^3\)
+for a nonzero \(w\in\F_2[t]\) by unique factorization.
+The polynomial \(g=2^{-6r}(3Y'Z-2YZ')\) satisfies
+\[
+ Zg=Y f'-3Y'f
+\]
+by differentiation of \(Y^3-Z^2=2^{6r}f\).
+Since \(Z\) has Gauss valuation zero, the identity shows that
+\(g\in\Z_2[t]\). Its reduction satisfies \(w^3\bar g=w^2\), because
+\(\bar Y'=0\). Therefore \(w=1\). This makes \(Y(t_0)\) a unit
+and \(y(t_0)\) nonintegral, the required contradiction.
+\end{proof}
+
+\section{A denominator obstruction for the fourth-power base}
+
+The polynomial \(t(t-1)/2\) takes integer values despite its
+denominator. We strengthen the last corollary by one
+power of two. Throughout this section \(v\) denotes the \(2\)-adic
+valuation with \(v(2)=1\).
+
+\begin{theorem}\label{thm:half}
+Let \(A\in\Z_2^\times,\ B\in\Z_2\), and suppose
+\(x,y,z\in\Q_2[t]\) satisfy \eqref{eq:affine} with all three values
+in \(\Z_2\) at some \(t_0\in\Z_2\). Then \(2x\notin\Z_2[t]\).
+\end{theorem}
+
+\begin{proof}
+Suppose \(2x\in\Z_2[t]\). By the previous corollary its reduction is
+nonzero. Let \(\ell\ge1\) be the multiplicity of zero as a root of
+the reduction of \(2x(t_0+t)\). Make the substitution \(t=t_0+2s\)
+and call the resulting coordinates \(X,Y,Z\). Thus
+\[
+ Y^3-Z^2=F,\qquad F=X^4+2As+B_0,\qquad B_0=At_0+B.
+\]
+Writing \(X_j\) for the coefficient of \(s^j\), we have
+\begin{equation}\label{eq:coeffx}
+ v(X_j)\ge j\ (j<\ell),\qquad v(X_\ell)=\ell-1,\qquad
+ v(X_j)\ge j-1\ (j>\ell).
+\end{equation}
+In particular \(X\) has integral coefficients.
+
+\paragraph{Integrality after substitution.}
+Suppose \(Y\) or \(Z\) still has negative Gauss valuation. As in the
+preceding proof there is an integer \(r>0\) such that
+\(U=2^{2r}Y,\ V=2^{3r}Z\) are primitive integral polynomials
+with reductions \(w^2,w^3\). Here \(w\ne0\) and \(w(0)=0\) by
+integrality at \(s=0\).
+Differentiating \(U^3-V^2=2^{6r}F\), with primes now denoting
+derivatives in \(s\), shows first that \(U'\) is even and then
+\[
+ w^4\overline{(U'/2)}=w^3(w^3)'=w^5 w',
+ \qquad \overline{(U'/2)}=w w'.
+\]
+As \(F'\) is even and \(V\) is primitive, the polynomial
+\(g=2^{-6r}(3U'V-2UV')\) has even integral coefficients by
+\(Vg=UF'-3U'F\). Since \(\overline{F'/2}=1\), reduction gives
+\[
+ w^3\overline{(g/2)}=w^2+w w'\bar F,\qquad
+ w^2\mid w+w'\bar F .
+\]
+The polynomial \(\bar F=(\bar X+\bar B_0)^4\) is a fourth power.
+At any root of \(w\) of multiplicity \(e\) over the algebraic closure,
+if \(\bar F\) vanishes there, the right side of the divisibility
+has order \(e\), since \(w'\bar F\) has order at least \(e+3\).
+If \(\bar F\) does not vanish and \(e\) is odd, that order is \(e-1\).
+Both are impossible. Thus all roots have even multiplicity, forcing
+\(w'=0\). The divisibility then forces \(w\) to be constant, a
+contradiction. This proves \(Y,Z\in\Z_2[s]\).
+
+As \(Y'\) is even, \(\bar Y=L^2\) and
+\(\bar Z=L^3+\bar X^2+\bar B_0\) for some \(L\in\F_2[s]\).
+Reducing the differentiated equation divided by two gives
+\[
+ L^4\overline{(Y'/2)}=\bar Z L^2 L'+1 .
+\]
+It follows that \(L=1\). Put \(P=Z+X^2\).
+We have proved that \(\bar Y=1\) and \(\bar P=1+\bar B_0\).
+The equation becomes
+\begin{equation}\label{eq:translate}
+ Y^3=P^2-2X^2P+2X^4+2As+B_0 .
+\end{equation}
+
+\paragraph{A weighted reduction.}
+For \(0<u<1\), assign weight \(a-uj\) to a monomial \(\pi^a S^j\).
+Consider the subring of \(\F_2[\pi,S]\) spanned by monomials of
+nonnegative weight, modulo the ideal spanned by those of weight
+at least one. A polynomial \(h=\sum h_js^j\) whose coefficients satisfy
+\(v(h_j)-uj\ge0\) maps into this ring by
+\[
+ \widehat h=\sum_{0\le v(h_j)-uj<1} \pi^{v(h_j)}S^j .
+\]
+Zero coefficients are omitted. This is a ring homomorphism on these
+polynomials. For any degree \(j\) there is at most one integer
+\(a\) with \(0\le a-uj<1\). Addition at that degree amounts to
+addition of residues modulo two, and a carry raises the weight by
+at least one. The same argument applied to the coefficient convolution
+proves multiplicativity. The derivation
+\(\mathcal D=\pi\partial/\partial\pi\) is well defined on this ring
+as it preserves each monomial up to a scalar.
+
+Choose \(u\) to be the minimum of \(1-3/(4\ell)\) and all the
+ratios \(v(Y_j)/j,\ v(P_j)/j\) for nonzero coefficients of degree
+\(j\ge1\). Since \(\bar Y,\bar P\) are constant, \(0<u<1\).
+The weights of \(Y,P\) are nonnegative. Put \(d=\ell-1-u\ell\),
+so \(d\ge-1/4\). By \eqref{eq:coeffx}, if \(X\) has any terms of
+negative weight, its unique lowest-weight term has degree \(\ell\).
+Thus \(2X^2\) and \(2X^4\) both have nonnegative weight.
+If \(d<0\), their lowest weights are \(1+2d\) and \(1+4d\), with
+unique lowest monomials \(\pi^{2\ell-1}S^{2\ell}\) and
+\(\pi^{4\ell-3}S^{4\ell}\). If \(d\ge0\), both reduce to zero.
+
+Apply the weighted reduction and then \(\mathcal D\) to
+\eqref{eq:translate}. The left side becomes
+\(\widehat Y^2\mathcal D\widehat Y\). The square \(\widehat P^2\)
+and the constant vanish under \(\mathcal D\).
+The lowest surviving weight on the right is
+\[
+ \mu=\min(1-u,1+4d),\qquad 0\le\mu<1.
+\]
+Indeed the term involving \(2X^2\) cannot contribute at this weight,
+and both \(\pi S\) and \(\pi^{4\ell-3}S^{4\ell}\) have odd
+\(\pi\)-exponents. The polynomial of weight \(\mu\) on the right is
+one of those two monomials or their sum in case of a tie.
+
+Let \(Y_0\) be the part of weight zero of \(\widehat Y\). Its
+constant coefficient is one. Multiplying lowest-weight parts in
+\(\F_2[\pi,S]\) shows that \(\mathcal D\widehat Y\) has lowest weight
+\(\mu\) and that \(Y_0^2\) divides the displayed lowest part of the
+right side. In either monomial case this forces \(Y_0=1\). In the tie
+case, as a polynomial in \(S\) over \(\F_2(\pi)\), the sum has
+derivative \(\pi\) and is squarefree, again forcing \(Y_0=1\).
+Consequently \(\mu>0\), since \(\mathcal D Y_0=0\).
+Also the weight-zero part of \eqref{eq:translate} implies that
+the weight-zero part of \(\widehat P\) is constant.
+This contradicts the choice of \(u\). Indeed \(\mu>0\) excludes
+\(u=1-3/(4\ell)\), so at least one of \(Y,P\) must have a
+positive-degree term of weight zero.
+\end{proof}
+
+\begin{corollary}
+Suppose \(A,B\in\Z\), \(A\) is odd, and \(x,y,z\in\Q(t)\)
+give integer solutions of \eqref{eq:affine} for all sufficiently
+large positive integers \(t\). Then \(x,y,z\) are polynomials and
+\(\deg x\ge4\).
+\end{corollary}
+
+\begin{proof}
+Polynomiality follows by the earlier division argument. If
+\(\deg x\le3\), expand \(x\) by finite differences at a sufficiently
+large integer \(m\). Its coefficients in the basis
+\(\binom{t-m}{j}\), \(0\le j\le3\), are integers. Since
+\(v(j!)\le1\) for these \(j\), we get \(2x\in\Z_2[t]\), contradicting
+Theorem~\ref{thm:half}.
+\end{proof}
+
+\section{A stronger denominator obstruction}
+
+\begin{theorem}\label{thm:eight}
+Let \(A\in\Z_2^\times\), \(B\in\Z_2\), and suppose
+\(x,y,z\in\Q_2[t]\) satisfy \eqref{eq:affine}. Suppose
+\(t_0\in\Z_2\) satisfies \(At_0+B\equiv1\bmod4\) and
+\[
+ x(t_0),\quad y(t_0),\quad z(t_0),\quad x(t_0+2)\ \in\Z_2 .
+\]
+Then \(8x\notin\Z_2[t]\).
+\end{theorem}
+
+\begin{proof}
+Write \(B_0=At_0+B\). Then \(y(t_0)\) is odd, since
+\(B_0+x(t_0)^4+z(t_0)^2\) is one, two or three modulo four,
+whereas an even cube is zero modulo four.
+
+Suppose \(8x\in\Z_2[t]\), and let \(a\) be the smallest nonnegative
+integer with \(2^a x\in\Z_2[t]\). Then \(a=2\) or \(3\) by
+Theorem~\ref{thm:half}. Let \(\ell\) be the multiplicity of zero as
+a root of the nonzero reduction of \(2^a x(t_0+t)\). We have
+\(\ell\ge 2\), since for \(\ell=1\) the linear contribution to
+\(x(t_0+2)-x(t_0)\) would have valuation \(1-a<0\), strictly less
+than every higher contribution.
+
+Write \(t=t_0+2^b s\), let \(X,Y,Z\) be the respective coordinates
+and put \(P=Z+X^2\). We use \(b=1\) unless \(a=3,\ell=2\), in
+which case use \(b=2\). For \(j>0\) the coefficient \(X_j\) satisfies
+\[
+ v(X_j)\ge bj-a,\quad
+ v(X_\ell)=b\ell-a,\quad
+ v(X_j)\ge bj-a+1\quad(0<j<\ell).
+\]
+In all cases \(X\) has integral coefficients. When \(b=1\)
+the bounds prove this for \(j\ge2\), and the linear coefficient is
+integral because \(X(1)-X(0)\) is. When \(b=2\), the linear
+coefficient is a unit: in the expansion with \(b=1\) the quadratic
+coefficient has valuation \(-1\) and all higher ones are integral,
+so the linear term there must also have valuation \(-1\).
+Thus for \(b=2\) the reduction of \(X\) is affine of degree one.
+
+We claim that in both cases \(Y,P\) have integral coefficients and
+reduce to \(1,0\), respectively. For \(b=1\) this is precisely
+the integrality argument of Theorem~\ref{thm:half}: its only use of
+the coefficients of \(X\) was that they are integral.
+
+\paragraph{The extra digit needed for \(b=2\).}
+In this case
+\begin{equation}\label{eq:fourstep}
+ Y^3=P^2-2X^2P+2X^4+4As+B_0 .
+\end{equation}
+Suppose the claim fails. Give a term \(c s^j\) weight \(v(c)+hj\),
+where
+\[
+ h=\max\left(\{0\}\cup
+ \{-v(c)/j:\ c\ne0\text{ is a coefficient of }s^j
+ \text{ in }Y\text{ or }P,\ j\ge1\}\right).
+\]
+Then \(Y,P,X\) have nonnegative weights, and at least one of \(Y,P\)
+has a nonconstant part of weight zero. Indeed at \(s=0\) the
+reductions of \(Y,P\) are \(1,0\) by the parity of \(y(t_0)\)
+and \eqref{eq:fourstep}.
+
+Use the same weighted ring as above with weights \(a+hj\) for
+\(\pi^aS^j\), now allowing negative exponents of \(\pi\).
+The identical carry argument applies. The reduction to weights less
+than one gives
+\(\widehat Y^3=\widehat P^2+1\).
+The two derivations \(\pi\partial/\partial\pi\) and
+\(S\partial/\partial S\) both annihilate \(\widehat Y\).
+Indeed they annihilate its cube, and multiplication by
+\(\widehat Y^2\) is injective on the truncated ring, since
+\(\widehat Y\) has nonzero weight-zero part and lowest parts multiply
+in the Laurent polynomial ring.
+Thus each monomial of \(\widehat Y\) has both exponents even.
+Lifting the square root monomial by monomial gives a polynomial \(V\)
+of nonnegative weights such that \(Y=V^2+2R\) with \(R\) also of
+nonnegative weights. Moreover \(L=P-V^3-1\) has weights at least
+\(1/2\), since \(L^2\) has weights at least one. Here the least
+weight of a square is twice that of its base by the same
+lowest-part argument.
+
+Write \(h=m/e\) in lowest terms, taking \(e=1\) for \(h=0\), and
+put \(U=\pi^{-m}S^e\). All weight-zero parts are polynomials in \(U\).
+Use subscripts zero for these parts. The weight-zero part of \(L^2/2\)
+is \(U K(U)^2\) for some \(K\in\F_2[U]\). Indeed a term \(c s^j\)
+of weight \(1/2\) gives \(2v(c)+2mj/e=1\), so \(2j/e\) is an odd
+integer. Cross terms have strictly positive weight after division by
+two. For \(h=0\) there are no such terms and \(K=0\).
+
+Substitute \(Y=V^2+2R\) and \(P=V^3+1+L\) into
+\eqref{eq:fourstep}, cancel \(V^6\), divide by two, and take weight
+zero. Since \((1+B_0)/2\) is odd, this gives
+\[
+ V_0^4 R_0=(1+X_0^2)V_0^3+1+X_0^2+X_0^4+UK^2 .
+\]
+If \(h>0\), then \(X_0\) is constant. Differentiating in \(U\)
+gives \(V_0^2\mid K^2\), hence \(V_0\mid K\). The displayed
+equation now implies \(V_0\mid 1\).
+If \(h=0\), then \(K=0\) and \(X_0\) is affine of degree one.
+Here \(V_0^3\mid(1+X_0+X_0^2)^2\). The quadratic inside the square
+is separable, so again \(V_0\) is constant. In either case the
+weight-zero parts of \(Y=V^2+2R\) and \(P=V^3+1+L\) are constant,
+a contradiction. This proves the claim.
+
+\paragraph{The final weighted reduction.}
+Return to the weight \(v(c)-uj\) of \(c s^j\), \(0<u<1\).
+
+Let
+\[
+ u_*=\min_{j>0,\,X_j\ne0}\frac{v(X_j)+1/4}{j}.
+\]
+We have \(0<u_*<1\). Indeed if \(b=1\), use \(v(X_\ell)=\ell-a\),
+and if \(b=2\), the unit linear coefficient and
+\(v(X_j)\ge2j-3\) for \(j\ge2\) give \(u_*=1/4\).
+Take \(u\) to be the minimum of \(u_*\) and the ratios \(v(c)/j\)
+from the nonzero positive-degree terms of \(Y,P\).
+The least weight \(d\) of \(X\) is at least \(-1/4\), with equality
+exactly when \(u=u_*\). Thus \(2X^2\) and \(2X^4\) have nonnegative
+weight. In the ring of weights less than one we have
+\[
+ \widehat Y^3=\widehat P^2+
+ \widehat{2X^2}\,\widehat P+\widehat{2X^4}+T+1,
+ \qquad
+ T=\begin{cases}\pi S& b=1,\\0& b=2.\end{cases}
+\]
+Each surviving monomial of \(\widehat{2X^j}\), \(j=2,4\),
+has even \(S\)-exponent and odd \(\pi\)-exponent. In fact, terms
+involving two or more different coefficients of \(X\) have even
+multinomial coefficients and thus weight at least \(2+jd\ge1\).
+The diagonal monomials have the claimed parity.
+
+For \(u\le1/2\), whenever \(d<0\), the lowest term of \(X\) is unique.
+For \(b=2\) this is the linear term, by the bounds just used.
+For \(b=1\), if two indices \(i<j\) have the same least weight
+\(-1/4\le d<0\), the denominator of \(u\) in lowest terms divides
+\(j-i\) and is at least four, since \(d=v(X_i)-ui\).
+On the other hand \(d\ge j/2-3\) forces \(j\le5\).
+Thus \(i=1,j=5,u=1/4\), contradicting
+\(v(X_5)\ge5-3=2\).
+Apply \(\pi\partial/\partial\pi\) as in Theorem~\ref{thm:half}.
+The lowest surviving term on the right is a single monomial or, in
+case of a tie with \(T=\pi S\), a polynomial with derivative \(\pi\)
+in \(S\). Here \(2X^2\) contributes only at higher weights when
+\(d<0\), and for \(d\ge0\) only \(T=\pi S\) contributes.
+For \(b=2\) the linear coefficient of \(X\) is a unit so \(d<0\).
+As before, the weight-zero part of \(\widehat Y\) must be one.
+
+If \(u>1/2\), then \(b=1\). This time use
+\(\mathcal E=S\partial/\partial S\), obtaining
+\[
+ \widehat Y^2\mathcal E\widehat Y
+  =\widehat{2X^2}\,\mathcal E\widehat P+\pi S .
+\]
+The mixed term has weight at least \(1+2d\ge1/2\), whereas
+\(\pi S\) has smaller weight \(1-u\). Thus the square of the
+weight-zero part of \(\widehat Y\) divides a monomial, and again
+that part equals one.
+
+In either case \(d=-1/4\) is impossible: the weight-zero part of
+\(\widehat{2X^4}\) would be nonzero with only odd exponents of
+\(\pi\), and could not cancel with a square. So \(u<u_*\), and the
+weight-zero part of \(\widehat P\) is constant as well.
+This contradicts the choice of \(u\), completing the proof.
+\end{proof}
+
+\begin{corollary}
+Let \(A,B\in\Z\) with \(A\) odd. Suppose rational functions
+\(x,y,z\in\Q(t)\) give integer solutions of \eqref{eq:affine}
+for all sufficiently large positive integers \(t\).
+Then \(x\) is a polynomial of degree at least six, and some coefficient
+of \(x\) has reduced denominator divisible by \(16\).
+\end{corollary}
+
+\begin{proof}
+The division argument gives polynomiality. Choose a sufficiently large
+integer \(t_0\) with \(At_0+B\equiv1\bmod4\). Theorem~\ref{thm:eight}
+gives \(8x\notin\Z_2[t]\). If \(\deg x\le5\), the finite difference
+argument gives \(8x\in\Z_2[t]\), since \(v(5!)=3\).
+\end{proof}
+
+These restrictions leave open the possibility of higher-degree
+formulas or formulas on progressions of even step.
+
+\end{document}

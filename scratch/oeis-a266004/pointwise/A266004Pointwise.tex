@@ -1,0 +1,503 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={The singular series at a fixed integer},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+
+\title{\color{ink}\bfseries The singular series at a fixed integer\\[4pt]\large A cube minus a square and a fourth power}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed nonzero integer \(n\) we identify the prime terms of
+the singular series of \(y^3-z^2-x^4=n\) with sums of finite order
+characters over two cyclotomic fields. We obtain a positive Euler
+product and convergence in denominator order with error
+\(O_n(Q^{-1/6})\). The major arcs therefore contribute a positive
+main term at every fixed target. Controlling cancellation on the
+remaining arcs is an open step. This is a paper argument.
+\end{abstract}
+
+\section{The weighted count}
+We include the local and major-arc calculation to make the argument
+independent of the averaged estimates in our
+\href{https://github.com/skatefunktion/open-math-agents/blob/d2e8ee4ae1cac54c9c7e70eac2e14b7a482efee5/scratch/oeis-a266004/A266004AlmostAll.tex}{earlier draft}.
+Write \(\e(t)=\exp(2\pi i t)\), and take \(w\) smooth, nonnegative,
+compactly supported in \((1/2,2)\), equal to one on \([3/4,7/4]\).
+Put \(A=N^{1/2}, B=N^{1/3}, C=N^{1/4}\), and let
+\[
+ f_j(\alpha)=\sum_{r\in\Z}w(r/N^{1/j})\e(\alpha r^j),\quad
+ F(\alpha)=f_3(\alpha) f_2(-\alpha) f_4(-\alpha).
+\]
+The \(n\)-th Fourier coefficient of \(F\) is the weighted representation count.
+The letter \(\eps\) in intermediate estimates can denote an arbitrarily small
+positive parameter, decreased as necessary.
+
+\section{Complete sums and completion}
+For \((a,q)=1\) define
+\[
+ S_j(q,a,m)=\sum_{r\bmod q}\e((ar^j+mr)/q),\qquad
+ S_j(q,a)=S_j(q,a,0).
+\]
+Chinese remaindering gives multiplicativity with coefficients twisted by
+units at the respective prime powers. We need the bound
+\begin{equation}\label{mono}
+ |S_j(q,a)|\ll_\eps q^{1-1/j+\eps}\qquad (j=2,3,4).
+\end{equation}
+For \eqref{mono}, the normalized prime sum is bounded by
+\((j-1)p^{-1/2}\) by the multiplicative-character expansion and the Gauss
+sum formula. For \(h\ge 2v_p(j)+2\), the units at modulus \(p^h\)
+cancel by shifting by \(p^{h-v_p(j)-1}\) and averaging its first \(p\)
+multiples. The nonunits contribute \(1/p\) to the normalized sum if
+\(h\le j\), and \(1/p\) times the normalized sum at exponent \(h-j\)
+otherwise. For \(p\ge5\), writing \(h=ju+r\), \(0\le r<j\), the
+resulting bound for \(p^{-h}|S_j(p^h,a)|\) is
+\[
+ p^{-u}
+ \begin{cases}
+ 1 & r=0,\\
+ (j-1)p^{-1/2} & r=1,\\
+ p^{-1} & 2\le r<j.
+ \end{cases}
+\]
+For the two exceptional primes, the finitely many initial exponents
+are absorbed by a constant.
+
+The product of the resulting constant factors over distinct primes
+dividing \(q\) is \(O_\eps(q^\eps)\).
+
+Work on \(\T=\RR/\Z\). Put \(Q=N^{1/6}\), \(R=N^{1/48}Q\), and let
+\(\mathfrak M\) be the union of the arcs
+\(q\le Q,\ (a,q)=1,\ |\alpha-a/q|\le R/(qN)\).
+These arcs are disjoint for large \(N\), since \(2QR<N\).
+Write \(\mathfrak m=\T\setminus\mathfrak M\).
+Suppose \(\alpha=a/q+\beta\) and \(H\le q(1+N|\beta|)<2H\).
+For \(X=N^{1/j}\) Poisson summation in residue classes gives
+\[
+ f_j(\alpha)=\frac Xq\sum_{m\in\Z} S_j(q,a,m)
+ \int_{\RR}w(u)\e\left(N\beta u^j-\frac{mX}{q}u\right)\,\dd u .
+\]
+For \(m\ne0\) on a major arc the derivative of the phase in the
+integral has absolute value \(\gg |m|X/q\) since \(qN|\beta|\le R\)
+and \(R/X\le N^{-1/16}\). The higher derivatives have size
+\(O(N|\beta|)\). Repeated integration by parts gives a bound
+\(O_J((|m|X/q)^{-J})\) for each positive integer \(J\).
+
+\section{Real and arithmetic factors}
+Write
+\[
+ c(q,a)=q^{-3}S_3(q,a)S_2(q,-a)S_4(q,-a),\qquad
+ A_q(n)=\sum_{a\bmod q}^{*}c(q,a)\e(-na/q),
+\]
+where the star means reduced residues. Put \(A_1(n)=1\). Define
+\(I_j(v)=\int_\RR w(u)\e(vu^j)\,\dd u\) and
+\[
+ \mathcal J(t)=\int_\RR I_3(v) I_2(-v) I_4(-v)\e(-tv)\,\dd v.
+\]
+All \(I_j\) decrease faster than any power by integration by parts.
+For \(0\le t\le2\) Fourier inversion gives
+\[
+ \mathcal J(t)=\iint_{(0,\infty)^2}
+ \frac{w(r)w(s)w((t+r^2+s^4)^{1/3})}{3(t+r^2+s^4)^{2/3}}\,\dd r\,\dd s
+ \gg 1 ,
+\]
+using a fixed small box around \((1,1)\). On every major arc the
+nonzero frequencies in the Poisson formula are negligible to arbitrary
+power since \(q(1+N|\beta|)\le Q+R\ll C N^{-1/16}\).
+Consequently uniformly for all integers \(n\)
+\begin{equation}\label{major}
+ \int_{\mathfrak M}F(\alpha)\e(-n\alpha)\,\dd\alpha
+ =N^{1/12}\mathcal J(n/N)\sum_{q\le Q}A_q(n)+O(N^{-10}).
+\end{equation}
+Here we used \(ABC/N=N^{1/12}\) and extended the integral in
+\(v=N\beta\) from \([-R/q,R/q]\) using rapid decay and
+\(R/q\ge N^{1/48}\).
+
+The sequence \(A_q(n)\) is multiplicative in \(q\) by the Chinese
+remainder theorem and real by pairing opposite frequencies.
+For prime \(p\) and \(l\ge1\), orthogonality and reduction of the
+frequency fraction give the nonnegative local factor
+\[
+ L_{p,l}(n):=1+\sum_{1\le h\le l}A_{p^h}(n)
+ =p^{-2l}\#\big\{(y,z,x)\bmod p^l:y^3-z^2-x^4\equiv n\bmod p^l\big\}.
+\]
+At \(p=2\) take \(y=1,x=0\), and choose \(z\) modulo 2. At \(p=3\)
+take \(x=1,z=0\), and choose \(y\) modulo 3. In both cases a partial
+derivative is a unit. Each nonsingular point lifts with exactly \(p^2\)
+choices at every step. Thus the factors at \(2,3\) are at least \(p^{-2}\).
+They also have an upper bound independent of \(l,n\) by
+\eqref{mono} in its prime-power form, since
+\(|A_{p^h}(n)|\ll p^{-h/12}\).
+
+At \(p\ge5\) we have \(A_p(0)=0\) and \(|A_p(n)|\le6/p\)
+if \(p\nmid n\). Indeed, expanding the three complete sums over
+nontrivial multiplicative characters of orders dividing \(3,2,4\),
+respectively, gives at most \(2\cdot1\cdot3\) terms, each with
+Gauss factors of total modulus \(p^{3/2}\). Their character in the
+numerator \(a\) is nontrivial since the cubic character has order
+three while the others have order dividing four. Hence summing against
+\(\e(-na/p)\) gives zero for \(p\mid n\) and modulus \(\sqrt p\)
+otherwise. At \(p=5\) the cube map is bijective, giving \(A_p(n)=0\).
+The origin is the only possible singular point for \(p\ge5\).
+For \(p\nmid n\), \(L_{p,l}(n)=1+A_p(n)\) for all \(l\).
+For \(p\mid n\) its lower bound is \(1-p^{-2}\) by nonsingular
+lifting, and the upper bound is absolute by summing \(O(p^{-h/12})\).
+
+\section{The singular series at every fixed target}\label{sec:pointwise}
+
+We now keep the target fixed, with no averaging in \(n\).
+Retain the notation \(A_q(n)\) and \(L_{p,l}(n)\) for the signed form
+\(y^3-z^2-x^4\).
+
+\begin{theorem}\label{thm:pointwise}
+For every fixed integer \(n\ne0\), the prime-ordered product
+\[
+ \mathfrak S(n)=\lim_{X\to\infty}\prod_{p\le X}
+                 \lim_{l\to\infty}L_{p,l}(n)
+\]
+exists in \((0,\infty)\). Moreover, for \(Q\ge1\),
+\[
+ \sum_{q\le Q}A_q(n)=\mathfrak S(n)+O_n(Q^{-1/6}).
+\]
+\end{theorem}
+
+This gives a pointwise arithmetic main term. It does not estimate the
+minor-arc coefficient for that particular integer.
+
+\subsection{A prime sum as a character trace}
+
+Write \(\mu_j\) for the complex \(j\)-th roots of unity.
+For \(p\nmid 6n\), let \(\chi\) be the quadratic character modulo \(p\),
+let \(\rho\) range over characters of order exactly three and let
+\(\psi\) range over those of order exactly four. An empty sum is zero.
+All nontrivial characters are extended by zero at zero. We will show
+\begin{equation}\label{eq:ptrace}
+ pA_p(n)=\left(\sum_{\rho}\rho(n)\right)
+ \left(\chi(-1)+\sum_{\psi}R_\psi\,\overline{\psi(n)}\right).
+\end{equation}
+The \(R_\psi\) are only needed when \(p\equiv1\bmod12\).
+For each \(\psi\) choose the Gaussian prime \(\pi\) over \(p\) so that
+\[
+ \pi\equiv1\bmod(1+i)^3,\qquad
+ \psi(t)\equiv t^{(p-1)/4}\bmod\pi\quad(t\in\F_p^\times).
+\]
+Indeed the two primes over \(p\) give the two possible characters and
+each generator has a unique such primary associate, since the four
+units represent the four invertible classes modulo \((1+i)^3\).
+Then \(R_\psi\) is the unique element of \(\mu_4\) satisfying
+\begin{equation}\label{eq:Rpsi}
+ R_\psi\equiv\psi(-1)\pi\bmod 3\Z[i].
+\end{equation}
+The reduction of \(\mu_4\) is the full norm-one subgroup of
+\((\Z[i]/3\Z[i])^\times=\F_9^\times\), and \(p\equiv1\bmod3\),
+so the description is well defined.
+
+To prove this, let \(G(A)=\sum_{t\bmod p}A(t)\e(t/p)\) and
+\(J(A,B)=\sum_{t\bmod p} A(t)B(1-t)\).
+We use the elementary Gauss and Jacobi sum identities
+\[
+ G(A)G(\bar A)=A(-1)p,\qquad
+ J(A,B)=G(A)G(B)/G(AB)
+\]
+when the displayed characters and \(AB\) in the latter identity are
+nontrivial. Expanding the three monomial sums, the term of \(pA_p(n)\)
+from a cubic character \(\rho\), the quadratic \(\chi\), and
+a nontrivial fourth-power character \(\nu\) is
+\[
+ (\rho\chi\nu)(n)\,p^{-2}
+ G(\rho)G(\chi)G(\nu)G(\overline{\rho\chi\nu}).
+\]
+In detail, the dependence on the numerator \(a\) of the fraction
+is \(\overline{\rho}(a)\chi(-a)\overline{\nu}(-a)\e(-na/p)\).
+The change of variable \(a\mapsto -na\) in this sum gives the
+stated factor since \(\rho(-1)=1\). If \(\nu=\chi\), the expression
+reduces to \(\rho(n)\chi(-1)\). Otherwise \(\nu=\psi\) has order four,
+and the factor besides \(\rho(n)\overline{\psi(n)}\) is
+\[
+ R(\rho,\psi)=p^{-2}G(\rho)G(\chi)G(\psi)G(\bar\rho\psi)
+  =\frac{\psi(-1)}{p}J(\chi,\psi)J(\rho,\bar\rho\psi).
+\]
+
+First, \(R(\rho,\psi)\) is independent of the choice of \(\rho\).
+The duplication identity
+\[
+ G(A)G(A\chi)=\bar A(4)G(A^2)G(\chi)
+\]
+follows from \(J(A,A)=\bar A(4)J(A,\chi)\) by counting the roots
+of \(4t(1-t)=v\), for the characters used here. Applying it to
+\(A=\bar\rho\psi\) and then \(A=\rho\) yields
+\[
+ \begin{split}
+ R(\rho,\psi)R(\rho,\bar\psi)
+ &=p^{-4}G(\rho)^2G(\chi)^2\psi(-1)p\,
+    \rho(4)\bar\psi(4)G(\rho\chi)G(\chi)\\
+ &=\psi(-1)\chi(2)=1 .
+ \end{split}
+\]
+The last equality uses \(p\equiv1\bmod4\), so both signs equal
+\((-1)^{(p-1)/4}\). Since \(|R|=1\) and
+\(\overline{R(\rho,\psi)}=R(\bar\rho,\bar\psi)\), independence follows.
+
+We next evaluate the two Jacobi sums up to units. The first is a
+Gaussian integer of norm \(p\). It vanishes modulo \(\pi\), since
+\(\sum_{t\in\F_p} t^{(p-1)/2}(1-t)^{(p-1)/4}=0\).
+Also \(J(\chi,\psi)\equiv -1\bmod(1+i)^3\).
+Indeed it equals \(-1-2\sum_{\chi(1-t)=-1}\psi(t)\), and the sum
+contains an even number \((p-1)/2\) of units, each congruent to
+one modulo \(1+i\). Thus \(J(\chi,\psi)=-\pi\).
+
+Independence of \(\rho\) implies that \(J(\rho,\bar\rho\psi)\)
+is fixed by the automorphism of \(\mathbf Q(i,\mu_3)\) fixing \(i\)
+and interchanging the two primitive cube roots. It too is a Gaussian
+integer of norm \(p\). Reduce it at a prime above \(\bar\pi\).
+In the residue field \(\psi\) has exponent \(3(p-1)/4\), and
+\(\rho\) has exponent \(b=(p-1)/3\) or \(2(p-1)/3\).
+Consequently the reduced sum is
+\[
+ \sum_{t\in\F_p}t^b (1-t)^{3(p-1)/4-b}=0 .
+\]
+Here each monomial has positive degree less than \(p-1\).
+Thus \(J(\rho,\bar\rho\psi)\) is an associate of \(\bar\pi\).
+It follows that \(R(\rho,\psi)\) is a Gaussian unit.
+Finally reduce at a prime above \(3\). The cubic characters become
+one on nonzero arguments, so \(J(\rho,\bar\rho\psi)\equiv-1\).
+Since \(3\) is inert in \(\Z[i]\), the Jacobi sum expression for \(R\)
+now gives exactly \eqref{eq:Rpsi}. This proves \eqref{eq:ptrace}.
+
+\subsection{Two nonprincipal ray class characters}
+
+Let \(K_3=\mathbf Q(\mu_3)\) and \(K_{12}=\mathbf Q(\mu_{12})\).
+All ideals below are coprime to \(6n\), and \(\mathrm N\) denotes
+absolute ideal norm. Write \(\kappa_j\) for the \(j\)-th power
+residue character of \(n\) over the indicated field containing
+\(\mu_j\). On prime ideals \(\mathfrak p\) it satisfies
+\[
+ \kappa_j(\mathfrak p)
+ \equiv n^{(\mathrm N\mathfrak p-1)/j}\bmod\mathfrak p,\qquad
+ \kappa_j(\mathfrak p)\in\mu_j.
+\]
+These are finite-order ray class characters by Artin reciprocity
+for the abelian Kummer extension obtained by adjoining a \(j\)-th
+root of \(n\) \cite{PowerReciprocity}. To check the support of the
+conductor, the polynomial \(X^j-n\) has discriminant
+\(\pm j^j n^{j-1}\). The relative field discriminant divides the
+discriminant of the minimal polynomial of the chosen root, which
+divides the displayed discriminant by the resultant formula, even
+when \(X^j-n\) is reducible. The conductor--discriminant formula
+\cite[Chapter~V, Theorem~3.27]{MilneConductor} therefore shows
+that the conductor is supported only above \(6n\) for \(j=3,4\).
+Both base fields are totally imaginary. We may enlarge the modulus
+so its support is precisely the primes above \(6n\).
+
+On \(K_3\) define
+\[
+ \lambda_3(\mathfrak a)=
+ (-1)^{(\mathrm N\mathfrak a-1)/2}\kappa_3(\mathfrak a).
+\]
+The sign, a ray class character modulo \(4\), is nontrivial.
+Indeed \(1+2\zeta_3\) has norm \(3\), and by the Chinese remainder
+theorem one can choose an element congruent to \(1+2\zeta_3\)
+modulo \(4\) and to \(1\) at the odd primes above \(6n\).
+A character of order dividing three cannot cancel this sign.
+
+For an integral ideal \(\mathfrak a\) of \(K_{12}\), let
+\(\pi(\mathfrak a)\) be the primary generator of its relative ideal
+norm to \(\mathbf Q(i)\). Since \(\mathrm N\mathfrak a\equiv1\bmod12\)
+by reduction of the roots of unity, there is a unique
+\(\eta(\mathfrak a)\in\mu_4\) such that
+\[
+ \eta(\mathfrak a)\equiv
+ (-1)^{(\mathrm N\mathfrak a-1)/4}\pi(\mathfrak a)\bmod 3\Z[i].
+\]
+This is multiplicative by uniqueness of primary generators.
+It defines a ray class character modulo \(24\), since for a principal
+ideal generated by an element congruent to \(1\) modulo \(24\),
+its relative norm is already primary and congruent to \(1\)
+modulo \(24\), as is its absolute norm. This argument also holds for
+fractional generators using the congruences locally at \(2,3\).
+Define
+\[
+ \lambda_{12}=\eta\,\kappa_3\,\overline{\kappa_4}.
+\]
+
+Crucially, \(\lambda_{12}\) is nonprincipal for \emph{every}
+nonzero rational integer \(n\). If it were principal, comparison of
+the parts of orders dividing three and four would give
+\(\eta^2=\kappa_4^2\). Choose a Gaussian integer \(\alpha\)
+congruent to \(1\) modulo \(8\), to \(1-i\) modulo \(3\), and
+to \(1\) at every other prime dividing \(n\). For
+\(\mathfrak a=(\alpha)\) in \(K_{12}\) the relative ideal norm
+is generated by \(\alpha^2\), which is primary and reduces to
+\(-2i\equiv i\bmod3\). Hence \(\eta(\mathfrak a)^2=-1\).
+On the other hand
+\[
+ \kappa_4(\mathfrak a)^2
+ =\left(\frac{n}{\mathrm N\mathfrak a}\right)=1,
+\]
+where the symbol is the ordinary Jacobi symbol. The first equality
+follows on each prime ideal of norm \(p^f\) from the quadratic
+character of \(n\) in \(\F_{p^f}\), which equals its character in
+\(\F_p\) raised to \(f\). The second holds because the absolute
+norm of \((\alpha)\) is the square of the Gaussian norm of \(\alpha\).
+This contradiction rules out the only possible cancellation.
+
+For \(j=3,12\) define
+\[
+ b_j(m)=\sum_{\substack{\mathfrak a\subseteq\mathcal O_{K_j}\\
+                 \mathrm N\mathfrak a=m,\ (\mathfrak a,6n)=1}}
+                 \lambda_j(\mathfrak a).
+\]
+For \(p\nmid 6n\), degree-one primes occur in \(K_j\) precisely
+when \(p\equiv1\bmod j\). The two primes in \(K_3\) then realize
+the two cubic characters, and the four in \(K_{12}\) realize all
+four pairs \((\rho,\psi)\), by reducing the roots of unity in the
+two cyclotomic fields. For those degree-one primes in \(K_{12}\),
+\(\eta\) is exactly \eqref{eq:Rpsi}. Thus \eqref{eq:ptrace} says
+\begin{equation}\label{eq:charcoeff}
+ pA_p(n)=b_3(p)+b_{12}(p).
+\end{equation}
+
+\subsection{The two orders of summation}
+
+For each fixed \(n\ne0\), the prime-power local sum
+\(L_p(n)=1+\sum_{h\ge1}A_{p^h}(n)\) is finite. Indeed the
+prime-power recursion for \(S_j(p^h,a)\) in the proof of
+\eqref{mono} shows that its value depends on \(a\) only modulo
+\(p^5\) once \(h>5\), for \(j=2,3,4\). Summing over the lifts of
+each unit modulo \(p^5\) in \(A_{p^h}(n)\) gives zero for
+\(h>5+v_p(n)\). The local bounds proved above imply \(L_p(n)>0\)
+at every prime, and \(L_p(n)=1+A_p(n)\) when \(p\nmid6n\).
+
+For a nonprincipal finite ray class character \(\lambda\), the
+sum \(\sum_{\mathfrak p}\lambda(\mathfrak p)/\mathrm N\mathfrak p\)
+over primes in order of norm converges. In fact the Mertens theorem
+for Chebotarev sets \cite[Theorem~A]{ChebotarevMertens}, applied to
+the ray class field, gives in each ray class the same multiple of
+\(\log\log X\) plus a constant and \(o(1)\) for the reciprocal
+prime norm sum up to \(X\). This follows by taking logarithms,
+as the terms of degree at least two are absolutely summable.
+The leading terms cancel under \(\lambda\). Prime ideals of residue
+degree at least two give an absolutely convergent subseries, so
+\eqref{eq:charcoeff} gives convergence of \(\sum_p A_p(n)\).
+Since \(|A_p(n)|\le 6/p\) for \(p\nmid6n\), the product in
+Theorem~\ref{thm:pointwise} converges to a finite positive value.
+
+For convergence in denominator order let
+\(b=b_3*b_{12}\), with Dirichlet convolution.
+The ideal count in each fixed ray class of a field of degree \(d\)
+is a main term independent of the class plus \(O(X^{1-1/d})\)
+for norms up to \(X\) \cite[Theorem~1]{RayCount}. Hence
+\[
+ \sum_{m\le X} b_3(m)\ll_n X^{1/2},\qquad
+ \sum_{m\le X} b_{12}(m)\ll_n X^{3/4},\qquad
+ \sum_{m\le X}|b_j(m)|\ll_n X\quad(j=3,12).
+\]
+The Dirichlet hyperbola decomposition at \(X^{1/3}\) and
+\(X^{2/3}\) gives
+\[
+ \begin{split}
+ \left|\sum_{m\le X} b(m)\right|
+ &\ll_n X^{3/4}\sum_{u\le X^{1/3}} |b_3(u)|u^{-3/4}
+       +X^{1/2}\sum_{v\le X^{2/3}} |b_{12}(v)|v^{-1/2}
+       + X^{1/6}X^{1/2}\\
+ &\ll_n X^{5/6}.
+ \end{split}
+\]
+In particular \(\sum_{m>X}b(m)/m=O_n(X^{-1/6})\)
+by partial summation.
+
+For each prime \(p\), define coefficients \(h(p^k)\) by the polynomial
+\[
+ \sum_{k\ge0}h(p^k)z^k
+ =\left(1+\sum_{k\ge1}A_{p^k}(n)z^k\right)
+ \prod_{j=3,12}\,
+ \prod_{\substack{\mathfrak p\mid p\text{ in }K_j\\
+                  \mathfrak p\nmid 6n}}
+ \left(1-\lambda_j(\mathfrak p)
+  (z/p)^{f(\mathfrak p/p)}\right),
+\]
+where \(f(\mathfrak p/p)\) is the residue degree. Extend \(h\)
+multiplicatively. For \(p\nmid6n\) the linear coefficient vanishes
+by \eqref{eq:charcoeff}, the degree is at most seven, and
+\(h(p^k)\ll p^{-k}\) for \(k\ge2\). Thus
+\(\sum_d |h(d)|d^{1/6}<\infty\). Unique factorization of ideals
+gives the coefficient identity
+\[
+ A_q(n)=\sum_{dm=q}h(d)b(m)/m .
+\]
+In the sum over \(q\le Q\) we may extend the inner sum over \(m\)
+to infinity and then extend the outer sum over \(d\) to infinity,
+with total error \(O_n(Q^{-1/6}\sum_d|h(d)|d^{1/6})\).
+This proves convergence with the claimed power error.
+
+Finally for real \(s>0\) the absolutely convergent series
+\(\sum_q A_q(n)q^{-s}\) equals its Euler product. As \(s\downarrow0\)
+the series tends to its ordinary sum by partial summation. The Euler
+product tends to \(\mathfrak S(n)\) by the same argument for the
+linear terms in its logarithm, with absolutely summable higher terms
+and finitely many exceptional primes handled separately. Hence the
+two limits agree, completing the proof of Theorem~\ref{thm:pointwise}.
+
+\subsection{Consequence at a prescribed integer}
+
+Let \(n\ne0\) be fixed and let the scale \(N\) in the original
+\(F\) tend to infinity. Use the original major arcs with
+\(Q=N^{1/6}\) and \(R=N^{1/48}Q\). The calculation of
+\eqref{major} is uniform in \(n\), since the target-dependent
+exponential has modulus one. The smooth real density satisfies
+\(\mathcal J(n/N)=\mathcal J(0)+O_n(N^{-1})\),
+with \(\mathcal J(0)>0\) by the box around \((1,1)\).
+Therefore
+\[
+ \int_{\mathfrak M}F(\alpha)\e(-n\alpha)\,\dd\alpha
+ =\mathcal J(0)\mathfrak S(n) N^{1/12}+O_n(N^{1/18}).
+\]
+If this \(n\) has only finitely many positive representations, the
+support of \(w\) eventually excludes them all. In that case one must
+have
+\[
+ \int_{\mathfrak m}F(\alpha)\e(-n\alpha)\,\dd\alpha
+ =-\mathcal J(0)\mathfrak S(n) N^{1/12}+O_n(N^{1/18})
+\]
+for every sufficiently large \(N\). Thus even excluding such
+cancellation along an unbounded sequence of scales would suffice for
+infinitely many positive representations of this particular \(n\).
+No such pointwise estimate on the minor arcs is proved here.
+
+\begin{thebibliography}{9}
+\bibitem{PowerReciprocity} R. Sharifi,
+\href{https://www.math.ucla.edu/~sharifi/notes/algnum-ch10.html}{Algebraic number theory, Chapter 10},
+Global class field theory via id\`eles, especially \S10.10.
+\bibitem{RayCount} S. Gun, O. Ramar\'e and J. Sivaraman,
+\href{https://arxiv.org/abs/2208.06602}{Counting ideals in ray classes},
+Theorem 1.
+\bibitem{ChebotarevMertens} S. Arango-Pi\~neros, D. Keliher and C. Keyes,
+\href{https://arxiv.org/abs/2103.14747}{Mertens' theorem for Chebotarev sets},
+Theorem A.
+\bibitem{MilneConductor} J. S. Milne,
+\href{https://webusers.imj-prg.fr/~christophe.cornut/M2/Ref/Milne_CFT.pdf}{Class field theory},
+Chapter~V, Theorem~3.27, conductor--discriminant formula.
+\end{thebibliography}
+\end{document}

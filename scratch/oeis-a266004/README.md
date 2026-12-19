@@ -6,6 +6,11 @@ Write $a(n)$ for the smallest such $y$, or $-1$ if there is no representation.
 **The universal statement remains open in this work.** This directory contains
 Lean theorems and a separate analytic research draft.
 
+The [fixed-target results](pointwise/README.md) include six exact
+arithmetic progressions, rational points at every positive integer,
+and primitive constructions with controlled multipliers. They also
+identify restrictions on the quadratic Pell approach.
+
 ## Lean results
 
 The following additions use Lean 4.33.1 with its standard library. The checks on
