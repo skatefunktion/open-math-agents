@@ -1,0 +1,1405 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={A cube minus a square and a fourth power},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\color{ink}\bfseries A cube minus a square and a fourth power\\[4pt]
+\large Exceptional sets and the least cube coordinate}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(n=y^3-z^2-x^4\), we first obtain a bound of
+\(O_\eps(X^{19/20+\eps})\) for the number of positive integers
+up to \(X\) with no positive representation. Averaging correlations
+over plane sections of a cubic surface improves the exponent to \(13/14\).
+Let \(a(n)\) denote the least admissible \(y\). For each \(\eta>0\),
+we obtain \(n^{2/9-\eta}<a(n)-n^{1/3}<n^{2/9+\eta}\)
+outside a set of density zero. The proof combines a difference of squares with
+cancellation in averages of cubic differences. An elementary count gives an asymptotic formula in each residue class
+for every fixed positive value of \(a(n)-\lfloor n^{1/3}\rfloor\).
+The final section gives a separate conditional improvement.
+This draft has not been peer reviewed or formalized in Lean.
+The question for every positive integer remains open.
+\end{abstract}
+
+\begin{theorem}\label{thm}
+For every \(\eps>0\), all but \(O_\eps(N^{19/20+\eps})\) integers
+\(N\le n\le 2N\) admit a solution in positive integers of
+\[
+ y^3-z^2-x^4=n,\qquad
+ \tfrac12 N^{1/3}<y<2N^{1/3},\quad
+ \tfrac12 N^{1/2}<z<2N^{1/2},\quad
+ \tfrac12 N^{1/4}<x<2N^{1/4}.
+\]
+The bound for \(1\le n\le X\) without the indicated size restrictions follows by dyadic summation.
+\end{theorem}
+
+The question is recorded in \cite{OEIS}. Roth's classical theorem \cite{Roth} concerns the all-positive sum.
+We give the estimates here to track the signs, the real density and the
+local densities explicitly. We make no claim of priority for the estimate.
+Write \(\e(t)=\exp(2\pi i t)\), and take \(w\) smooth, nonnegative,
+compactly supported in \((1/2,2)\), equal to one on \([3/4,7/4]\).
+Put \(A=N^{1/2}, B=N^{1/3}, C=N^{1/4}\), and let
+\[
+ f_j(\alpha)=\sum_{r\in\Z}w(r/N^{1/j})\e(\alpha r^j),\quad
+ F(\alpha)=f_3(\alpha) f_2(-\alpha) f_4(-\alpha).
+\]
+The \(n\)-th Fourier coefficient of \(F\) is the weighted representation count.
+The letter \(\eps\) in intermediate estimates can denote an arbitrarily small
+positive parameter, decreased as necessary.
+
+\section{Complete sums and completion}
+For \((a,q)=1\) define
+\[
+ S_j(q,a,m)=\sum_{r\bmod q}\e((ar^j+mr)/q),\qquad
+ S_j(q,a)=S_j(q,a,0).
+\]
+Chinese remaindering gives multiplicativity with both coefficients twisted
+by units at the respective prime powers. We use the bounds
+\begin{align}
+ |S_2(q,a,m)|&\le (2q)^{1/2}, \label{quadratic}\\
+ |S_3(q,a,m)|&\ll_\eps q^{1/2+\eps}(q,m)^{1/2},\label{cubic}\\
+ |S_j(q,a)|&\ll_\eps q^{1-1/j+\eps}\quad (j=2,3,4).\label{mono}
+\end{align}
+For \eqref{quadratic}, square the modulus and sum over the difference
+of the arguments. Only differences \(u\) with \(q\mid 2u\) survive.
+
+For \eqref{cubic}, write \(g(r)=ar^3+mr\). At a prime \(p>3\) the
+additive Weil bound gives \(2\sqrt p\) \cite{Weil}, while \(2,3\)
+cost an absolute constant. For \(l\ge1\) the number of roots of
+\(3ar^2+m\equiv0\bmod p^l\) is
+\[
+ O\bigl(p^{\min(v_p(m),l)/2}\bigr), \qquad v_p(0)=+\infty.
+\]
+Indeed for \(p\ne3\) a zero right side requires divisibility of \(r\)
+by \(p^{\lceil l/2\rceil}\). Otherwise an even valuation \(2u<l\)
+leaves a unit square-root congruence with at most four solutions and
+\(p^u\) possible lifts per solution. For \(p=3\), first remove a
+factor of 3 if possible, at a bounded cost.
+At modulus \(p^{2l}\), writing \(r=v+p^l j\) gives \(p^l\) times
+a sum over these stationary classes \(v\bmod p^l\). At modulus
+\(p^{2l+1}\), first sum over shifts by \(p^{l+1}\). This yields
+\[
+ p^l\sum_{\substack{v\bmod p^l\\p^l\mid g'(v)}}
+  \e(g(v)/p^{2l+1})
+ \sum_{j\bmod p}\e\left(\frac{(g'(v)/p^l)j+3av j^2}{p}\right).
+\]
+For \(p>3\) and \(p\nmid v\), the last sum has modulus \(\sqrt p\).
+For \(p\mid v\) it vanishes unless \(p^{l+1}\mid g'(v)\), and then
+all \(p\) lifts of \(v\) satisfy that congruence. The total contribution
+from these \(v\) is bounded by \(p^l\) times the number of roots
+modulo \(p^{l+1}\). At \(2,3\) use the trivial bound \(p\)
+for the inner sum. Combining the bounds proves \eqref{cubic} since a
+fixed constant raised to the number of distinct prime factors is \(O_\eps(q^\eps)\).
+
+For \eqref{mono}, the normalized prime sum is bounded by
+\((j-1)p^{-1/2}\) by the multiplicative-character expansion and the Gauss
+sum formula. For \(h\ge 2v_p(j)+2\), the units at modulus \(p^h\)
+cancel by shifting by \(p^{h-v_p(j)-1}\) and averaging its first \(p\)
+multiples. The nonunits contribute \(1/p\) to the normalized sum if
+\(h\le j\), and \(1/p\) times the normalized sum at exponent \(h-j\)
+otherwise. For \(p\ge5\), writing \(h=ju+r\), \(0\le r<j\), the
+resulting bound for \(p^{-h}|S_j(p^h,a)|\) is
+\[
+ p^{-u}
+ \begin{cases}
+ 1 & r=0,\\
+ (j-1)p^{-1/2} & r=1,\\
+ p^{-1} & 2\le r<j.
+ \end{cases}
+\]
+For the two exceptional primes, the finitely many initial exponents
+are absorbed by a constant.
+
+Suppose \(\alpha=a/q+\beta\) and \(H\le q(1+N|\beta|)<2H\).
+For \(X=N^{1/j}\) Poisson summation in residue classes gives
+\[
+ f_j(\alpha)=\frac Xq\sum_{m\in\Z} S_j(q,a,m)
+ \int_{\RR}w(u)\e\left(N\beta u^j-\frac{mX}{q}u\right)\,\dd u .
+\]
+Every integral is \(O((H/q)^{-1/2})\) by the second derivative
+test on the support of \(w\), or trivially when \(N|\beta|\le1\).
+For \(|m|>c_j H/X\), a sufficiently large fixed \(c_j\), repeated
+integration by parts gives \(O_J((|m|X/q)^{-J})\) for every \(J\).
+In particular, on nonzero frequencies we can use the bound
+\[
+ \ll_J (H/q)^{-1/2}(1+|m|X/H)^{-J}.
+\]
+For \(T>0\) one has
+\(\sum_{1\le m\le T}(q,m)^{1/2}\le
+ T\sum_{d\mid q}d^{-1/2}\ll_\eps Tq^\eps\).
+Summing dyadically, \eqref{quadratic}--\eqref{mono} therefore imply
+for \(H\le 3A\)
+\begin{equation}\label{completion}
+ |f_2(\alpha)|\ll A/\sqrt H,\qquad
+ |f_3(\alpha)|\ll_\eps N^\eps(B H^{-1/3}+\sqrt H).
+\end{equation}
+Indeed the zero cubic frequency costs
+\(O_\eps(N^\eps B q^{-1/3}(q/H)^{1/2})\),
+and the nonzero cubic frequencies cost \(O_\eps(N^\eps\sqrt H)\).
+
+\section{Minor arcs}
+Work on \(\T=\RR/\Z\). Put \(Q=N^{1/6}\), \(R=N^{1/48}Q\), and let
+\(\mathfrak M\) be the union of the arcs
+\(q\le Q,\ (a,q)=1,\ |\alpha-a/q|\le R/(qN)\).
+These arcs are disjoint for large \(N\), since \(2QR<N\).
+For large \(N\), Dirichlet approximation with denominator bound
+\(\lfloor A\rfloor\) covers the complement \(\mathfrak m\)
+by \(O(\log N)\) sets \(E_H\) with \(Q\le H\le3A\),
+where \(E_H\) consists of the points admitting an approximation with
+\(H\le q(1+N|\beta|)<2H\). Here the dyadic ranges can start at \(Q\),
+since \(q(1+N|\beta|)\le Q\) would put the point on a major arc.
+
+A pruning estimate is
+\begin{equation}\label{pruning}
+ \int_{E_H}|f_4(\alpha)|^2\,\dd\alpha
+ \ll_\eps \frac{H}{N}(HC+C^2N^\eps).
+\end{equation}
+Enlarge to all \(q\le2H\), \(|\beta|\le 2H/(qN)\) and sum over
+the reduced numerators. The diagonal contributes \(O(H^2 C/N)\).
+For an off-diagonal difference \(D=r^4-s^4\ne0\), the absolute value
+of the Ramanujan sum is at most \((q,D)\), and
+\[
+ \sum_{q\le 2H}\frac{(q,D)}q
+ \le\sum_{\substack{d\mid D\\d\le2H}}\sum_{k\le2H/d}\frac1k
+ \ll_\eps N^\eps .
+\]
+This proves \eqref{pruning}. A fourth-moment version is
+\begin{equation}\label{pruningfour}
+ \int_{E_H}|f_4|^4\ll_\eps (H/N)(HC^2+C^4)N^\eps\ll_\eps HN^\eps .
+\end{equation}
+Indeed, the off-diagonal now involves \(D=r^4+s^4-u^4-v^4\ne0\)
+and at most \(O(C^4)\) terms, each with the same Ramanujan-sum bound.
+The diagonal has \(O_\eps(C^2N^\eps)\) terms. To see this, fix a
+nonzero difference \(r^4-u^4=v^4-s^4\). For fixed \(r,u\) the
+positive difference of the larger and smaller of \(v,s\) divides
+\(|r^4-u^4|\) and uniquely determines them by strict monotonicity
+of \((t+d)^4-t^4\) for \(d>0\). The zero differences contribute
+\(O(C^2)\) terms. Finally \(H\le3A=3C^2\) gives the last inequality
+in \eqref{pruningfour}. The same diagonal argument with cubes yields
+\begin{equation}\label{cubicfour}
+ \int_\T|f_3|^4\ll_\eps B^2N^\eps.
+\end{equation}
+
+For \(H\le N^{13/30}\), \eqref{completion} and \eqref{pruning} give
+\[
+ \int_{E_H}|F|^2
+ \ll_\eps N^\eps(B^2 H^{-2/3}+H)(HC+C^2)
+ \ll_\eps N^{7/6-1/20+\eps}.
+\]
+In fact the four terms divided by \(B^2 C^2\) are
+\(H^{1/3}/C,\ H^{-2/3},\ H^2/(B^2 C),\ H/B^2\).
+For \(H>N^{13/30}\), by Cauchy--Schwarz, \eqref{completion},
+\eqref{pruningfour} and \eqref{cubicfour},
+\[
+ \int_{E_H}|F|^2\ll_\eps
+ \frac NH (B^2N^\eps)^{1/2}(HN^\eps)^{1/2}
+ =N^{1+\eps}B H^{-1/2}\le N^{7/6-1/20+\eps}.
+\]
+Summing both estimates over the dyadic ranges gives
+\begin{equation}\label{minor}
+ \int_{\mathfrak m}|F|^2\ll_\eps N^{7/6-1/20+\eps}.
+\end{equation}
+
+\section{Real and arithmetic factors}
+Write
+\[
+ c(q,a)=q^{-3}S_3(q,a)S_2(q,-a)S_4(q,-a),\qquad
+ A_q(n)=\sum_{a\bmod q}^{*}c(q,a)\e(-na/q),
+\]
+where the star means reduced residues. Put \(A_1(n)=1\). Define
+\(I_j(v)=\int_\RR w(u)\e(vu^j)\,\dd u\) and
+\[
+ \mathcal J(t)=\int_\RR I_3(v) I_2(-v) I_4(-v)\e(-tv)\,\dd v.
+\]
+All \(I_j\) decrease faster than any power by integration by parts.
+For \(1\le t\le2\) Fourier inversion gives
+\[
+ \mathcal J(t)=\iint_{(0,\infty)^2}
+ \frac{w(r)w(s)w((t+r^2+s^4)^{1/3})}{3(t+r^2+s^4)^{2/3}}\,\dd r\,\dd s
+ \gg 1 ,
+\]
+using a fixed small box around \((1,1)\). On every major arc the
+nonzero frequencies in the Poisson formula are negligible to arbitrary
+power since \(q(1+N|\beta|)\le Q+R\ll C N^{-1/16}\).
+Consequently uniformly for \(N\le n\le2N\)
+\begin{equation}\label{major}
+ \int_{\mathfrak M}F(\alpha)\e(-n\alpha)\,\dd\alpha
+ =N^{1/12}\mathcal J(n/N)\sum_{q\le Q}A_q(n)+O(N^{-10}).
+\end{equation}
+Here we used \(ABC/N=N^{1/12}\) and extended the integral in
+\(v=N\beta\) from \([-R/q,R/q]\) using rapid decay and
+\(R/q\ge N^{1/48}\).
+
+Both \(A_q(n)\) and \(b(q)=\sum_a^*|c(q,a)|^2\) are multiplicative
+in \(q\) by the Chinese remainder theorem. We claim
+\begin{equation}\label{bq}
+ \sum_q q^{3/4} b(q)<\infty,\qquad
+ \sum_{h\ge1}p^{3h/4}b(p^h)\ll p^{-5/4}.
+\end{equation}
+For \(p\ge5\) the prime bound for each sum gives \(b(p)\ll p^{-2}\).
+At exponent two all three normalized sums have modulus \(1/p\), so
+\(b(p^2)\le p^{-4}\). For \(h\ge3\), the monomial prime-power bounds give
+\(b(p^h)\ll p^{-7h/6}\), enough for the geometric tail. The fixed
+primes \(2,3\) satisfy the same last bound with an absolute constant.
+
+For prime \(p\) and \(l\ge1\), orthogonality and reduction of the
+frequency fraction give the nonnegative local factor
+\[
+ L_{p,l}(n):=1+\sum_{1\le h\le l}A_{p^h}(n)
+ =p^{-2l}\#\big\{(y,z,x)\bmod p^l:y^3-z^2-x^4\equiv n\bmod p^l\big\}.
+\]
+At \(p=2\) take \(y=1,x=0\), and choose \(z\) modulo 2. At \(p=3\)
+take \(x=1,z=0\), and choose \(y\) modulo 3. In both cases a partial
+derivative is a unit. Each nonsingular point lifts with exactly \(p^2\)
+choices at every step. Thus the factors at \(2,3\) are at least \(p^{-2}\).
+They also have an upper bound independent of \(l,n\) by
+\eqref{mono} in its prime-power form, since
+\(|A_{p^h}(n)|\ll p^{-h/12}\).
+
+At \(p\ge5\) we have \(A_p(0)=0\) and \(|A_p(n)|\le6/p\)
+if \(p\nmid n\). Indeed, expanding the three complete sums over
+nontrivial multiplicative characters of orders dividing \(3,2,4\),
+respectively, gives at most \(2\cdot1\cdot3\) terms, each with
+Gauss factors of total modulus \(p^{3/2}\). Their character in the
+numerator \(a\) is nontrivial since the cubic character has order
+three while the others have order dividing four. Hence summing against
+\(\e(-na/p)\) gives zero for \(p\mid n\) and modulus \(\sqrt p\)
+otherwise. At \(p=5\) the cube map is bijective, giving \(A_p(n)=0\).
+The origin is the only possible singular point for \(p\ge5\).
+For \(p\nmid n\), \(L_{p,l}(n)=1+A_p(n)\) for all \(l\).
+For \(p\mid n\) its lower bound is \(1-p^{-2}\) by nonsingular
+lifting, and the upper bound is absolute by summing \(O(p^{-h/12})\).
+
+Let \(P=Q^{1/2}\), and write \(L_p=L_{p,\lfloor\log P/\log p\rfloor}(n)\)
+for \(p\le P\). The preceding estimates and Mertens' bound
+\(\sum_{p\le P}1/p\le\log\log P+O(1)\) show that
+\begin{equation}\label{local}
+ \prod_{p\le P}L_p\gg(\log P)^{-6},\qquad
+ \prod_{p\in\mathcal S}L_p\ll_\eps N^\eps
+ \quad\text{for every }\mathcal S\subseteq\{p:p\le P\}.
+\end{equation}
+In the second bound the primes dividing \(n\) contribute at most
+a fixed constant to the power of the number of distinct factors of \(n\),
+which is \(O_\eps(N^\eps)\), after adjusting \(\eps\).
+
+\section{Averaged truncation and conclusion}
+For a function of the integer \(n\), take \(\|\cdot\|_2\) over
+\(N\le n\le2N\) with counting measure. For any collection \(\mathcal D\)
+of denominators up to \(QP=N^{1/4}\),
+\begin{equation}\label{sieve}
+ \left\|\sum_{q\in\mathcal D} A_q\right\|_2^2
+ \ll N\sum_{q\in\mathcal D} b(q).
+\end{equation}
+Indeed distinct reduced fractions are separated on the circle by
+at least \((QP)^{-2}\). Expanding the square and bounding the geometric
+sums gives an absolute row sum \(O(N+(QP)^2\log(2QP))=O(N)\)
+for the Gram matrix, proving the claim by \(2|ab|\le|a|^2+|b|^2\).
+
+Multiply the \(L_p\) in increasing prime order, starting with \(1\).
+After each multiplication discard terms with denominator above \(Q\).
+Write \(T\) for the final truncated expression. At step \(p\) the discarded
+sum \(D_p\) has distinct denominators \(q\in(Q,QP]\) with largest prime
+\(p\), and \(p^h\Vert q\) for some \(p^h\le P\). By \eqref{sieve},
+multiplicativity and \eqref{bq},
+\[
+ \|D_p\|_2^2
+ \ll NQ^{-3/4}
+ \left(\sum_{h\ge1}p^{3h/4}b(p^h)\right)
+ \left(\sum_{m\ge1}m^{3/4}b(m)\right)
+ \ll NQ^{-3/4}p^{-5/4}.
+\]
+The difference \(\prod_{p\le P}L_p-T\) is exactly the sum of
+\(D_p\prod_{p<p'\le P}L_{p'}\) over \(p\). By \eqref{local} and the
+triangle inequality its norm is
+\[
+ \ll_\eps N^{1/2+\eps}Q^{-3/8}\sum_{p\le P}p^{-5/8}
+ \ll_\eps N^{1/2+\eps}Q^{-3/8}P^{3/8}.
+\]
+Meanwhile \(T\) contains every \(A_q\) with \(q\le P\), and is a subsum of
+\(\sum_{q\le Q}A_q\). The norm of the missing terms is
+\(\ll N^{1/2}P^{-3/8}\) by \eqref{sieve} and \eqref{bq}. Squaring, we get
+\[
+ \left\|\sum_{q\le Q}A_q-\prod_{p\le P}L_p\right\|_2^2
+ \ll_\eps N^{1+\eps}Q^{-3/8}=N^{1-1/16+\eps}.
+\]
+The \(A_q(n)\) are real by pairing opposite frequencies. By \eqref{local}
+and Chebyshev's inequality the sum in \eqref{major} is bounded below by
+a positive constant times \((\log N)^{-6}\), with
+\(O_\eps(N^{1-1/16+\eps})\) exceptions.
+
+For each remaining integer having no representation, the absolute
+minor-arc coefficient is at least a constant times
+\(N^{1/12}(\log N)^{-6}\) by \eqref{major}. Bessel's inequality and
+\eqref{minor} bound the number of these integers by
+\[
+ \ll_\eps N^{7/6-1/20+\eps}N^{-1/6}(\log N)^{12}
+ \ll_\eps N^{19/20+\eps}
+\]
+after readjusting \(\eps\), as claimed.
+
+\section{How close can the cube be to the target?}
+
+Let \(a(n)\) denote the least nonnegative \(y\) in a solution with \(x,z\ge0\), with the
+convention \(a(n)=-1\) if no solution exists. We can shrink the two
+subtracted terms, at a cost in the exponent of the exceptional-set bound.
+
+\begin{theorem}\label{close}
+Fix \(0<\sigma<1/17\) and \(\eps>0\). With at most
+\[
+ O_{\sigma,\eps}\bigl(N^{19/20+17\sigma/20+\eps}\bigr)
+\]
+exceptions among integers in \([N,2N]\), there is a solution with
+\(x,z>0\) and \(0<y^3-n\le 20N^{1-\sigma}\). In particular,
+for these integers
+\[
+ n^{1/3}\le a(n)\le n^{1/3}+\tfrac{20}{3}n^{1/3-\sigma}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(S=N^{1-\sigma}\), \(R=N/S\), and now take
+\(A=S^{1/2}, B=N^{1/3}, C=S^{1/4}\). Use the same weight \(w\)
+with these new scales in \(f_2,f_3,f_4\), respectively.
+Keep \(Q=N^{1/6}\), and give each major arc half-width \(N^{1/48}Q/(qS)\).
+They remain disjoint since \(N^{1/48} Q^2=o(S)\).
+
+For the quadratic and quartic sums the height on major arcs is at most
+\(2N^{1/48}Q\), which is smaller than \(C\) by a fixed power of \(N\).
+For the cube the height is at most \(2RN^{1/48}Q\), likewise smaller than \(B\).
+Thus the same completion works. On putting \(v=N\beta\), the new
+main term in \eqref{major} is
+\[
+ \frac{ABC}{N}\mathcal J_R(n/N)\sum_{q\le Q}A_q(n),\qquad
+ \mathcal J_R(t)=\int_{\RR} I_3(v) I_2(-v/R) I_4(-v/R)\e(-tv)\,\dd v.
+\]
+The tail beyond \(|v|=RN^{1/48}Q/q\) is negligible by rapid decay of \(I_3\).
+In the double integral for the real density replace \(t+r^2+s^4\)
+by \(t+(r^2+s^4)/R\) throughout. The box around \((1,1)\) works
+uniformly for \(R\ge1\). In particular \(\mathcal J_R(t)\gg1\).
+The arithmetic coefficients have not changed.
+
+Use Dirichlet approximation with denominator bound \(\lfloor A\rfloor\)
+and height \(H\le q(1+S|\beta|)<2H\). Again the minor arcs are covered
+with \(Q\le H\le 3A\). The cubic height is between \(H\) and \(2RH\),
+so the completion argument gives
+\[
+ |f_2|^2\ll S/H,\qquad
+ |f_3|^2\ll_\eps N^\eps(B^2H^{-2/3}+RH).
+\]
+The cubic estimate follows directly from the zero and nonzero frequencies
+in the Poisson formula, for which no upper cutoff at \(3A\) is needed.
+In \eqref{pruning} replace the denominator \(N\) by \(S\).
+The fourth moment of the quartic sum on \(E_H\) is now bounded by
+\(O_\eps(N^\eps (H/S)(HC^2+C^4))=O_\eps(HN^\eps)\),
+since \(H\le3A\) and \(A=C^2\). The global cubic fourth moment is unchanged.
+
+Normalize the squared integral by
+\(N(ABC/N)^2=B^2C^2/R\).
+Up to \(H=N^h\), where \(h=13/30-7\sigma/10\), the four normalized terms
+from pruning are, apart from \(O_\eps(N^\eps)\) factors,
+\[
+ \frac{R H^{1/3}}C,\qquad R H^{-2/3},\qquad
+ \frac{R^2H^2}{B^2 C},\qquad \frac{R^2H}{B^2}.
+\]
+Their exponents in \(N\) are at most
+\[
+ -\tfrac{19}{180}+\tfrac{61\sigma}{60},\quad
+ -\tfrac1{9}+\sigma,\quad
+ -\tfrac1{20}+\tfrac{17\sigma}{20},\quad
+ -\tfrac7{30}+\tfrac{13\sigma}{10},
+\]
+respectively. Above this cutoff the normalized bound by
+Cauchy--Schwarz on the two fourth moments is
+\(O_\eps(N^{1+\eps}/(\sqrt H B C^2))\).
+Its exponent at the cutoff, up to \(\eps\), is
+\(-1/20+17\sigma/20\), the largest of the four preceding bounds.
+The saving \((1-17\sigma)/20\) is positive. The arithmetic exception
+estimate saves \(1/16\), so the previous Bessel argument gives the
+asserted exceptional-set bound. Finally \(z^2+x^4\le(4+16)S\)
+by support, and \(y^3-n\ge 3n^{2/3}(y-n^{1/3})\).
+\end{proof}
+
+For example, with \(\sigma=1/30\) the exception bound is
+\(O_\eps(N^{587/600+\eps})\) and the additive excess in the least
+cube coordinate is \(O(n^{3/10})\). Dyadic summation gives the
+same exceptional exponent up to \(X\). Thus \(a(n)/n^{1/3}\) tends
+to one on a set of natural density one. The argument still allows an
+infinite set of exceptions.
+
+\section{A sharper bound from the cubic fourth moment}\label{sec:improved}
+
+\begin{theorem}\label{improved}
+The conclusion of Theorem~\ref{thm} holds with
+\(O_\eps(N^{13/14+\eps})\) exceptions. Outside an exceptional set of
+the same size, the weighted representation count is
+\(\gg N^{1/12}(\log N)^{-6}\).
+\end{theorem}
+
+The key step is to average the nonzero frequencies of the completed
+cubic sum over the numerator of the approximating fraction. The resulting
+correlations are controlled by counting points on plane cubic curves.
+
+For a reduced fraction \(a/q\) let \(g_3(a,q,\beta)\) be the sum of
+the terms with \(m\ne0\) in the Poisson formula for \(f_3(a/q+\beta)\),
+including the prefactor \(B/q\). We keep separate parameters for the
+denominator and the height so that the estimate also applies when the
+three variables have different power scales.
+
+\begin{lemma}\label{lem:averagedcubic}
+For \(1\le H\le K\le N\) one has
+\begin{equation}\label{averagedcubic}
+ \sum_{q\le 2H}
+ \int_{K\le q(1+N|\beta|)<2K}
+ \sum_{a\bmod q}^{*}|g_3(a,q,\beta)|^4\,\dd\beta
+ \ll_\eps \frac{N^\eps}{N}\bigl(B^2KH+K^3\sqrt H\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(\mathbf m=(m_1,\ldots,m_4)\in\Z^4\) put
+\[
+ T_q(\mathbf m)=\frac1q\sum_{a\bmod q}^{*}
+ \prod_{i=1}^{4}\bigl(q^{-1/2} S_3(q,a,m_i)\bigr).
+\]
+At \(p\ge5\) the Weil bound gives \(T_p(\mathbf m)\ll1\). We claim
+\begin{equation}\label{eq:fermatcorr}
+ T_p(\mathbf m)\ll p^{-1/2}
+ \quad\text{if for some \(i\), }\quad
+ p\nmid\Delta_i(\mathbf m):=\prod_{j\ne i}(m_i^3-m_j^3).
+\end{equation}
+Indeed, \(\mathbf m\) is then nonzero modulo \(p\). Let \(V\) be the
+Fermat cubic surface \(\sum x_i^3=0\) in projective \(3\)-space over
+\(\F_p\), and let \(D=V\cap\{\mathbf m\cdot\mathbf x=0\}\).
+Writing \(\#\) for the number of \(\F_p\)-points, orthogonality gives
+\[
+ T_p(\mathbf m)=p^{-2}(1-\#V+p\#D).
+\]
+In fact the omitted \(a=0\) term vanishes. After summing over \(a\),
+the zero vector contributes \(1\) inside the parentheses. Summing over
+the nonzero multiples of each projective point contributes \(p-1\)
+on \(D\) and \(-1\) elsewhere. Also \(\#V=p^2+O(p)\), since
+\[
+ 1+(p-1)\#V=p^{-1}\sum_{a\bmod p}S_3(p,a)^4=p^3+O(p^2).
+\]
+
+To estimate \(\#D\), any line on \(V\) over the algebraic closure
+can be parametrized by four binary linear forms \(L_i\) of joint
+rank two, with \(\sum_i L_i^3=0\). The cubes of at most four pairwise
+nonproportional nonzero linear forms are independent. This follows by
+choosing coordinates and rescaling the forms to \(u+\lambda v\), then
+using the Vandermonde determinant, since \(p>3\). Each proportionality
+class of nonzero \(L_i\) must therefore contain at least two members.
+There must be exactly two pairs, with \(L_i^3+L_j^3=0\) within each pair.
+If the line also lies in the indicated plane, linear independence of
+the two directions forces \(m_i L_i+m_j L_j=0\) within each pair, so
+\(m_i^3=m_j^3\bmod p\). This contradicts the condition in
+\eqref{eq:fermatcorr}.
+
+Consequently \(D\) is a geometrically irreducible plane cubic, since
+any reducible plane cubic over the algebraic closure contains a line.
+Its arithmetic genus is \((3-1)(3-2)/2=1\). The Hasse--Weil bound
+in the form of \cite[p.~468]{Hasse}, valid also for a singular
+absolutely irreducible projective curve, gives \(\#D=p+O(\sqrt p)\).
+This proves \eqref{eq:fermatcorr}.
+
+Write \(q=q_1q_2\), with \(q_1=\prod_{p\ge5,\,p\Vert q}p\).
+Chinese remaindering factors \(T_q\) into local averages, in each of
+which all the \(m_i\) are multiplied by the same unit. This does not
+change the test in \eqref{eq:fermatcorr}. Thus the prime bounds and
+\eqref{cubic} at \(q_2\) give, for any \(i\),
+\begin{equation}\label{eq:compositecorr}
+ |T_q(\mathbf m)|\ll_\eps
+ q^\eps\left(\frac{(q_1,\Delta_i(\mathbf m))}{q_1}\right)^{1/2}
+ \prod_{j=1}^4(q_2,m_j)^{1/2}.
+\end{equation}
+The possible \(q_2\) have the form \(d u^2 v^3\), \(d\mid6\), since
+each prime other than \(2,3\) occurs to exponent zero or at least two.
+Hence \(\sum_{q_2\le2H}q_2^{-1/2}\ll\log(2H)\) over these values.
+
+For \(U\ge1\) we deduce
+\begin{equation}\label{eq:boxcorr}
+ \sum_{q\le2H}\ \sum_{1\le |m_1|,\ldots,|m_4|\le U}
+ |T_q(\mathbf m)|\ll_\eps (HU)^\eps
+ \bigl(HU^2+\sqrt H\,U^4\bigr).
+\end{equation}
+When each value among the four \(m_j\) occurs at least twice, pair
+equal entries and bound the fraction in \eqref{eq:compositecorr} by
+one. The estimate
+\(\sum_{1\le|m|\le U}(q_2,m)\le 2U\tau(q_2)\),
+where \(\tau\) is the divisor function, gives the first term.
+Otherwise fix \(q_2,\mathbf m\) and choose \(i\) whose value occurs
+just once. Then \(0<|\Delta_i|\le8U^9\), and, for \(X=2H/q_2\),
+\[
+ \sum_{q_1\le X}\left(\frac{(q_1,\Delta_i)}{q_1}\right)^{1/2}
+ \le \sum_{d\mid |\Delta_i|}\sum_{k\le X/d} k^{-1/2}
+ \ll \sqrt X\,\tau(|\Delta_i|).
+\]
+Summing the remaining four gcd factors independently using the same
+divisor bound, then summing \(q_2^{-1/2}\), gives the second term of
+\eqref{eq:boxcorr}.
+
+Finally, \(S_3(q,a,m)\) is real by \(r\mapsto-r\), and the integrals
+in the Poisson formula are independent of \(a\). Expanding the fourth
+power before taking absolute values of the correlations, the integral
+bounds with height \(K\) yield, for \(M=K/B\),
+\[
+ \sum_{a\bmod q}^{*}|g_3(a,q,\beta)|^4
+ \ll_J \frac{B^4q}{K^2}
+ \sum_{m_1\cdots m_4\ne0}|T_q(\mathbf m)|
+ \prod_{i=1}^4(1+|m_i|/M)^{-J}.
+\]
+The \(\beta\)-range has length at most \(4K/(qN)\). Sum over \(q\)
+and use \eqref{eq:boxcorr} on successive boxes
+\(\max_i |m_i|\le 2^jM\), \(j\ge0\), taking the difference with the
+previous box for \(j>0\). Boxes with \(2^j M<1\) are empty.
+Taking \(J\) sufficiently large, the result is
+\[
+ \ll_\eps \frac{B^4N^\eps}{KN}(HM^2+\sqrt H\,M^4),
+\]
+as asserted.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{improved}]
+Return to the scales \(A=N^{1/2}, B=N^{1/3}, C=N^{1/4}\), and take
+\[
+ Q=N^{1/5},\qquad R=N^{1/48}Q,\qquad P=Q^{1/2}.
+\]
+The major arcs of half-width \(R/(qN)\) are disjoint as before.
+Their heights are at most \(Q+R\ll C N^{-7/240}\), so Poisson
+summation and the rapid decay of the real factors give \eqref{major}.
+The proof of \eqref{sieve} still applies since \(QP=N^{3/10}\).
+The preceding arithmetic argument therefore bounds the sum in
+\eqref{major} from below by \(\gg(\log N)^{-6}\) outside
+\(O_\eps(N^{1+\eps}Q^{-3/8})=O_\eps(N^{1-3/40+\eps})\) exceptions.
+
+We show that with these new arcs,
+\begin{equation}\label{improvedminor}
+ \int_{\mathfrak m}|F|^2\ll_\eps N^{7/6-1/14+\eps}.
+\end{equation}
+Consider the same dyadic cover \(E_H\), now with \(Q\le H\le3A\).
+For \(H>N^{10/21}\), the global estimate \eqref{cubicfour} and
+\eqref{pruningfour} again give
+\[
+ \int_{E_H}|F|^2\ll_\eps N^{1+\eps} B H^{-1/2}
+ \le N^{7/6-1/14+\eps}.
+\]
+For smaller \(H\), choose one admissible approximation at each point
+of \(E_H\), for instance the first in a fixed ordering. This gives a
+measurable partition. Split \(f_3\) into its zero and nonzero Poisson
+frequencies for that approximation and use
+\(|u+v|^2\le2|u|^2+2|v|^2\). The zero frequency has size
+\(O_\eps(N^\eps B H^{-1/3})\). By \eqref{completion} and
+\eqref{pruning} its contribution divided by \(B^2 C^2=N^{7/6}\) is
+\[
+ \ll_\eps N^\eps\bigl(H^{1/3}/C+H^{-2/3}\bigr)
+ \ll_\eps N^{-1/12+\eps},
+\]
+using \(Q\le H\le3A\).
+
+For the nonzero frequencies, the partition allows us to bound their
+fourth moment by the full sum of integrals in \eqref{averagedcubic}
+with \(K=H\). Apply Cauchy--Schwarz to these frequencies and \(f_4\)
+on \(E_H\), using \eqref{pruningfour} and
+\(|f_2|^2\ll N/H\). Their contribution is
+\[
+ \ll_\eps N^\eps \frac{N}{H} H^{1/2}
+ \left(\frac{B^2 H^2+H^{7/2}}{N}\right)^{1/2}
+ \ll_\eps N^{1/2+\eps}\bigl(B H^{1/2}+H^{5/4}\bigr)
+ \ll_\eps N^{7/6-1/14+\eps},
+\]
+since \(H\le N^{10/21}\). This proves \eqref{improvedminor} after
+summation. By Bessel's inequality the minor-arc coefficient has
+modulus less than half the stated lower bound for the major-arc term
+outside \(O_\eps(N^{13/14+\eps})\) exceptions. Since \(3/40>1/14\),
+the arithmetic exceptions fit into the same bound.
+\end{proof}
+
+\subsection{Smaller cube coordinates with the averaged estimate}
+
+The fourth moment estimate also strengthens Theorem~\ref{close}.
+Here we reuse \(S=N^{1-\sigma}\), \(R=N/S\) and the three scales
+\(A=S^{1/2}\), \(B=N^{1/3}\), \(C=S^{1/4}\) of that theorem.
+
+\begin{theorem}\label{tighter}
+For fixed \(0<\sigma<1/13\) and any \(\eps>0\), all but
+\(O_{\sigma,\eps}(N^{13/14+13\sigma/14+\eps})\) integers \(n\in[N,2N]\)
+admit positive solutions with
+\[
+ 0<y^3-n\le 20 N^{1-\sigma}.
+\]
+There are at least \(\gg_{\sigma,\eps} N^{1/12-3\sigma/4-\eps}\)
+distinct such \(y\) for each nonexceptional integer.
+\end{theorem}
+
+\begin{proof}
+Use \(Q=N^{1/5}\) and major arcs of half-width \(N^{1/48}Q/(qS)\).
+The two inequalities \(1/5+1/48<(1-\sigma)/4\) and
+\(\sigma+1/5+1/48<1/3\) ensure completion as in Theorem~\ref{close}.
+In \eqref{sieve} the largest denominator is now \(N^{3/10}\), so the
+row sum is still \(O(N)\), giving an arithmetic saving of \(3/40\).
+
+On the minor arcs fix a dyadic \(H\) with \(Q\le H\le 3A\)
+and \(H\le q(1+S|\beta|)<2H\).
+Further subdivide into dyadic intervals \(K\le q(1+N|\beta|)<2K\)
+with \(H\le K\le 2RH\). Count arcs with multiplicity for upper bounds,
+with \(q\le 2H\) throughout.
+Normalize all bounds on the squared integral by \(B^2C^2/R\).
+The cubic zero mode gives, using \eqref{pruning} with \(S\) in place of \(N\),
+\[
+ \ll_\eps N^\eps R\left(H^{1/3}/C+H^{-2/3}\right).
+\]
+The two exponents are at most \(-1/12+13\sigma/12\) and
+\(-2/15+\sigma\), both at most \(-(1-13\sigma)/14\).
+
+Put \(h=10/21-6\sigma/7\). For \(H\le N^h\), summing
+\eqref{averagedcubic} over the indicated \(K\) bounds the integrated
+fourth power of the nonzero cubic modes by
+\[
+ \ll_\eps N^\eps (B^2RH^2+R^3 H^{7/2})/N.
+\]
+By Cauchy--Schwarz with the pruned quartic fourth moment
+\(O_\eps(HN^\eps)\) and the bound \(O(S/H)\) for the quadratic square,
+the resulting normalized contribution is
+\[
+ \ll_\eps N^\eps\left(\frac{R\sqrt H}{B}
+              +\frac{R^2 H^{5/4}}{B^2}\right).
+\]
+Its two exponents at the cutoff are \(-2/21+4\sigma/7\) and
+\(-1/14+13\sigma/14\).
+For \(H>N^h\) return to integration over the \emph{union} of arcs
+and the global fourth moment of the entire cubic sum.
+As in Theorem~\ref{close} the normalized bound is
+\[
+ \ll_\eps \frac{N^{1+\eps}}{\sqrt H B C^2}
+ \le N^{-(1-13\sigma)/14+\eps}.
+\]
+The arithmetic saving \(3/40\) exceeds \((1-13\sigma)/14\).
+By Bessel's inequality we may exclude the integers for which the
+absolute minor-arc coefficient reaches \emph{half} the lower bound
+on the major-arc coefficient, with the claimed exception estimate.
+For every other integer outside the arithmetic exceptional set,
+the weighted count is \(\gg (ABC/N)(\log N)^{-6}\).
+For each fixed \(y\), at most \(4\tau(y^3-n)\ll_\eps N^\eps\)
+pairs \((x,z)\) occur, by the sum-of-two-squares formula applied
+to \((x^2)^2+z^2\). The weight is bounded. Since
+\(ABC/N=N^{1/12-3\sigma/4}\), this proves the multiplicity assertion.
+\end{proof}
+
+For instance, \(\sigma=1/15\) gives
+\(a(n)\le n^{1/3}+\tfrac{20}{3}n^{4/15}\) and at least
+\(\gg_\eps n^{1/30-\eps}\) distinct cube coordinates in this range
+outside \(O_\eps(X^{104/105+\eps})\) exceptions up to \(X\).
+Here \(13/14+13/210=104/105\).
+
+\subsection{A lower bound for the least cube coordinate}\label{lowercount}
+
+Here is an obstruction to further shrinking, purely by counting.
+Fix \(0<\eta<2/9\). If \(N\le n\le 2N\) admits a representation with
+\(y-n^{1/3}\le n^{2/9-\eta}\), then \(y\ll N^{1/3}\) and
+\[
+ x^4+z^2=y^3-n\ll N^{8/9-\eta}.
+\]
+Even allowing zero coordinates, there are only
+\(O_\eta(N^{1/3+(3/4)(8/9-\eta)})=O_\eta(N^{1-3\eta/4})\)
+possible triples, each determining at most one integer.
+This argument counts only integers that have a solution.
+Combining it with Theorem~\ref{tighter} and taking \(\sigma\)
+sufficiently close to \(1/13\), we conclude that for each
+\(\eta>0\), outside a set of natural density zero, \(a(n)>0\) and
+\[
+ n^{2/9-\eta}<a(n)-n^{1/3}<n^{10/39+\eta}.
+\]
+Here large \(\eta\) follow from smaller ones. For example, when \(t\ge1\) is integral, at least \(4t^9\) integers in \([t^9,7t^9)\) admit no solution with \(12(y-\lfloor n^{1/3}\rfloor)<t^2\). The separate Lean file
+\texttt{A266004Counting.lean} verifies a finite version of the counting
+argument for arbitrary integer scales. No analytic upper bound is used
+in that formal calculation.
+
+\subsection{Both signs and multiplicity}
+
+For the two-sided question in \cite{Sun} (whose sign convention replaces \(n\) by \(-n\)), the same fixed-scale
+bound holds for \(1\le |n|\le 2N\), with positive witnesses.
+In the real density formula treat the integrand as zero when
+\(t+r^2+s^4\le0\). For \(0\le t\le2\) use the box around \((1,1)\).
+For \(-2\le t<0\) use a small box around \((1,5/4)\), since
+\(1+(5/4)^4+t\) has cube root strictly between \(3/4\) and \(7/4\)
+uniformly there. The real factor is therefore bounded below.
+All estimates on the minor arcs are independent of \(n\), and the
+arithmetic argument applies unchanged since the counting interval
+has length \(O(N)\) and the bound on distinct prime divisors
+uses only \(1\le |n|\le2N\).
+
+Using the half-main-term threshold as above gives
+\(\gg_\eps N^{1/12-\eps}\) distinct \(y\) outside
+\(O_\eps(N^{13/14+\eps})\) exceptions. One can take
+\(N=X^{14/13-\eta}\) for fixed sufficiently small \(\eta>0\).
+Thus for each \(\delta>0\), all but \(o(X)\) integers
+\(1\le |n|\le X\) have at least \(X^{7/78-\delta}\)
+distinct positive \(y\) in solutions with \(x,z>0\).
+Indeed take \(\eta\) small in terms of \(\delta\), then \(\eps\)
+small enough that \((14/13-\eta)(13/14+\eps)<1\) and
+\((14/13-\eta)(1/12-\eps)>7/78-\delta\).
+This choice of height concerns multiplicity only, and does not preserve
+the short interval of Theorem~\ref{tighter}.
+
+Even these bounds do not rule out a sparse infinite set of exceptions.
+They do not address the existence of an integral solution for a prescribed
+exceptional integer.
+
+\section{The distribution of small gaps}\label{sec:gaps}
+
+The following elementary argument is independent of the minor-arc
+estimates. It counts targets by the \emph{least} possible cube
+coordinate. For a represented positive integer write
+\[
+ g(n)=a(n)-\lfloor n^{1/3}\rfloor .
+\]
+Leave \(g(n)\) undefined otherwise. In this section all coordinates may
+be zero. For fixed integers \(q\ge1\) and \(b\), define
+\[
+ \rho_q(b)=q^{-3}\#\{(y,x,z)\bmod q:y^3-x^4-z^2\equiv b\bmod q\},
+ \qquad V=\int_0^1(1-u^4)^{1/2}\,\dd u .
+\]
+In particular \(\rho_1=1\). Every \(\rho_q(b)\) is positive by the
+local lifting argument above and the Chinese remainder theorem. Here
+\(\rho_q(b)\) is the fraction of all residue triples, not a density
+conditional on the target being in the progression.
+
+\begin{theorem}\label{smallgap}
+Put \(c_q(b)=\frac25(2^{5/6}-1)3^{3/4}V\rho_q(b)\).
+For integers \(1\le H\le N^{1/3}/10\), the number \(G_b(N,H;q)\)
+of represented \(N<n\le2N\) with \(n\equiv b\bmod q\) and \(g(n)\le H\)
+is
+\[
+ c_q(b)H^{3/4}N^{5/6}
+ +O_{q,\eps}\!\left(H^{3/2}N^{2/3+\eps}\right).
+\]
+In particular this is an asymptotic formula uniformly for
+\(1\le H\le N^{2/9-\delta}\) for every fixed \(\delta>0\).
+For the count with \(g(n)=H\), replace \(H^{3/4}\) in the main term by
+\(H^{3/4}-(H-1)^{3/4}\), keeping the same error.
+The latter formula is asymptotic uniformly for
+\(1\le H\le N^{2/21-\delta}\). In particular each fixed positive
+integer gap occurs infinitely often in every residue class.
+\end{theorem}
+
+\begin{proof}
+Set \(Y=N^{1/3}\) and \(D_y=y^3-(y-H)^3\).
+If \(n=y^3-x^4-z^2\) then \(y\ge n^{1/3}\). The bound
+\(y\le\lfloor n^{1/3}\rfloor+H\) is exactly \(x^4+z^2\le D_y\).
+Existence of at least one such triple is equivalent to \(g(n)\le H\).
+
+First count triples with multiplicities. We may use
+\(Y<y\le2^{1/3}Y\) and \(x^4+z^2\le D_y\) in place of the exact
+conditions on \(n,y\), retaining the congruence. Indeed all differences
+occur within \(H+1\) of one of the two endpoints in \(y\). Throughout,
+\(x\ll H^{1/4}Y^{1/2}\), \(z\ll H^{1/2}Y\). Thus changing endpoints
+costs \(O(H^{7/4}Y^{3/2})\) triples.
+
+For fixed \(y\), in any fixed residue classes of \(x,z\bmod q\)
+the count under \(x^4+z^2\le D_y\) is
+\[
+ q^{-2}V D_y^{3/4}+O_q(1+D_y^{1/2}).
+\]
+Indeed count \(z\) first with error at most one and compare the sum
+over \(x\) with the integral of the decreasing function
+\((D_y-x^4)^{1/2}\) on \([0,D_y^{1/4}]\), at mesh \(q\).
+Replace \(D_y^{3/4}\) by \((3H)^{3/4}y^{3/2}\) with relative
+error \(O(H/Y)\). For each residue triple solving the congruence,
+summing \(y^{3/2}\) on the indicated progression gives
+\(q^{-1}\int_Y^{2^{1/3}Y}u^{3/2}\,\dd u+O_q(Y^{3/2})\).
+We obtain the stated main term for the triple count with error
+\[
+ O_q\!\left(H^{1/2}Y^2+H^{7/4}Y^{3/2}\right).
+\]
+
+Next bound the excess of this count (with exact endpoints) over the
+number of distinct targets by the number of pairs of distinct triples
+giving the same integer. Drop the congruence for this upper bound.
+Order the cube coordinates as \(y,y-i\) with \(0\le i\le H\).
+Two triples giving the same target satisfy
+\[
+ (z-z')(z+z')=y^3-(y-i)^3-x^4+(x')^4=:D .
+\]
+For each \(y,i,x,x'\) with \(D\ne0\), the number of pairs \(z,z'\)
+is \(O_\eps(N^\eps)\) by the divisor bound since \(|D|\ll N\).
+There are \(O(Y H (H^{1/4}Y^{1/2})^2)=O(H^{3/2}Y^2)\)
+choices of the four fixed parameters.
+
+If \(D=0\) then \(z=z'\). For \(i=0\) the two triples are identical.
+For each \(y,i\) with \(i>0\), the difference
+\(x^4-(x')^4=y^3-(y-i)^3>0\) determines \(x,x'\) up to
+\(O_\eps(N^\eps)\) possibilities. Indeed \(x-x'\) divides the
+difference and, once fixed, determines \(x'\) by strict monotonicity.
+The common \(z\) has \(O(H^{1/2}Y)\) choices, giving the same
+\(O_\eps(H^{3/2}Y^2 N^\eps)\) bound overall.
+This also absorbs the earlier errors, as \(H\le Y\).
+
+For \(H=0\) only perfect cubes are counted, giving \(O(Y)\).
+Subtract the two consecutive cumulative counts to get the formula for
+\(g(n)=H\). Relative to the main terms, the errors are respectively
+\(O_{q,\eps}(H^{3/4}N^{-1/6+\eps})\) and
+\(O_{q,\eps}(H^{7/4}N^{-1/6+\eps})\), since
+\(H^{3/4}-(H-1)^{3/4}\asymp H^{-1/4}\).
+This proves the two uniform ranges.
+\end{proof}
+
+For a fixed gap the power \(5/6\) thus comes from counting a narrow
+range of triples in which almost every triple determines a different
+target. This calculation neither assumes nor implies that every
+integer is represented.
+
+\section{Reaching the counting exponent by a difference of squares}\label{critical}
+
+We now approach the exponent of Section~\ref{sec:gaps} from the
+other direction. This argument uses a second application of the Weil
+bound, to Kloosterman sums. It is independent of the sixth moment of
+a cubic Weyl sum.
+
+\begin{theorem}\label{critthm}
+For every fixed \(\eta>0\), there exists \(c=c(\eta)>0\)
+such that, with \(O_\eta(X^{1-c})\) exceptions among \(1\le n\le X\),
+there is a representation in positive integers and
+\[
+ n^{2/9-\eta}<a(n)-n^{1/3}< n^{2/9+\eta}.
+\]
+\end{theorem}
+
+The lower bound follows from the elementary count in Section~\ref{lowercount}.
+To prove the upper bound we use a second-moment estimate where the
+difference of two squares is factored before estimating the minor arcs.
+We reset the notation in this section. For a fixed \(0<\lambda<1/100\)
+take
+\[
+ Y=N^{1/3},\qquad W=Y^{1/(3/4-\lambda/2)},\qquad
+ U=W^{1/2},\qquad H=W^2/Y^2=W^{1/2+\lambda}.
+\]
+The scales of \(f_3,f_2,f_4\) are respectively \(Y,W,U\) in the
+definition with weight \(w\). In particular all three powers in the
+phases are unscaled integer powers. Put
+\[
+ \gamma=1/5000,\qquad Q=W^{1/5},\qquad
+ \mathcal B=W^{-2+2\gamma},\qquad M=YHU^2.
+\]
+The major arcs \(\mathfrak M\) now have \((a,q)=1,\ q\le Q\)
+and \(|\beta|=|\alpha-a/q|\le\mathcal B\). They are disjoint for
+large \(N\). As before put \(F=f_3(\alpha)f_2(-\alpha)f_4(-\alpha)\).
+Our goal is
+\begin{equation}\label{criticalminor}
+ \int_{\T\setminus\mathfrak M}|F|^2
+ \ll_\eps YUW+M W^{-\gamma+\eps}.
+\end{equation}
+Here \(YUW/M=U/H=W^{-\lambda}\).
+The key point is that the first summand is the diagonal cost.
+
+Fix a smooth \(\psi\) between zero and one supported on \([-100,100]\)
+and equal to one on \([-40,40]\).
+Write \(G_3(\alpha)\) for
+\[
+ \sum_{\substack{y,i\in\Z\\ i\ne0}}
+  w(y/Y)w((y-i)/Y)\psi(i/H)\e\big(\alpha(y^3-(y-i)^3)\big),
+\]
+and \(G^+_3\) for the same sum including \(i=0\).
+With this cutoff the full integral satisfies
+\begin{equation}\label{fullcut}
+ \int_\T |F|^2 =
+ \int_\T G^+_3(\alpha)|f_2(\alpha)|^2|f_4(\alpha)|^2\,\dd\alpha .
+\end{equation}
+Indeed on any contributing tuple the two cubes differ by at most
+\(20W^2\), and the derivative of the cube on the support is at least
+\(3Y^2/4\). The same support argument will apply to real variables.
+
+\subsection{Cubic differences at intermediate and large denominators}
+
+Write \(P_i(y)=y^3-(y-i)^3\) and let \(q\sim L\) mean
+\(L\le q<2L\). The following estimate is uniform for a slightly
+larger range of \(H\), always with \(W=Y\sqrt H\).
+
+\begin{lemma}\label{lem:criticalmiddle}
+Suppose that \(W^{49/100}\le H\le W^{51/100}\). Uniformly for
+\(W^{1/5}\le L\ll W\) and \(|\beta|\le W^{-2+2\gamma}\),
+\begin{equation}\label{criticalmiddle}
+ \frac1L\sum_{q\sim L}\sum_{a\bmod q}^{*}
+ |G_3(a/q+\beta)|\,|f_4(a/q+\beta)|^2
+ \ll YHU^2 W^{-1/100}.
+\end{equation}
+The implied constant can depend on the weights and on the constant in
+\(L\ll W\).
+\end{lemma}
+
+\begin{proof}
+Below, \(\sum^*\) alone sums over the pairs \(q,a\) in
+\eqref{criticalmiddle}, and the argument of \(G_3,f_4\) in such sums is
+\(a/q+\beta\). The large sieve gives
+\begin{equation}\label{criticalls}
+ \sum^* |G_3|^2\ll_\eps W^{2+\eps} YH,\qquad
+ \sum^* |f_4|^4\ll_\eps W^{2+\eps} U^2 .
+\end{equation}
+Indeed the frequencies of \(G_3\) and \(|f_4|^2\) have absolute size
+\(O(W^2)\). The fractions are separated by \(\gg L^{-2}\), so the
+Gram matrix row-sum argument for \eqref{sieve}, or its dual, costs
+\(O(W^2+L^2\log(2L))\). The shift by \(\beta\) only rotates the Fourier
+coefficients. Every nonzero difference \(y^3-(y-i)^3\) fixes \(i\)
+up to a divisor choice and then fixes \(y\) on the positive support,
+since \(P_i\) is strictly monotone there. The number of contributing
+pairs is \(O(YH)\). For the fourth powers the same reasoning applies
+to nonzero differences, and the zero frequency is \(O(U)\).
+This proves \eqref{criticalls}. Also
+\begin{equation}\label{criticalfourtwo}
+ \sum^* |f_4|^2\ll_\eps W^\eps (L^2 U+L U^2).
+\end{equation}
+To see this, allow all numerators and use orthogonality. Every nonzero
+difference of fourth powers is divisible by \(O_\eps(W^\eps)\) possible
+denominators.
+
+For \(L\ge W^{9/10}\), Cauchy--Schwarz and \eqref{criticalls} bound
+the left side of \eqref{criticalmiddle}, divided by \(YHU^2\), by
+\[
+ \ll_\eps W^\eps \frac{W^2}{L\sqrt{YHU^2}}
+ =W^\eps\frac{W H^{-1/4}}L\le W^{-9/400+\eps}.
+\]
+Henceforth \(L\le W^{9/10}\). Poisson summation in \(y\) for
+each fixed \(i\ne0\) gives
+\[
+ G_3(a/q+\beta)=\sum_{i\ne0}\psi(i/H)\frac{Y}{q}
+ \sum_{k\in\Z} S_i(q,a,k) I_i(q,k),
+\]
+where
+\begin{align*}
+ S_i(q,a,k)&=\sum_{r\bmod q}\e((aP_i(r)+kr)/q),\\
+ I_i(q,k)&=\int_\RR w(u)w(u-i/Y)
+  \e\bigl(\beta P_i(Yu)-kYu/q\bigr)\,\dd u.
+\end{align*}
+Put \(g_i=(q,3i)\). As \(P_i(r)=3ir^2-3i^2r+i^3\), a shift by
+\(q/g_i\) shows that \(S_i\) vanishes unless \(g_i\mid k\).
+Reduction to a primitive quadratic sum then gives
+\[
+ |S_i(q,a,k)|\le\sqrt{2qg_i}.
+\]
+Write \(G_0\) and \(G_1\) for the parts of \(G_3\) with \(k=0\) and \(k\ne0\).
+The bound \(\sum_{0<|i|\ll H}\sqrt{g_i}\ll_\eps Hq^\eps\)
+follows by summing over divisors of \(q\). Thus
+\[
+ |G_0|\ll_\eps YH q^{-1/2+\eps}.
+\]
+By \eqref{criticalfourtwo} its contribution relative to \(YHU^2\)
+is \(\ll_\eps W^\eps(\sqrt L/U+1/\sqrt L)\ll_\eps W^{-1/20+\eps}\).
+
+To estimate \(G_1\) we use cancellation in the numerator average.
+For nonzero \(i,j\) write
+\[
+ B_q(i,j;k,l)=\frac1q\sum_{a\bmod q}^*
+ S_i(q,a,k)\overline{S_j(q,a,l)},\qquad
+ \Delta=ij(i^3-j^3).
+\]
+Let \(q_1=\prod_{p\ge5,\,p\Vert q}p\), \(q_2=q/q_1\).
+We claim that
+\begin{equation}\label{criticalcorr}
+ |B_q(i,j;k,l)|\ll_\eps
+ q^{1+\eps}\sqrt{g_i g_j}
+ \left(\frac{(q_1,\Delta)}{q_1}\right)^{1/2}.
+\end{equation}
+At a prime \(p\mid q_1\) with \(p\nmid\Delta\), completing the square
+uses the identity
+\[
+ P_i(r)=3i(r-i/2)^2+i^3/4 .
+\]
+The Gauss sum for \(S_i(p,a,k)\) is a fixed constant of modulus
+\(\sqrt p\) times the quadratic character of \(3ia\), times
+\[
+ \e\left(\frac{a i^3/4+ki/2-k^2/(12ia)}{p}\right),
+\]
+with divisions in the numerator taken in \(\F_p\). In the product
+with the conjugate for \(j,l\), the dependence of the two quadratic
+characters on \(a\) cancels. The remaining numerator sum is, up to
+a constant phase, a Kloosterman sum with nonzero coefficient
+\((i^3-j^3)/4\) of \(a\). It has modulus at most \(2\sqrt p\) by
+Weil's bound \cite{Weil}, including the elementary case in which
+the coefficient of \(a^{-1}\) vanishes. Thus \(B_p\ll\sqrt p\).
+Chinese remaindering twists \(a,k,l\) by common units at each local
+modulus, which preserves this estimate. At all other prime powers
+use the quadratic bound above. This proves \eqref{criticalcorr}.
+
+Since \(H Y^2=W^2\), the first two derivatives with respect to \(u\)
+of \(\beta P_i(Yu)\) on the support are \(O(W^{2\gamma})\).
+Two integrations by parts on the Fourier transform therefore give
+\[
+ |I_i(q,k)|\ll W^{4\gamma}(1+|k|Y/q)^{-2},\qquad
+ \sum_{\substack{k\ne0\\g_i\mid k}} |I_i(q,k)|
+ \ll W^{4\gamma}\frac{q}{Yg_i}.
+\]
+Expanding \(|G_1|^2\), using \eqref{criticalcorr}, and summing over
+the allowed nonzero frequencies now gives
+\[
+ \frac1q\sum_{a\bmod q}^*|G_1|^2
+ \ll_\eps W^{8\gamma+\eps} q
+ \sum_{0<|i|,|j|\ll H}
+ \left(\frac{(q_1,ij(i^3-j^3))}{q_1}\right)^{1/2}.
+\]
+Here the remaining factor \(1/\sqrt{g_i g_j}\) has been dropped.
+For \(i=j\) the fraction is one. Otherwise \(0<|\Delta|\ll H^5\)
+and
+\[
+ \sum_{q\sim L}\left(\frac{(q_1,\Delta)}{q_1}\right)^{1/2}
+ \ll \sum_{q_2\le2L}\sum_{d\mid|\Delta|}
+       \sum_{m\le 2L/(q_2d)}m^{-1/2}
+ \ll_\eps \sqrt L\,W^\eps.
+\]
+In this formula \(q_2\) ranges over the possible complementary factors,
+each of the form \(d_0u^2v^3\) with \(d_0\mid6\). In particular
+\(\sum_{q_2\le2L}q_2^{-1/2}\ll\log(2L)\).
+We conclude that
+\[
+ \sum^*|G_1|^2
+ \ll_\eps W^{8\gamma+\eps} L^2(HL+H^2\sqrt L).
+\]
+Finally combine this with \eqref{criticalls} for the fourth powers
+by Cauchy--Schwarz. Relative to \(YHU^2\) the contribution is
+\[
+ \ll_\eps W^{4\gamma+\eps}\frac{\sqrt W}{Y}
+ \left(\sqrt{L/H}+L^{1/4}\right)
+ = W^{4\gamma+\eps}
+ \left(\sqrt{L/W}+\sqrt{H/W}\,L^{1/4}\right)
+ \ll_\eps W^{4\gamma+\eps-1/50}.
+\]
+Taking \(\eps\) sufficiently small proves \eqref{criticalmiddle}.
+\end{proof}
+
+\subsection{Restricting the square difference}
+
+Expand \(|f_2|^2\) by \(d=z-z'\). Denote the sum from
+\(|d|>W^{1-\gamma}\) by \(D_{>}(\alpha)\) and the rest by \(D_{\le}(\alpha)\).
+The ranges of \(d\) are symmetric, so in counting solutions we
+interchange \(z,z'\) and \(x,x'\) as needed to put their differences
+on the opposite side from the cubic difference.
+The integrated cost of the \(i=0\) part in \eqref{fullcut} is at most
+\[
+ O_\eps(YUW+YU^2 W^\eps).
+\]
+Indeed \(x=x'\) forces \(z=z'\), and otherwise the nonzero difference
+of fourth powers has \(O_\eps(W^\eps)\) factorizations as a difference
+of squares. For \(i\ne0\) and \(|d|\le W^{1-\gamma}\) a contributing
+tuple must satisfy
+\[
+ \left|D\right|\ll W^{2-\gamma},\qquad
+ D=y^3-(y-i)^3-x^4+(x')^4=z^2-(z')^2.
+\]
+For each \(y,x,x'\) the derivative in \(i\) has size \(\gg Y^2\)
+throughout the relevant interval, so there are \(O(1+HW^{-\gamma})\)
+possible \(i\). For \(D\ne0\), apply the divisor bound to \(z,z'\) as
+before. For \(D=0\), fix \(x,x'\) instead. Their fourth powers have
+nonzero difference, \(i\) divides it, and \(y^3-(y-i)^3\) is strictly
+monotone in \(y\) for fixed \(i\ne0\) when both cube bases are positive.
+Thus the contribution with \(D=0\) is \(O_\eps(U^2 W^{1+\eps})\)
+including all choices of \(z=z'\). In total
+\begin{equation}\label{dremove}
+ \int_\T |F|^2 =
+ \int_\T G_3 D_{>}|f_4|^2
+ + O_\eps(YUW+M W^{-\gamma+\eps}).
+\end{equation}
+
+For each remaining \(d\), the inner sum over \(z\) is
+\[
+ D_d(\alpha)=
+ \sum_z w(z/W)w((z-d)/W)\e\big(\alpha(2dz-d^2)\big).
+\]
+By Poisson summation and integration by parts it has size
+\(\ll_J W(1+W\|2d\alpha\|)^{-J}\) for each \(J\), where
+\(\|\cdot\|\) denotes distance to the nearest integer.
+Except for a negligible error we may therefore require
+\(\|2d\alpha\|\le W^{-1+\gamma}\).
+Reducing the corresponding fraction gives \(a/q\) with \(q\mid 2d\),
+\(q\le4W\) and \(|\beta|\le\mathcal B\).
+For each such fraction the total absolute bound for its assigned
+\(d\)'s is \(O(W^2/q)\).
+Off \(\mathfrak M\) only \(q>Q\) occur. Applying the rational average
+above on dyadic intervals \(L\le q<2L\) starting at \(L=Q\), and integrating over
+\(|\beta|\le\mathcal B\), gives
+\[
+ \left|\int_{\T\setminus\mathfrak M}G_3 D_{>}|f_4|^2\right|
+ \ll W^2\mathcal B\, M W^{-1/100}\log W + O(W^{-10})
+ \ll M W^{-\gamma}.
+\]
+Overlap of the enlarged intervals is harmless for this upper bound.
+
+\subsection{The small denominators}
+
+We next prove that
+\begin{equation}\label{restore}
+ \int_{\mathfrak M}G_3D_{>}|f_4|^2 =
+ \int_{\mathfrak M}|F|^2 + O(M W^{-\gamma}).
+\end{equation}
+First insert \(i=0\) on the left. Bounding all sums trivially,
+the cost is \(O(Y W^2 U^2 Q^2\mathcal B)=O(M W^{-\gamma})\).
+On these arcs Poisson summation in both variables \(y,i\) gives
+\[
+ G_3^+(\alpha)= YH\big|q^{-1}S_3(q,a)\big|^2 J(t)+O(W^{-20}),
+ \qquad t=W^2\beta,
+\]
+where, writing \(\tau=H/Y\), we have
+\[
+ J(t)=\iint w(u)w(u-\tau s)\psi(s)
+  \e\!\left(t\,\frac{u^3-(u-\tau s)^3}{\tau}\right)\,\dd u\,\dd s .
+\]
+Indeed the complete sum factors by the change \((y,i)\mapsto(y,y-i)\).
+All derivatives of the scaled phase polynomial on the support are
+bounded independently of \(\tau\). Nonzero dual frequencies are
+negligible to any power since \(q(1+|t|)\ll W^{1/5+2\gamma}\ll H W^{-1/4}\).
+By integration by parts in \(s\), \(J(t)\ll_j(1+|t|)^{-j}\)
+uniformly, since the derivative of the phase polynomial is
+\(3(u-\tau s)^2\) on the support.
+
+For \(|d|\le W^{1-\gamma}\), if \(q\nmid 2d\), then
+\(\|2d\alpha\|\ge 1/q-2|d|\mathcal B\ge1/(2q)\).
+The preceding Poisson estimate now gives
+\(|D_{\le}|\ll W^{2-\gamma}/q\), counting also \(d=0\).
+Using the quartic major-arc approximation and \eqref{mono}, the cost
+of restoring these \(d\) to the integral with \(G_3^+\) is
+\[
+ \ll_\eps M W^{-\gamma}
+ \sum_{q\le Q}q\, q^{-1}q^{-2/3-1/2+\eps}
+ \int_{\RR}|J(t)|\,\dd t \ll M W^{-\gamma}
+\]
+with a fixed sufficiently small \(\eps\).
+
+It remains to remove the cutoff in \(G_3^+\). The zero frequency
+approximations for \(f_2,f_4\) give the real factors \(I_2(t),I_4(t)\).
+For the ordinary cubic sum the same calculation is valid since
+\(q(1+N|\beta|)\ll W^{1/5+1/4+2\gamma}\ll Y W^{-1/4}\).
+Thus for \(|f_3|^2\) the factor replacing \(J(t)\) is
+\(J_0(t)=\tau^{-1}|I_3(t/\tau)|^2\), precisely the integral defining
+\(J\) with \(\psi\) replaced by one. Both integrals in \(t\) may be
+extended to the real line with negligible error by rapid decay of
+\(I_2,I_4\) and the polynomial bound on \(\tau^{-1}\). Their equality follows from
+\[
+ \int_\RR (J(t)-J_0(t))|I_2(t)I_4(t)|^2\,\dd t=0 .
+\]
+Indeed the inverse Fourier transform of \(|I_2 I_4|^2\) is supported
+in \([-20,20]\) by convolution. Wherever \(\psi(s)-1\ne0\)
+on the support of the other weights, the absolute phase coefficient
+\(|u^3-(u-\tau s)^3|/\tau\) is at least \(3|s|/4>20\).
+This proves \eqref{restore}. Together with \eqref{dremove} it proves
+\eqref{criticalminor}.
+
+\subsection{From the mean square to the least coordinate}
+
+On the same major arcs the pointwise coefficient calculation from
+Theorem~\ref{close} holds with \(S=W^2\), \(R=N/W^2\),
+\(A=W,B=Y,C=U\), and \(|N\beta|\le R W^{2\gamma}\).
+The real factor is bounded below, and \(Q^{3/2}=W^{3/10}\)
+is small enough for \eqref{sieve}. Outside
+\(O_\eps(N^{1+\eps}Q^{-3/8})\) integers the major coefficient
+is \(\gg (YWU/N)(\log N)^{-6}\).
+Since \(N(YWU/N)^2=M\), Bessel's inequality and
+\eqref{criticalminor} give an exceptional fraction
+\[
+ \ll_\eps N^\eps
+ \big(W^{-\lambda}+W^{-\gamma}+Q^{-3/8}\big).
+\]
+Every other target has a positive solution with
+\(y-n^{1/3}\le (20/3)H\). The exponent of \(H\) in \(N\) is
+\((1/2+\lambda)/(9/4-3\lambda/2)\), tending to \(2/9\) as
+\(\lambda\downarrow0\). For a prescribed \(\eta\), first choose
+\(\lambda\) sufficiently small and then \(\eps\) sufficiently small.
+The lower bound in Section~\ref{lowercount} also has a power saving for each
+fixed \(\eta\). Dyadic summation proves Theorem~\ref{critthm}.
+
+\subsection{Fixed multiples of the counting scale}\label{sec:tightness}
+
+One can also control both tails with fixed constants. In particular,
+for every \(\delta>0\) there are constants \(0<c_\delta<C_\delta\)
+such that the set of integers \(n\ge1\) having a positive representation
+and satisfying
+\[
+ c_\delta n^{2/9}<a(n)-n^{1/3}<C_\delta n^{2/9}
+\]
+has lower natural density at least \(1-\delta\).
+More generally, the exceptional set has density zero if the constants
+are replaced by \(1/\omega(n)\) and \(\omega(n)\), respectively, for
+any positive function \(\omega(n)\to\infty\).
+
+Here are the details. Work on \(N<n\le2N\). For each fixed \(0<c\le1\),
+the number of represented integers with \(a(n)-n^{1/3}\le c n^{2/9}\)
+is \(\ll c^{3/4}N\) for all sufficiently large \(N\) depending on \(c\).
+Indeed every such triple has \(y\ll N^{1/3}\) and
+\(x^4+z^2\ll cN^{8/9}\). Counting the possibilities for each coordinate,
+including zero, gives the bound with an absolute implied constant.
+
+For the upper tail choose any fixed \(T\ge7\) and set
+\[
+ H=T N^{2/9},\qquad W=Y\sqrt H,\qquad U=\sqrt W,\qquad Y=N^{1/3}.
+\]
+Keep \(Q=W^{1/5}\), \(P=\sqrt Q\), \(\gamma\), \(\mathcal B\) and
+\(M=YHU^2\) as above. For all sufficiently large \(N\) depending on
+\(T\), these scales satisfy \(W^{1/2}\le H\le W^{51/100}\).
+All the estimates leading to \eqref{criticalminor} are uniform in
+this range, since they only use these inequalities and
+\(H=W^2/Y^2\). In particular
+\[
+ M^{-1}\int_{\T\setminus\mathfrak M}|F|^2
+ \ll_\eps T^{-3/4}+W^{-\gamma+\eps},
+ \qquad \frac{YUW}{M}=\frac{U}{H}=T^{-3/4}.
+\]
+
+We need a lower bound for the arithmetic factor that does not decrease
+with \(N\). Assume \(P>T\). For \(p>T\), the prime estimates above imply
+\[
+ \log L_p\ge A_p(n)-O(p^{-2}).
+\]
+Indeed if \(p\nmid n\) this follows from \(L_p=1+A_p(n)\) and
+\(|A_p(n)|\le6/p\), while for \(p\mid n\) we have \(A_p(n)=0\)
+and \(L_p\ge1-p^{-2}\). By \eqref{sieve} and \(b(p)\ll p^{-2}\),
+\[
+ \sum_{N<n\le2N}\left|\sum_{T<p\le P} A_p(n)\right|^2\ll N/T .
+\]
+Thus outside \(O(N/T)\) exceptions the product over \(T<p\le P\)
+is bounded below by a positive absolute constant. The proof of
+\eqref{local} for the primes up to \(T\) gives
+\(\prod_{p\le P}L_p\gg(\log T)^{-6}\) there. By the mean-square
+truncation estimate, \(\sum_{q\le Q}A_q(n)\) has the same lower
+bound up to a constant outside a further
+\(O_\eps(N^{1+\eps}Q^{-3/8}(\log T)^{12})=o_T(N)\) exceptions,
+taking \(\eps\) small enough.
+
+The major coefficient is now \(\gg (YWU/N)(\log T)^{-6}\).
+Since \(N(YWU/N)^2=M\), Bessel's inequality bounds the number of
+integers with no positive representation in the prescribed support by
+\[
+ \ll N\left(T^{-1}+T^{-3/4}(\log T)^{12}\right)+o_T(N),
+\]
+with an absolute implied constant in the first term for the fixed
+weights. Each remaining integer has a positive representation with
+\(y-n^{1/3}\le(20/3)T n^{2/9}\).
+Dyadic summation and passage to the upper density bound the two
+exceptional proportions together by
+\[
+ \ll c^{3/4}+T^{-1}+T^{-3/4}(\log T)^{12}.
+\]
+Taking \(c\) small and \(T\) large proves the first assertion with
+\(c_\delta=c\) and \(C_\delta=7T\). For the second assertion, each
+such fixed interval is eventually contained in the interval with
+multipliers \(1/\omega(n)\) and \(\omega(n)\). Now let
+\(\delta\) tend to zero.
+
+\section{A conditional improvement in the exceptional exponent}
+
+The cubic case of Hypothesis \(K^*\) asserts that for every
+\(\eps>0\) and \(P\ge 2\) one has
+\begin{equation}\label{eq:hypk}
+ \int_{\T}\left|\sum_{1\le u\le P}\e(\alpha u^3)\right|^6
+ \,\dd\alpha\ll_\eps P^{3+\eps}.
+\end{equation}
+Theorem 3 of J.~Li and S.~Zhai,
+\href{https://hexagonmath.org/pdf/2612.02121v2}{\emph{Waring--Goldbach
+for cubes and Prachar}, Hexagon preprint 2612.02121v2, 14 December 2026},
+claims this estimate. We have not independently verified their proof.
+We state the implication separately. All preceding bounds are independent
+of \eqref{eq:hypk}.
+
+\begin{theorem}\label{thm:conditional}
+Assume \eqref{eq:hypk}. For fixed \(0\le\sigma<1/9\) and any
+\(\eps>0\), all but
+\(O_{\sigma,\eps}(N^{11/12+3\sigma/4+\eps})\) integers \(n\in[N,2N]\)
+admit \(\gg_{\sigma,\eps} N^{1/12-3\sigma/4-\eps}\) distinct positive
+\(y\) with \(0<y^3-n=z^2+x^4\le20N^{1-\sigma}\) for positive \(x,z\).
+\end{theorem}
+
+\begin{proof}
+Use the notation of Theorem~\ref{tighter}. Write
+\(\delta=(1-9\sigma)/12\), so that \(ABC/N=N^\delta\).
+Use \(Q=N^{2/9}\) and major arcs of half-width \(N^\lambda Q/(qS)\)
+where \(\lambda=(1/9-\sigma)/8\). They are disjoint for large \(N\),
+and
+\[
+ 2/9+\lambda<(1-\sigma)/4,\qquad
+ 2/9+\lambda+\sigma<1/3 .
+\]
+Hence the same major-arc approximation applies. The denominators in
+\eqref{sieve} are at most \(Q^{3/2}=N^{1/3}\), so the arithmetic
+exceptional set has size
+\(O_\eps(N^{1+\eps}Q^{-3/8})=O_\eps(N^{11/12+\eps})\).
+
+For \(Q\le H\le B\) use the second-moment pruning bound for \(f_4\)
+and the completion bounds for \(f_2,f_3\) from Theorem~\ref{close}.
+Dividing \(\int_{E_H}|F|^2\) by \(B^2C^2/R\), the resulting bound
+apart from \(O_\eps(N^\eps)\) factors is
+\[
+ \frac{R H^{1/3}}{C}+RH^{-2/3}
+ +\frac{R^2 H^2}{B^2 C}+\frac{R^2H}{B^2}
+ \le N^{-5\delta/3}+N^{\sigma-4/27}
+     +N^{-3\delta}+N^{2\sigma-1/3}
+ \ll N^{-\delta}.
+\]
+
+For \(B\le H\le3A\) apply the proof of \eqref{pruning} to the cubic
+sum, with arc half-width \(2H/(qS)\). Nonzero differences of cubes
+are \(O(N)\), so the same divisor estimate gives
+\[
+ \int_{E_H}|f_3|^2\ll_\eps N^\eps (H/S)(HB+B^2)
+ \ll_\eps N^\eps H^2B/S.
+\]
+By orthogonality and the bounded weights, \eqref{eq:hypk} at \(P=2B\)
+implies \(\int_\T|f_3|^6\ll_\eps B^3N^\eps\). Combining these bounds with
+\(\int_{E_H}|f_4|^4\ll_\eps HN^\eps\) by H\"older's inequality gives
+\[
+ \int_{E_H}|F|^2
+ \ll_\eps N^\eps\frac SH
+ \left(\frac{H^2 B}S\right)^{1/4}(B^3)^{1/4}H^{1/2}
+ =N^\eps B S^{3/4}
+ =N^{-\delta+\eps}B^2C^2/R .
+\]
+Summing over heights and using the half-main-term threshold and the
+same bound on pairs \((x,z)\) per \(y\) as in Theorem~\ref{tighter}
+proves the result.
+\end{proof}
+
+At \(\sigma=0\) this would improve the exponent in
+Theorem~\ref{improved} to \(11/12\). Theorem~\ref{critthm} already
+reaches the limiting exponent of the least-coordinate gap without
+assuming \eqref{eq:hypk}. Neither conclusion excludes individual
+exceptions.
+
+\begin{thebibliography}{9}
+\bibitem{Roth} K. F. Roth, Proof that almost all positive integers are
+sums of a square, a positive cube and a fourth power, \emph{J. London Math. Soc.}
+24 (1949), 4--13.
+\href{https://doi.org/10.1112/jlms/s1-24.1.4}{doi:10.1112/jlms/s1-24.1.4}.
+\bibitem{Weil} A. Weil, On some exponential sums,
+\emph{Proc. Natl. Acad. Sci. USA} 34 (1948), 204--207.
+\href{https://doi.org/10.1073/pnas.34.5.204}{doi:10.1073/pnas.34.5.204}.
+For an exposition of the additive polynomial bound see Appendix E,
+\href{https://www.cambridge.org/core/books/abs/bounded-gaps-between-primes/weil-exponential-sum-bound/67671DDEA0272CDF690C363F311ECCBC}{The Weil Exponential Sum Bound},
+in \emph{Bounded Gaps Between Primes}.
+\bibitem{Hasse} Y. Aubry and M. Perret,
+\href{https://www.i2m.univ-amu.fr/perso/yves.aubry/ManuscriptaMathematica1995.pdf}{Coverings of singular curves over finite fields},
+\emph{Manuscripta Math.} 88 (1995), 467--478.
+See p.~468 for the Weil bound with arithmetic genus.
+\bibitem{OEIS} Z.-W. Sun, \href{https://oeis.org/A266004}{A266004},
+\emph{The On-Line Encyclopedia of Integer Sequences} (2015).
+\bibitem{Sun} Z.-W. Sun, \href{https://mathoverflow.net/questions/301747}{Does each integer have the form
+\(x^4-y^3+z^2\) with \(x,y,z\) positive integers?}, MathOverflow (2018).
+\end{thebibliography}
+\end{document}

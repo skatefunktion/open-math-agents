@@ -1,13 +1,15 @@
 import Std.Tactic
 namespace A266004Finite
-abbrev Rep (n : Nat) := ∃ x y z : Nat, y^3 = x^4+z^2+n
+/-- Bounds for the cube coordinate of a *single* exact witness. -/
+abbrev Rep (n : Nat) := ∃ x y z : Nat, y^3 = x^4+z^2+n ∧
+    y ≤ n^2 ∧ 50*y ≤ 1011*n ∧ (n ≥ 47579 → y ≤ n)
 def checkBlock : Nat → Nat → Nat → Bool
   | 0, _, _ => true
   | k+1, n, bits =>
     let x := bits % 65536
     let y := bits / 65536 % 2097152
     let z := bits / 137438953472 % 2147483648
-    decide (y^3 = x^4+z^2+n) && checkBlock k (n+1) (bits / 295147905179352825856)
+    decide (y^3 = x^4+z^2+n ∧ y ≤ n^2 ∧ 50*y ≤ 1011*n ∧ (n ≥ 47579 → y ≤ n)) && checkBlock k (n+1) (bits / 295147905179352825856)
 theorem sound (k n bits : Nat) (h : checkBlock k n bits = true) :
     ∀ m, n ≤ m → m < n+k → Rep m := by
   induction k generalizing n bits with
