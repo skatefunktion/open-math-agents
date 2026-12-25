@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\m}{\nu}
+\newcommand{\s}{\xi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries A correlation at one prescribed integer\\[3pt]
+\large Complete sums and the diagonal for a cube minus a square and a fourth power}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix an arbitrary positive integer $n$ first. At height $Q^2$, the
+weighted number of representations $y^3-z^2-x^4=n$ is
+$Q^{1/6}$ times a positive constant plus a normalized sum of
+$O_\eps(Q^{11/6+\eps})$ explicit oscillating terms and a smaller error.
+We prove that the sum of the squared moduli of the terms is
+$O_{n,\eps}(Q^{11/6+\eps})$. The proof handles the simultaneous linear
+twists at prime powers. Fourier support and a mean estimate over
+denominators eliminate all $q\le Q^{1/2}(\log Q)^\delta$ for each
+$0<\delta<1-1/\sqrt{2}$. One upper bound on the off-diagonal
+correlations would suffice for infinitely many representations at the
+prescribed integer. This last bound is open here.
+\end{abstract}
+
+\section{The criterion}
+Write $f(z,y,x)=y^3-z^2-x^4$, $\e(t)=\exp(2\pi i t)$ and
+$\e_q(t)=\e(t/q)$. Fix a nonnegative smooth weight $w$ supported in
+a sufficiently small neighborhood of $(1,2^{1/3},1)$, positive there,
+and put
+\[
+ B=Q^{2/3},\quad C=Q^{1/2},\qquad
+ R_n(Q)=\sum_{\substack{z,y,x\in\Z\\ f(z,y,x)=n}}w(z/Q,y/B,x/C).
+\]
+The support lies in the positive octant with $|f|<1/4$ and $z<2$.
+For $\m=(m_z,m_y,m_x)\in\Z^3$ set
+\[
+ K_q(\m)=\sum_{a\bmod q}^{*}\sum_{\s\bmod q}
+ \e_q\big(a(f(\s)-n)+\m\cdot\s\big),\qquad
+ b(\m)=(m_z,Q^{-1/3}m_y,Q^{-1/2}m_x).
+\]
+The first sum is over units and the second over triples. The Fourier transform uses $\e(-\xi\cdot u)$.
+Choose $0<\eta<1/6$, $0<\delta<\kappa=1-1/\sqrt2$ and an integer
+$H>10/\eta$. Take $\omega$ even, nonnegative and Schwartz, of integral
+one on $(0,\infty)$, with $\omega(u)=O(u^{2H})$ at zero and Fourier
+transform supported in $[-1/10,1/10]$. For example, normalize
+$u^{2H}\phi(u)^2$ with $\phi$ the inverse Fourier transform of a
+nonzero smooth real even bump supported in $(-1/20,1/20)$.
+Define
+\[
+ h(t,r)=\sum_{j\ge1}\frac{\omega(tj)-\omega(r/(tj))}{tj},\qquad
+ I(t,\m)=\int_{\R^3}w(\s) h(t,f(\s)-n/Q^2)
+      \e(-b(\m)\cdot\s/t)\,\dd\s .
+\]
+Our finite set $\mathcal D$ consists of $(q,\m)$ satisfying
+\begin{align*}
+ C(\log Q)^\delta<q\le Q^{1+\eta},&\qquad 0<|b(\m)|\le Q^{2\eta},\\
+ m_z\ne0&\ \Longrightarrow\ q>Q^{1-\eta},\\
+ m_z=0,\ m_y\ne0&\ \Longrightarrow\ q>BQ^{-\eta},\\
+ m_z=m_y=0&\ \Longrightarrow\ p\parallel q\text{ for no prime }p\equiv2\pmod3 .
+\end{align*}
+Here $|\cdot|$ denotes the Euclidean norm. Set
+\[
+ U_{q,\m}=\frac{K_q(\m)}{q^2}\frac Qq I(q/Q,\m).
+\]
+\begin{theorem}\label{criterion}
+There is a constant $c_n>0$ independent of $Q$ such that
+\begin{align}
+ Q^{-1/6}R_n(Q)
+   &=c_n+Q^{-1}\sum_{i\in\mathcal D} U_i+
+      O_{n,\eps}((\log Q)^{\delta-\kappa+\eps}),\label{first}\\
+ \sum_{i\in\mathcal D}|U_i|^2 &\ll_{n,\eps} Q^{11/6+\eps}.
+ \label{diag}
+\end{align}
+The count of indices is $O(Q^{11/6+7\eta})$. All constants may
+depend on the fixed weights, $\delta$ and $\eta$. In particular, it would suffice that
+along some unbounded sequence of real $Q$,
+\begin{equation}\label{open}
+ \limsup Q^{-2}
+ \sum_{\substack{i,j\in\mathcal D\\i\ne j}}
+  \operatorname{Re}(U_i\overline{U_j}) < c_n^2 .
+\end{equation}
+\end{theorem}
+Indeed, expanding the square and using \eqref{diag} would give
+$|\sum U_i|\le (c_n-\gamma)Q$ for some $\gamma>0$. The support then
+forces infinitely many positive solutions. Conversely, finitely many
+solutions would force the normalized expression in \eqref{open} to
+converge to $c_n^2$ along the full range of heights.
+There is no estimate of the off-diagonal of this strength in this note.
+The estimate \eqref{diag} alone does not imply cancellation. The
+variable $n$ is never summed or scaled.
+
+\section{Uniform complete sums}
+The main local input is the following estimate, with the maximum
+taken over all three linear coefficients at once.
+\begin{lemma}\label{W}
+Let $W(q)=q^{-2}\max_{\m}|K_q(\m)|$. Then
+\[
+ \sum_{q\le X}W(q)^2\ll_{n,\eps} X^{1+\eps}.
+\]
+\end{lemma}
+\begin{proof}
+Chinese remaindering multiplies $W$, since all three linear
+coefficients receive the same unit twist in each factor and the
+local triples can be chosen independently. We prove convergence of
+$\sum_q W(q)^2/q^{1+\eps}$.
+
+\paragraph{Good primes.}
+Suppose $p\nmid6n$. At exponent one, partition the variables
+$z,y,x$ according to which are nonzero. On each resulting torus
+(including $a$), the Newton polytope at infinity of
+\[
+ P=a(f-n)+\m\cdot\s
+\]
+has full dimension by the monomials $-na$ and $\pm a s_i^{d_i}$
+with $s_i$ denoting the surviving coordinates and $d_i\in\{2,3,4\}$. For a face missing the origin, choose a
+linear functional of maximum one exactly on the face. If some
+variable $s_i$ occurs in just one face monomial, its partial derivative
+is nonzero on the torus. Otherwise every occurring $s_i$ has both
+$s_i$ and $a s_i^{d_i}$ on the face. The functional must then give
+$a$ the value $1-d_i$. This can happen for only one $i$, since the
+degrees differ, and $-na$ is absent in this case. The $a$-derivative
+is nonzero. A face with only $-na$ is immediate.
+Thus the polynomial on every torus is nondegenerate. By
+Denef--Loeser \cite[Theorem 1.3 and (1.4)]{DL} and the trace formula,
+the sum on a torus of dimension $d$ is $O(p^{d/2})$ with an absolute
+constant (the polytopes have bounded volume). This proves $W(p)\ll1$.
+
+\paragraph{The ordinary critical points.}
+Write $p^h$ for the modulus, $h\ge2$. A residue class modulo $p$
+contributes zero unless $\nabla P=0$ there, by shifts by $p^{h-1}$.
+The number of critical points with $a\ne0$ modulo $p$ is bounded by
+an absolute constant. Over the algebraic closure write $a=L^{-6}$.
+The equations in $z,y,x$ force
+$z=dL^6$, $y=cL^3$, $x=bL^2$ for at most six triples $(d,c,b)$.
+The remaining polynomial in $L$ has degree at most twelve and
+nonzero constant $-n$.
+
+Keep only the resulting $O(1)$ residue classes of $a$. In the next
+paragraphs all integrals over $p$-adic variables have the probability
+normalization on $\Z_p$. For integral arguments $\e_{p^k}$ uses
+reduction modulo $p^k$.
+
+\paragraph{A one-dimensional estimate.}
+For $2\le j\le4$ define, for integral $k\ge0$,
+\[
+ d_j(k)=\min_{r\in\Z_{\ge0}}\{r+(k-jr)_+/2\}
+  =\lfloor k/j\rfloor+\min(1,(k\bmod j)/2).
+\]
+On one class $a\equiv a_0\bmod p$, let $G$ have an integral
+Taylor expansion in $a-a_0$ with a unit coefficient in some degree
+$1,\ldots,j$. Then
+\begin{equation}\label{one}
+ \left|\int_{a_0+p\Z_p}\e_{p^h}(G(a))\,\dd a\right|
+ \ll p^{-d_j(h)}.
+\end{equation}
+Here $p\ge5$. To see this, first consider on the whole of $\Z_p$
+a convergent power series with integral coefficients tending to zero
+whose reduction is a polynomial of degree $b$ between one and $j$.
+For $h=1$ use the polynomial Weil bound (linear sums vanish).
+For $h\ge2$ only the roots modulo $p$ of the reduced derivative
+survive. At a root of multiplicity $l-1$, substitute $a=a_0+pT$ and
+remove the constant. The largest common power $p^v$ of the coefficients
+has $2\le v\le l$, and after division the reduction has degree at
+most $v$ and at least one. The class costs $p^{-1}$ if $v\ge h$,
+otherwise use the same assertion at $h-v$. The inequality
+$1+d_j((h-v)_+)\ge d_j(h)$ follows from the minimum formula.
+The constants stay bounded by induction on $j$ and then on $h$:
+a branch of reduced degree $j$ requires a root of multiplicity $j-1$
+and is then the only branch, with $v=j$. Otherwise there are at most
+$j-1$ branches of smaller degree. Degree one gives zero at all levels.
+This proves the whole-ball estimate. On the specified initial class
+use the same substitution with $1\le v\le j$ and invoke that estimate.
+This proves \eqref{one}.
+
+\paragraph{Separate the three base variables before summing in $a$.}
+For clarity we estimate the normalized integral $p^{-4h}K_{p^h}(\m)$.
+The $z$-integral by completing the square contributes a constant of
+modulus $p^{-h/2}$ on each retained class of $a$, times the phase
+with argument $m_z^2/(4a)$. For $y$ and $x$ use respectively
+$(j,\sigma)=(3,1),(4,-1)$, with the appropriate linear coefficient
+$m$. Partition a base into the annuli $p^r\Z_p^\times$, $0\le r<h/j$,
+and the ball $p^{\lceil h/j\rceil}\Z_p$. The last ball costs at most
+$p^{-\lceil h/j\rceil}$ and its integral is independent of $a$.
+On an annulus put $k=h-jr>0$. The integral vanishes unless
+$p^{(j-1)r}\mid m$, by summing the lifts of the unit variable modulo
+$p^k$. Otherwise it is
+\[
+ p^{-r}\int_{\Z_p^\times}
+ \e_{p^k}(\sigma a X^j+c X)\,\dd X,\qquad
+ c=m/p^{(j-1)r}.
+\]
+At $k=1$ this costs $O(p^{-r-1/2})$ by Weil, independently of
+the lift of $a$. For $k\ge2$ the only contributing unit classes
+are the at most $j-1$ simple roots of $j\sigma a X^{j-1}+c=0$.
+Each lifts uniquely to
+$X(a)=X(a_0)(a/a_0)^{-1/(j-1)}$. At such a root, writing $X=X(a)+u$,
+the phase polynomial is its critical value plus
+$D(a)u^2(1+uH(u))$ with $D(a)$ a unit and $H$ integral.
+The change $u\mapsto u\sqrt{1+uH(u)}$ preserves measure on $p\Z_p$:
+it induces a bijection at every finite level by lifting, with
+derivative one modulo $p$. The integral over this class is therefore a
+constant of modulus $p^{-r-k/2}$ times the critical phase. This follows
+also for $k=2$ from the quadratic Gauss sum, since all other classes of
+the centered quadratic have zero integral. The constant is independent
+of the lift of $a$, as $D(a)/D(a_0)$ is a square.
+
+Consequently the remaining phase in $a$ at modulus $p^h$ has the form
+\begin{equation}\label{G}
+ G(a)=-na+\frac{m_z^2}{4a}
+       +\sum_{j=3,4} b_j(a/a_0)^{-1/(j-1)},\qquad
+ b_j=-(j-1)\sigma a_0p^{jr}X(a_0)^j ,
+\end{equation}
+with $b_j=0$ for the terminal ball or $k=1$.
+Let $s$ be the number of annuli with $r=0$, among the two bases.
+Modulo $p$ only $s+2$ powers in \eqref{G} need be retained.
+The exponents are drawn from $1,-1,-1/2,-1/3$ and are distinct
+and nonzero modulo $p\ge5$. The matrix of the first $s+2$
+positive Taylor degrees of these powers about $a_0$ is invertible
+modulo $p$: after extraction of units it is the Vandermonde
+determinant times the product of the exponents divided by the
+corresponding factorials. Since $n$ is a unit, \eqref{one} applies
+with $j=s+2$. All the power expansions used here are integral on
+this class by the binomial theorem for exponents in $\Z_p$.
+
+Including the $z$-integral, each term thus costs $O(p^{-E})$ with
+\[
+ E\ge
+ \begin{cases}
+ h+d_3(h)+d_4(h),&s=0,\\
+ h+\min(d_3(h),d_4(h))+d_3(h),&s=1,\\
+ 3h/2+d_4(h),&s=2 .
+ \end{cases}
+\]
+In all cases $E\ge19h/12$, and
+$E\ge(3h+1)/2$ for $2\le h\le5$ by direct substitution.
+There are $O((1+h)^2)$ terms. Since $W(p^h)$ is $p^{2h}$ times
+the maximum normalized integral, it follows that
+\[
+ \frac{W(p^h)^2}{p^h}\ll (1+h)^4
+ \begin{cases}p^{-1},&2\le h\le5,\\ p^{-h/6},&h\ge6.\end{cases}
+\]
+This yields the required convergence over good primes.
+
+\paragraph{The finitely many exceptional primes.}
+Here constants may depend on $p,n$. We supply the details because
+a trivial bound at even one prime would not suffice for the lemma.
+It is enough to prove
+$W(p^h)\ll_{p,n}(1+h)^2p^{h/2}$. Partition $a$ into unit balls
+modulo $p^D$ for a sufficiently large fixed $D$.
+The same annular reduction and \eqref{G} apply, with the following
+changes.
+
+For a phase $P(X)=\sigma a X^j+cX$ ($j=2,3,4$), let
+$e=v_p(j(j-1))$ and choose $L>2e+5$. Partition $X$ modulo $p^L$,
+using all of $\Z_p$ for $j=2$ and units otherwise.
+On each ball, $P'$ is constant modulo $p^{L+e}$. If this residue is
+nonzero and $k\ge 2(L+e)+2$, the integral vanishes by shifts by
+$p^{\lceil k/2\rceil}$. Otherwise, for such $k$, Hensel lifting
+gives a critical point in the ball whenever that residue is zero,
+since $v_p(P'')=e$. The shifted quadratic coefficient $D(a)$ has
+valuation $e-v_p(2)$, so the higher terms after extracting
+$D(a)u^2$ are divisible by $p^{L-e}$ on $p^L\Z_p$.
+After rescaling $u=p^L v$, the binomial series for the square root
+is $1$ modulo $p$ with all nonconstant coefficients in $p\Z_p$,
+also at two. The same measure-preserving change works on this ball.
+The quadratic integral is $O_p(p^{-k/2})$ by the Gauss bound after
+rescaling. Its value is constant on each initial $a$-ball, because
+the ratio of the quadratic coefficients is a square there.
+Choose $D$ larger than all the fixed thresholds $2(L+e)+2$ and,
+if necessary, larger still for the finitely many binomial powers
+in \eqref{G} to converge on the ball. This also ensures both the
+critical point formula and its membership in the same $X$-ball.
+For smaller $k$ freeze the integral modulo $p^D$ and use the trivial
+bound, absorbing the fixed factor in $O_p(p^{-k/2})$.
+We may take $h$ large so the quadratic integral is always in the
+first case. These arguments give the same formula \eqref{G} with
+zero coefficient for any frozen annulus.
+
+For completeness, we detail the derivative estimate needed at
+these primes. On a fixed ball, suppose an analytic phase $H$ has
+uniformly bounded integral Taylor expansions after rescaling the
+ball to $\Z_p$, with some coefficient of degree $1$ through $j$
+of absolute value bounded below by a fixed positive number at
+every center. Then its normalized oscillatory integral at $p^h$
+is $O(p^{-h/j})$ with constants depending on the bounds and $p$.
+Here it suffices that the coefficients on the unit ball are bounded
+and tend to zero. Subdivide into balls of a sufficiently small fixed
+radius, rescale, and truncate modulo $p^h$. For the derivative
+polynomial $D_0$ of each resulting phase the maximum coefficient norm
+is bounded below, and the largest index attaining it is at most $j-1$:
+the initial lower bound survives with a fixed factor while higher
+coefficients gain additional powers of the small radius. The
+polynomial has at most $j-1$ roots in the closed unit disc over an
+algebraic closure, with multiplicities. Indeed the maximum coefficient
+norm of a product is the product of the norms, and the largest
+maximal index adds, by reduction after normalization. Apply this to
+the linear factorization.
+Outside the balls of radius $R=p^{-h/j+C_0}$ around these roots,
+$|D_0(u)|_p\gg R^{j-1}$ by the same factorization. The Taylor
+coefficient of degree $l\ge2$ of the phase there has norm at most
+$|D_0(u)|_p |l|_p^{-1}R^{1-l}$ by expanding the derivative.
+On balls of radius between $p^{-4}R$ and $p^{-2}R$, the linear term
+strictly dominates the others and the integral is zero for sufficiently
+large fixed $C_0$. Indeed after dividing the increment by its linear
+coefficient times the ball scale, the resulting map on $\Z_p$ is
+the identity plus a polynomial with coefficients divisible by $p$.
+This preserves measure, and the extracted factor has norm greater than
+$p^{-h}$. The omitted balls have total measure $O_p(R)$. This proves
+the derivative estimate, with bounded $h$ absorbed into the constant.
+
+Choose a fixed $M$ large in terms of $p,n$ and count in $s$ the
+annuli $r<M$. The terminal balls have radius at most $p^{-M}$ for
+large $h$. The Vandermonde argument over $\mathbb Q_p$ now gives
+a uniform positive lower bound for at least one of the first $s+2$
+Taylor coefficients when terms with $r\ge M$ are omitted: the
+coefficient of $a/a_0$ is $-na_0$, and the finitely many inverse
+matrices have bounded norms. The omitted terms have coefficients in
+these degrees tending uniformly to zero as $M$ tends to infinity.
+The same bound, up to fixed factors, therefore holds on including
+them and rescaling to the chosen $a$-ball. This reasoning holds at
+each center of the ball since the unit powers there only multiply
+coefficients by units. The derivative estimate gives $O_{p,n}(p^{-h/(s+2)})$.
+For $r<M$ the base integral costs $O_{p,n}(p^{-h/2})$, and otherwise
+it costs $O_p(p^{-h/j})$. The total exponent is again at least
+$19h/12$ up to a fixed additive constant. This is more than required.
+Together with multiplicativity this proves Lemma~\ref{W}.
+\end{proof}
+\section{Cancellation at the quartic transition}
+We now average over denominators with the target held fixed. Write
+$T_q(m)=q^{-2}K_q(0,0,m)$, a shorthand for the vector notation.
+For $p\nmid 6n$ and $p\equiv2\bmod3$, $T_p(m)=0$ because cubing
+permutes the residues. At the other good primes the following
+strictly smaller mean bound, compared with a worst-case estimate,
+is useful.
+
+\begin{lemma}\label{quartic}
+There is an absolute constant $M$ such that for $m\ne0$, $X\ge3$,
+\[
+ \sum_{q\le X}|T_q(m)|\ll_{n,\eps}
+ X(\log X)^{-\kappa+\eps} D(m),\qquad
+ D(m)=\prod_{p\mid m}(1+M/p),\quad \kappa=1-1/\sqrt2.
+\]
+\end{lemma}
+\begin{proof}
+Fix $M$ larger than $2$ and the absolute good-prime bound for $W(p)$.
+At $p\equiv1\bmod3$, $p\nmid6n$, the two nontrivial cubic characters
+and the quadratic character give
+\[
+ T_p(v)=p^{-1/2}\sum_{x\bmod p}\e_p(vx)
+       \big(\gamma_1\chi_1(x^4+n)+\gamma_2\chi_2(x^4+n)\big)
+\]
+for $|\gamma_i|=1$, where $\chi_1,\chi_2$ are the two characters of
+order six, extended by zero. Indeed the cubic complete sum is a sum
+of two Gauss sums times the conjugate cubic characters in $a$, the
+quadratic one is a single Gauss sum times the quadratic character,
+and the final sum over $a\ne0$ is another Gauss sum.
+Parseval and the Weil bound for the nontrivial order-three character
+$\chi_1\overline{\chi_2}$ on the squarefree polynomial $x^4+n$ give
+\[
+ \frac{1}{p-1}\sum_{v\not\equiv0\bmod p}|T_p(v)|^2
+ \le 2+O(p^{-1/2}).
+\]
+Put $g_p(m)^2=(p-1)^{-1}\sum_{v\ne0}|T_p(mv)|^2$ at good primes
+and $g_r=\prod_{p\mid r}g_p$ for squarefree $r$ supported on them.
+The preceding estimate for $p\nmid m$, the bound $M$ for $p\mid m$,
+and Mertens' theorem for the fixed progression $1\bmod3$ show that
+\begin{equation}\label{product}
+ \sum_{r\le X}\frac{g_r(m)}r
+ \le\prod_{\substack{p\le X\\p\nmid6n}}(1+g_p(m)/p)
+ \ll D(m)(\log X)^{1/\sqrt2}.
+\end{equation}
+The sum here is restricted to the indicated squarefree integers.
+
+Factor $q=dk$ where $d$ contains all prime powers at primes dividing
+$6n$ and all remaining prime powers of exponent at least two, and $k$
+is squarefree with $(k,6nd)=1$. Over all possible $d$ one has
+$\sum_d W(d)d^{-1+1/8}<\infty$ by Cauchy--Schwarz, the convergent
+series proved in Lemma~\ref{W} with $\eps=1/8$, and
+$\sum_d d^{-5/8}<\infty$ by the Euler product.
+Thus $d>X^{1/4}$ contributes $O_n(X^{1-1/64})$, using
+$\sum_{k\le Y}W(k)\ll_n Y^{1+1/64}$.
+For fixed smaller $d$ put $Y=X/d$, $\ell=\log\log Y$ and
+$Z=Y^{1/\ell^2}$, taking $X$ large. Split $k=rs$, where $r$ consists
+of the prime factors at most $Z$. The terms $r>Y^{1/4}$ contribute
+at most
+\[
+ W(d)Y\exp(-\ell^2/4)\prod_{p\le Y}(1+\exp(1)M/p).
+\]
+Indeed insert $(r/Y^{1/4})^{1/\log Z}$, use $W(k)\le M^{\omega_0(k)}$
+where $\omega_0$ counts distinct primes, and bound the sum by $Y$
+times its reciprocal-weighted version. This saves every logarithm.
+
+For $r\le Y^{1/4}$ put $U=Y/r$. Chinese remaindering gives
+\[
+ |T_{drs}(m)|\le W(d)M^{\omega_0(s)}
+           |T_r(m\overline{ds})|,
+\]
+where the bar denotes inversion modulo $r$. The average of the
+squared last factor over unit classes of $s$ modulo $r$ equals
+$g_r(m)^2$, since all local twists are by units. We use two bounds:
+\begin{align}
+ \sum_{\substack{s\le U\ \mathrm{squarefree}\\p\mid s\Rightarrow p>Z}}
+ M^{2\omega_0(s)}&\ll_M \frac{U}{\log Y}\ell^{2M^2},\label{roughA}\\
+ \#\{s\le U:s\equiv b\bmod r,\ p\mid s\Rightarrow p>Z\}
+ &\ll \frac{U}{\varphi(r)\log Z}\qquad ((b,r)=1).
+ \label{roughB}
+\end{align}
+For \eqref{roughA}, let $a_s$ be the summand with its restrictions.
+Expand $\log s$ over primes and apply Chebyshev's estimate to get
+$\sum_{s\le U}a_s\log s\ll_M U\sum_{v\le U}a_v/v$.
+The latter reciprocal sum is at most
+$\prod_{Z<p\le U}(1+M^2/p)\ll_M(\log U/\log Z)^{M^2}$.
+Split at $\sqrt U$ and bound the small part directly by the same
+reciprocal sum times $\sqrt U$.
+
+For \eqref{roughB}, use the upper inclusion-exclusion sum through
+$2\lceil 100\ell\rceil$ factors from primes $p\le Z$ not dividing $r$.
+The total rounding error is $Y^{o(1)}$ because every product is at
+most $Z^{2\lceil100\ell\rceil}$. The main sum divided by $U/r$
+differs from $\prod_{p\le Z,\ p\nmid r}(1-1/p)$ by
+$O((\log Y)^{-10})$: the omitted series is bounded by
+$\sum_{j>200\ell}(\sum_{p\le Z}1/p)^j/j!$.
+Mertens' estimate and $U/r\ge Y^{1/2}$ give the claim.
+
+Cauchy--Schwarz in $s$ now gives, for this $r$, a bound
+\[
+ \ll_M W(d)\frac{Y}{r\log Y}\ell^{M^2+1}g_r(m).
+\]
+This is where the inverse twist by the complementary factor is used.
+Sum in $r$ by \eqref{product}, absorb the fixed power of $\ell$ into
+$(\log Y)^\eps$, and sum over $d$ by the convergence above.
+\end{proof}
+
+For later use, $\sum_{1\le m\le H}D(m)\ll H$, by expanding the
+product and using $\prod_p(1+M/p^2)<\infty$. Thus for $N>2$,
+\begin{equation}\label{Dsum}
+ \sum_{m\ne0}D(m)(1+|m|/H)^{-N}\ll_N \min(H,H^N)
+ \qquad(H>0).
+\end{equation}
+
+\section{Exact summation and the real integral}
+Put $c_Q=Q^{-1}\sum_{j\ge1}\omega(j/Q)=1+O_A(Q^{-A})$ for
+every $A>0$, by Poisson summation. For an integer $d$ and sufficiently large $Q$ one has
+\begin{equation}\label{delta}
+ \mathbf1_{d=0}=\frac{1}{c_Q Q^2}
+  \sum_{q\ge1}\sum_{a\bmod q}^*\e_q(ad)\,h(q/Q,d/Q^2).
+\end{equation}
+Indeed group by $k=qj$. Summing over $q\mid k$ and the
+reduced numerators gives $k\mathbf1_{k\mid d}$. For $d\ne0$ the
+two sums over divisors then cancel by $k\mapsto |d|/k$.
+At zero the numerator is $Q\sum_k\omega(k/Q)$, as required.
+The grouping is justified by absolute convergence, using the rapid
+decay at infinity and vanishing at zero of $\omega$.
+Poisson summation in three residue classes now gives
+\begin{equation}\label{identity}
+ Q^{-1/6}R_n(Q)=c_Q^{-1}\sum_{q\ge1}\frac{1}{q^3}
+                       \sum_{\m\in\Z^3}K_q(\m)I(q/Q,\m).
+\end{equation}
+The prefactor follows from $QBC/Q^2=Q^{1/6}$.
+
+The use of a Fourier cutoff in $\omega$ allows us to remove a
+whole range of denominators in this exact identity. Put
+\[
+ \rho(v)=\int_0^\infty\omega(u)\,\frac{\dd u}{u}
+                -\sum_{j\ge1}\frac{\omega(v/j)}j .
+\]
+The function $\rho$ is smooth and decreases faster than any inverse
+power. Indeed for $v>0$ apply Poisson summation at spacing $1/v$
+to the function $s\mapsto\omega(1/s)/s$ on $s>0$, extended by zero.
+This function and all its derivatives are integrable and decay at
+least quadratically. Direct Fourier transformation gives, for $\xi\ne0$,
+\begin{equation}\label{rho}
+ \widehat\rho(\xi)=-\sum_{j\ge1}\widehat\omega(j\xi)
+   =1-\frac1{|\xi|}\sum_{k\ge1}\omega(k/|\xi|).
+\end{equation}
+For the first equality test against smooth functions compactly
+supported away from zero. The series defining $\rho$ can be
+integrated term by term against Schwartz functions by the vanishing
+at zero, and after transformation the sum is locally finite off zero.
+The second equality follows from Poisson summation and evenness.
+The second expression extends smoothly with value one at zero, and
+the first vanishes outside $[-1/10,1/10]$. Thus $\rho$ is Schwartz,
+has integral one and has this compact Fourier support.
+
+We have
+\[
+ h(t,r)=t^{-1}\rho(r/t)+E(t),\qquad
+ E(t)=\sum_{j\ge1}\frac{\omega(tj)}{tj}
+              -t^{-1}\int_0^\infty\omega(u)\frac{\dd u}{u}.
+\]
+For $0<t\le1$, $E(t)=O(t^{2H-2})$ and $E'(t)=O(t^{2H-3})$.
+Apply Poisson summation to $g(u)=\omega(u)/u$ on $u>0$, extended
+by zero. Its Fourier transform decays as $O((1+|\xi|)^{1-2H})$
+by integration by parts. Use the same argument on $u g'(u)$
+for $t E'(t)$. For $t\ge1$ the defining series gives
+\begin{equation}\label{infty}
+ \partial_r^l h(t,r)\ll_l t^{-2H-1}\quad(|r|\le1,\ l\ge0),
+\end{equation}
+using the order of vanishing for $l\le2H$, and the scale of the
+derivatives for larger $l$.
+
+Let $J(u)=\int_{f=u}w\,\dd S/|\nabla f|$, with $\dd S$ surface area.
+This is smooth, compactly supported and $J(0)>0$. Consequently
+\[
+ I(t,0)=\int_\R\rho(v)J(n/Q^2+tv)\,\dd v+E(t)\int w
+\]
+has bounded $t$-derivative uniformly down to zero and limit $J(n/Q^2)$.
+At $t\ge1$ it and its derivative are $O(t^{-2H-1})$ from the defining
+series. By \cite[Theorem 1]{Pointwise}, for this fixed $n$,
+\[
+ \sum_{q\le Y}K_q(0)/q^3=\mathfrak S(n)+O_n(Y^{-1/6}),
+ \qquad \mathfrak S(n)>0 .
+\]
+Partial summation, using
+$Q^{-1}\int_1^Q Y^{-1/6}\,\dd Y\ll Q^{-1/6}$ and the derivative
+bound above $Q$, now gives $c_n=\mathfrak S(n)J(0)$ plus an error
+$O_n(Q^{-1/6})$ for the zero vector in \eqref{identity}.
+
+For any $N>0$ we have, with $b=b(\m)$,
+\begin{align}
+ |I(t,\m)|&\ll_N t^N(1+|b|)^{-N}
+                  &&(0<t\le1,\ m_z\ne0),\label{curv}\\
+ |I(t,\m)|&\ll_N (1+|b|/t)^{-N}
+                  &&(0<t\le1,\ m_z=0),\label{tangent}\\
+ |I(t,\m)|&\ll_N t^{-2H-1}(1+|b|/t)^{-N}
+                  &&(t\ge1).\label{tail}
+\end{align}
+Indeed, the $E(t)$ term at $t\le1$ is $E(t)\widehat w(b/t)$.
+For the other term, Fourier inversion of $\rho$ gives an integral
+with factor $1/t$ and phase
+\[
+ \big(\tau(f(\s)-n/Q^2)-b\cdot\s\big)/t,\qquad |\tau|\le1/10.
+\]
+For $m_z\ne0$ the $z$ component of the gradient of the numerator
+is $-2\tau z-m_z$, of modulus at least $1/2$ on our small support.
+The whole gradient has length $\gg1+|b|$ since $\nabla f$ is bounded.
+Repeated integration by parts proves \eqref{curv}. For $m_z=0$
+use the local coordinates $f,y,x$ instead. The oscillation is then
+linear in $y,x$ and the $L^1$ norm of $t^{-1}\rho((f-n/Q^2)/t)$ in
+the first coordinate is bounded. This proves \eqref{tangent}.
+Finally \eqref{infty} and integration by parts prove \eqref{tail}.
+\section{The diagonal}
+Put $t=q/Q$ and $V_{q,\m}=I(t,\m)/t$. First take $t\le1$. For $m_z\ne0$,
+\eqref{curv} implies
+\[
+ \sum_{m_z\ne0,\ m_y,m_x\in\Z}|V_{q,\m}|^l
+ \ll Q^{5/6}\quad(l=1,2).
+\]
+For $m_z=0$, omitting the zero vector, \eqref{tangent} gives
+\[
+ \sum_{(m_y,m_x)\ne(0,0)} |V_{q,\m}|^l
+ \ll_N (Q/q)^l
+ \begin{cases}
+ (q/C)^N,&q\le C,\\
+ q/C,&C<q\le B,\\
+ q^2/(BC),&B<q\le Q .
+ \end{cases}
+\]
+These estimates follow by summing the decaying weights on a
+rectangular grid of spacings $B/q$ and $C/q$.
+At $t\ge1$ we similarly obtain from \eqref{tail}
+\[
+ \sum_{\m\ne0}|V_{q,\m}|^l\ll Q^{5/6}t^{3-l(2H+2)}.
+\]
+Multiply the $l=2$ estimates by $W(q)^2$ and sum using
+Lemma~\ref{W}. The $m_z\ne0$ part and all $q>Q$ cost
+$O_{n,\eps}(Q^{11/6+\eps})$. In the three ranges for $m_z=0$,
+$q\le Q$, dyadic summation costs respectively, up to
+$O_{n,\eps}(Q^\eps)$ factors,
+$Q^2/C$, $Q^2/C$ and $Q^3/(BC)$. This proves \eqref{diag}.
+
+\paragraph{Removing indices.}
+By Cauchy--Schwarz in Lemma~\ref{W},
+$\sum_{q\le X} W(q)\ll_{n,\eps} X^{1+\eps}$. All errors in this
+paragraph are in the normalized expression \eqref{identity}, hence
+receive a factor $Q^{-1}$ when using $V_{q,\m}$.
+By the $l=1$ estimates the terms with $q>Q^{1+\eta}$ cost
+$O_{n,\eta}(Q^{-2})$, since $H>10/\eta$. For $q\le Q^{1+\eta}$
+the restriction $|b|>Q^{2\eta}$ in the tail costs any extra power of
+$Q^{-1}$ by using more decay, as $|b|/t>Q^\eta$.
+For $m_z\ne0$ and $q\le Q^{1-\eta}$, use the arbitrary gain
+$t^N$ in \eqref{curv}. Similarly for $m_z=0$, $m_y\ne0$ and
+$q\le BQ^{-\eta}$, use $|b|/t\ge B/q$ in \eqref{tangent}.
+These terms are all negligible to any power. For $m_z=m_y=0$ a
+prime $p\equiv2\bmod3$ with $p\parallel q$ annihilates the cubic
+sum by Chinese remaindering, including $p=2$.
+
+It remains to remove the quartic twists with
+$q\le C(\log Q)^\delta$. On a dyadic interval $X/2<q\le X$ therein,
+by \eqref{tangent} their total absolute contribution is at most
+\[
+ \ll_N \frac1X\sum_{m\ne0}(1+|m|C/X)^{-N}
+          \sum_{q\le X}|T_q(m)|
+ \ll_{n,\eps,N}
+ (\log(2X))^{-\kappa+\eps}\min(X/C,(X/C)^N),
+\]
+by Lemma~\ref{quartic} and \eqref{Dsum}, with bounded $X$ immediate.
+Sum geometrically above $X=\sqrt C$, and use the power factor for
+smaller $X$. The result is
+$O_{n,\eps}((\log Q)^{\delta-\kappa+\eps})$.
+Since $BQ^{-\eta}>C(\log Q)^\delta$ for $\eta<1/6$, the stated
+restrictions now remove all the required indices. The resulting series of absolute values grows at most
+polynomially in $Q$ by the same estimates, allowing $c_Q$ to be replaced by one with negligible
+error. This proves \eqref{first} and Theorem~\ref{criterion}.
+\begin{thebibliography}{9}
+\bibitem{DL} J. Denef and F. Loeser,
+\href{https://webusers.imj-prg.fr/~francois.loeser/inv91.pdf}
+{Weights of exponential sums, intersection cohomology, and Newton polyhedra},
+Invent. Math. 106 (1991), 275--294.
+\bibitem{Pointwise} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Pointwise.tex}
+{The singular series at a fixed integer}, research draft for A266004.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={A cubic path at a fixed integer},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries A cubic path at a fixed integer\\[4pt]
+\large Four prime factors for nineteen residue classes}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a pair, primitive away from two, on the surface
+defined by a cube minus two squares. A line in an auxiliary plane
+gives integral coordinates of degrees two, three and three.
+We force irreducibility of a cubic using one extra prime.
+This improves the almost-prime bound for every residue class
+compatible with this type of integral polynomial path.
+\end{abstract}
+\section{Result and starting identity}
+\begin{theorem}\label{four}
+Fix any positive integer $n$ with
+\[
+ n\bmod8\in\{0,3,4,6,7\},\qquad n\not\equiv8\pmod{32}.
+\]
+For any positive integers $M,B$ there are arbitrarily large
+positive integers $x$ such that infinitely many triples of integers
+$y,z,d>B$ satisfy
+\[
+ y^3=x^4d^2+z^2+n,\qquad d\equiv1\pmod M,\qquad\Omega(d)\le4.
+\]
+Here $\Omega$ counts prime factors with multiplicity. Moreover
+$\gcd(d,nx)=1$ and no prime up to $B$ divides $d$.
+One can take $x$ prime except for one additional factor of two
+when $n\equiv24\pmod{32}$.
+\end{theorem}
+
+We use the companion paper \emph{An almost-prime coefficient at a
+prescribed target}, abbreviated as [G]. The auxiliary line below
+occurs in the earlier note
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/RotatedPlus.md}{Quadratic paths with two cubic coordinates}.
+The issue here is to produce an initial integral pair with enough
+control to solve its linear equation and to sieve the resulting cubic.
+We never assume an initial solution of $y^3=x^4+z^2+n$.
+
+Write $F=(a,b)$, also identified with $a+ib$, and $W=(v,w)$.
+Suppose
+\begin{equation}\label{input}
+ Q=|F|^2=r^3-n,\qquad F\cdot W=3r^2/2.
+\end{equation}
+Set
+\begin{equation}\label{output}
+ Y=|W|^2-2r,\qquad U=F+(Y-r)W.
+\end{equation}
+Then $|U|^2=Q+3r^2(Y-r)+(Y-r)^2(Y+2r)=Y^3-n$.
+If $r$ is even and $g=\gcd(a,b)>0$ divides $3r^2/2$, the integral
+solutions of the dot product equation are
+\[
+ W=W_0+t(-b/g,a/g),\qquad t\in\Z .
+\]
+The goal is to achieve $U_1=x^2d$ for a suitable $x$ and a positive
+almost-prime $d$. Locally we will require $r,F,W$ integral with
+$r-\theta=\alpha\bar\alpha$ and $F$ the cubic norm of $\alpha$
+as in [G], where $\theta^3=n$. At odd primes we will require at
+least one component of $F$ to be a unit.
+
+\section{The local construction at two}\label{sec:two}
+Write $n=2^m u$ with $u$ odd. We take
+$K=\mathbb Q_2[\theta]/(\theta^3-n)$ and write
+$N$ for the cubic norm from $K[i]$ to $\mathbb Q_2[i]$.
+Conjugation fixes $K$ and changes $i$ to $-i$.
+For Gaussian pairs let $J(a,b)=(-b,a)$.
+
+\paragraph{Local assertion.}
+Suppose
+\[
+ \begin{array}{c|c}
+ m&\text{condition}\\ \hline
+ 0,1,3&u\equiv3\pmod4\\
+ 2\text{ or }m\ge4&\text{none}.
+ \end{array}
+\]
+These are precisely the nineteen classes with
+$n\bmod8\in\{0,3,4,6,7\}$ and $n\not\equiv8\pmod{32}$.
+Put $k=4$ for $m=3$ and $k=1$ otherwise.
+There are an even $r\in\mathbb Z_2$, an element $\alpha\in K[i]$
+and integral Gaussian pairs $F,W$ over $\mathbb Z_2$ satisfying
+\[
+ \alpha\bar\alpha=r-\theta,\qquad N(\alpha)=F,\qquad
+ Q=|F|^2=r^3-n\ne0,\qquad F\cdot W=3r^2/2,
+\]
+\[
+ U=F+(|W|^2-3r)W,\qquad U_1\equiv k\pmod{8k}.
+\]
+In particular $g=2^{\min(v_2(F_1),v_2(F_2))}$ divides $3r^2/2$.
+The quotient $U_1/k$ is a square unit. Thus $x^2$ may be made
+congruent to $U_1$ to any prescribed finite precision by choosing
+$x$ in a suitable integral residue class, with $v_2(x)=v_2(k)/2$.
+
+\subsection{Elementary norm facts}
+Call an element of a field a Gaussian norm if it is a sum of two
+squares there. In any finite extension of $\mathbb Q_2$ with
+integer ring $\mathcal O$, each $1+4a$ with $a\in\mathcal O$
+is a Gaussian norm. Indeed choose $b$ with $b^2\equiv a$
+in the residue field and lift $c^2+c=a-b^2$ from the root zero
+by Hensel's lemma. Then
+$(1+2c)^2+(2b)^2=1+4a$.
+Over $\mathbb Q_2$ a nonzero element is a Gaussian norm exactly
+when its odd part is one modulo four. Sufficiency follows since
+$2$ is a Gaussian norm. Necessity follows by removing a common
+power of two from the coordinates and reducing squares modulo eight.
+
+We record an elementary verification of the norm test in the
+extensions needed below. In the unramified quadratic extension
+$L=\mathbb Q_2(\omega)$, where $\omega$ is a primitive cube
+root of unity, a unit $v$ whose norm to $\mathbb Q_2$ is one
+modulo four is a Gaussian norm. Divide by a unit square so the
+result is $1+2b$, using bijectivity of squaring in $\mathbb F_4$.
+This preserves the condition on the rational norm. It implies
+$\operatorname{Tr}(b)\equiv0\pmod2$, so $b$ reduces to zero
+or one. The result is therefore $1$ or $-1$ modulo four.
+Both possibilities work since $-1=\omega^2+(\omega^2)^2$.
+
+In the cubic field $L=\mathbb Q_2(\pi)$ with $\pi^3=2$,
+an element whose norm to $\mathbb Q_2$ is a nonzero Gaussian
+norm is itself a Gaussian norm. The uniformizer $\pi=2/\pi^2$
+is a Gaussian norm, so reduce to a unit
+$v=a+b\pi+c\pi^2$ with $a,b,c\in\mathbb Z_2$, $a$ odd.
+Indeed the valuations of the three summands are distinct modulo
+three in the uniformizer normalization. If $b$ is odd divide by
+\[
+ 1+\pi+\pi^2=(1/\pi)^2+((1+\pi)/\pi)^2 .
+\]
+This preserves the norm condition by multiplicativity of the
+two norms, and gives an even coefficient of $\pi$, as one sees
+modulo $\pi^2$. For $b$ even,
+$N_{L/\mathbb Q_2}(v)=a^3+2b^3+4c^3-6abc\equiv a\pmod4$,
+so $a\equiv1\pmod4$. Choose $B,C,E\in\{0,1\}$ with
+$B+2C\equiv c\pmod4$ and $2(B+C+E)\equiv b\pmod4$.
+Then
+\[
+ (1+B\pi+C\pi^2)^2+(E\pi^2)^2\equiv v\pmod{4\mathcal O}.
+\]
+Dividing by this unit reduces to the case $1+4\mathcal O$
+already proved.
+
+When $3\nmid m$, the algebra $K$ is precisely this cubic field.
+Indeed every odd $u$ has a cube root $\lambda\in\mathbb Z_2^\times$
+by lifting, and $\theta$ may be identified with $\lambda\pi^m$,
+a generator when $3\nmid m$. When $3\mid m$ we instead have
+$K=\mathbb Q_2\times\mathbb Q_2(\omega)$, with $\theta$ mapping to
+$2^{m/3}\lambda$ and $2^{m/3}\lambda\omega$.
+
+Once $r-\theta=\alpha\bar\alpha$ with $Q\ne0$ is known,
+we are free to prescribe any Gaussian $F$ of norm $Q$.
+In fact $F/N(\alpha)$ is a norm-one unit of $\mathbb Q_2(i)$.
+It has a cube root there by Hensel's lemma since the residue
+field is $\mathbb F_2$. This root also has norm one, by uniqueness
+of the cube root of unity in $\mathbb Q_2$. Multiply $\alpha$
+by that scalar. Any chosen $F$ is integral, since the norm
+is integral and the quadratic extension is ramified.
+We can negate $F,W$ together, so it suffices below to achieve
+$U_1\equiv\pm k\pmod{8k}$.
+
+\subsection{Explicit choices}
+\paragraph{The case $u\equiv3\pmod4$ and $0\le m\le3$.}
+Take $r=0$. Then $-\theta=-n/\theta^2$ is a Gaussian norm
+in $K$ since $-n$ is one in $\mathbb Q_2$.
+Write $F=g(f,b)$ where $g=2^{\lfloor m/2\rfloor}$ and
+$L=f^2+b^2=-n/g^2$.
+The choice $W=t(-b,f)$ gives
+$U_1=gf-Lbt^3$.
+
+For $m=0$ arrange $f$ odd and $b$ even, and take $t=1$.
+For $m=1$ both $f,b$ are odd and we take $t=0$.
+In both cases both coordinates of $U$ are odd.
+If needed, rotate $F,W$ together by $(1+2i)/(1-2i)$.
+Its real part is one and imaginary part four modulo eight.
+This changes $U_1$ by four modulo eight, giving the desired
+value up to sign.
+
+For $m=2$ arrange $f$ even and $b$ odd. Choose odd $t$ with
+$t^3=(2f-1)/(Lb)$, giving $U_1=1$.
+For $m=3$ both $f,b$ are odd and $L/2$ is a unit.
+Take $t^3=(f-2)/((L/2)b)$, giving $U_1=4$.
+Both cube roots exist by lifting.
+
+\paragraph{The case $m=2$, $u\equiv1\pmod4$.}
+Choose odd $R$ with $2R\equiv u+1\pmod8$, and set $r=2R$.
+Then $Q=4(2R^3-u)=4f^2$ with $f$ an odd unit since the
+parenthesis is one modulo eight. The cubic field norm test applies
+to $r-\theta$. Take $F=(2f,0)$ and $W=(3R^2/f,j)$,
+where $j=0$ or $2$. The two choices change the odd first
+coordinate of $U$ by four modulo eight, as required.
+
+\paragraph{The case $m\ge4$, $m\ne6$.}
+Set $r=2R$ with $R=3$ if $m=4$ and $R=1$ otherwise.
+Then $Q=8(R^3-2^{m-3}u)$ has odd part one modulo four.
+For $3\nmid m$ use the cubic field norm test.
+Otherwise $m\ge9$, and $r-\theta=2(1-\theta/2)$ is twice
+a unit congruent to one modulo four in both factors.
+Write $F=2(f,b)$ with $f,b$ odd.
+
+\paragraph{The case $m=6$.}
+Take $R=\lambda+2$ with $\lambda^3=u$, and $r=4R$.
+Then $Q=2^7(R^2+R\lambda+\lambda^2)$ with odd part
+one modulo four. The first component of $r-\theta$ equals 8.
+The second is four times a unit of rational norm
+$R^2+R\lambda+\lambda^2$, so the quadratic field test applies.
+Write $F=8(f,b)$ with $f,b$ odd.
+
+In both cases $m\ge4$, take
+$W=((3R^2-bj)/f,j)$ for $j=0$ or $4$.
+These satisfy the required dot product. The first coordinate
+of $W$ is odd and changes by four modulo eight. Its square
+and the square of the second coordinate stay fixed modulo eight.
+As $|W|^2-3r$ is odd, the first coordinate of $U$ is odd
+and changes by four modulo eight. This concludes the construction.
+
+\section{The odd primes and the choice of base}
+\subsection{The initial odd primes}
+Include all odd primes dividing $3nM$ and all odd primes
+$\le\max(B,13)$. We claim we can arrange that $U_1$ is a square
+unit at each of them. At $p=3$ or $p\mid n$, the nilpotent
+construction of [G] gives $r\equiv1+\lambda$ and $F\equiv(1,0)$
+modulo $p$, where $\lambda^3\equiv n$. Indeed the square root of
+$1-(\theta-\lambda)$ lifts as a unit in the integral algebra.
+For $p=3$ take $W\equiv(0,0)$ giving $U_1\equiv1$. For
+$p\ge5$ dividing $n$ take $W\equiv(3/2,1/2)$ giving
+$U_1\equiv1/4$. These choices lift to the exact dot product by
+solving for the first coordinate using the unit $a$.
+
+At $p\nmid 6n$ take $r=0$ and $Q=-n$. We may choose any
+$(a,b)$ of norm $Q$ modulo $p$. This follows from the simultaneous
+finite-field norm construction and lifting of [G], since $Q$ is
+a unit. With $W=s(-b,a)$ we have
+\begin{equation}\label{special}
+ U_1=a-Qb s^3 .
+\end{equation}
+For $p\equiv2\pmod3$, take $b\ne0$ and use bijectivity of cubing.
+For $p=7$ take $a\ne0$, $s=0$, choosing the sign of $a$ to obtain
+a square. For the remaining primes $p\ge13$ take $a,b$ both nonzero.
+These choices are possible since the number of norm representations
+is $p\pm1$ and at most four lie on the axes, at most two on either
+single axis.
+For the quadratic character $\psi$ extended by zero we have
+\[
+ \left|\sum_{s\bmod p}\psi(a-Qb s^3)\right|\le2\sqrt p .
+\]
+Indeed the number of cube roots of $u$ is
+$1+\chi(u)+\bar\chi(u)$ for a character of order three, also extended
+by zero. The constant term contributes zero and the other two
+terms are Jacobi sums up to unit scalars, each of magnitude
+$\sqrt p$ by the Gauss sum calculation of [G].
+Thus at least $(p-3-2\sqrt p)/2>0$ values of $s$ work.
+At all odd primes under consideration a nonzero square residue
+lifts to a square unit.
+
+\subsection{The prime in the fourth-power base}
+Let $k=4$ for $n\equiv24\pmod{32}$ and $k=1$ otherwise.
+Locally at two we have $U_1/k\equiv1\pmod8$, so it has an odd
+square root. Choose $x=\sqrt{k}\,p_0$ with $p_0$ a large prime.
+Approximate a local square root of $U_1$ by $x$ sufficiently
+closely at each of the preceding primes, including two, to give
+\begin{equation}\label{res}
+ U_1\equiv x^2\pmod{p^{2v_p(x)+v_p(M)+1}}.
+\end{equation}
+This is possible by the Chinese remainder theorem and Dirichlet's
+theorem on primes in arithmetic progressions applied to $p_0$.
+The required classes of $p_0$ are units, and we choose the sign
+at three to impose $p_0\equiv2\pmod3$. In particular we can
+take $p_0$ outside the preceding set.
+
+At $p_0$ use \eqref{special} with $a,b$ both units. A nonzero
+root of $a-Qbs^3=0$ exists modulo $p_0$ and is simple. Lift $s$
+so that \eqref{res} holds at $p_0$ as well.
+
+\subsection{A prime ensuring irreducibility}
+Choose one further large prime $\ell>19$ congruent to one modulo
+three. Take $r=0$ as before. We can choose $a,b$ both nonzero
+with $a^2+b^2=Q$ modulo $\ell$ such that
+$a/(Qb)$ is a noncube. In fact the number of ratios $a/b$
+available is at least $(\ell-5)/2$, since each ratio comes from
+at most two pairs. This exceeds $(\ell-1)/3$, the number in a
+single cube coset. Thus \eqref{special} is an irreducible cubic
+in $s$ modulo $\ell$. We impose these residues on $(r,F)$, leaving
+$W$ free at $\ell$.
+
+\section{Globalizing with no common odd factor}
+Call the finite set of primes just used $S$. We need the above
+local pairs to sufficiently high precision. At two, the valuation
+of the content of $F$ is finite and is preserved under sufficiently
+small perturbations. Writing $g_2$ for that content, the condition
+$g_2\mid 3r^2/2$ is also preserved, including when the initial
+local value of $r$ is zero.
+Once a global pair approximates its local pair, one can still
+solve for a local $W$ as close as desired to the chosen one.
+Indeed divide the dot product equation by the local content and
+solve for one coordinate with a unit coefficient, fixing the other.
+This lets us require \eqref{res} using only open conditions on
+$(r,F)$ at all primes of $S$ except $\ell$.
+
+Apply the determinant perturbation of [G] at each prime in $S$.
+Choose a common positive integer $h$ supported on $S$ clearing
+the local denominators of the six coefficients of $\alpha$.
+Thus the matrices of [G] can be taken integral locally.
+Choose the determinant $D>0$ by approximation, repair it at
+the local places, and use the construction at new prime divisors
+of $D$ in [G] to ensure that $a$ is a unit there. All those
+new primes exceed $13$ and do not divide $hn$. Write $S'$ for
+the enlarged set. Apply determinant-preserving approximation and
+the three row shears of [G] with scale supported on $S'$.
+This supplies integer polynomials $r,a,b$ in three parameters
+$A,E,T$ satisfying $r^3=a^2+b^2+n$ and preserving all the local
+conditions. For each prime $p\notin S'$ and every fixed $A,E$,
+$a$ as a polynomial in $T$ reduces modulo $p$ to a nonconstant
+polynomial of degree at most eight by the leading-term calculation
+of [G]. It therefore has a nonzero value modulo $p$.
+
+We must also avoid common odd divisors outside $S'$.
+Over $\C$, on the determinant-$D$ variety the simultaneous
+zero set of $a,b$ has dimension at most one. Indeed $r^3=n$ there,
+and the fiber calculation in the paragraph \emph{No vertical components}
+of [G] bounds by one the dimension of each such fiber of $a=0$.
+On $E\ne0$ the three shears are an isomorphism of open sets,
+so $a$ and $b$ are coprime in $\Q(A,E)[T]$.
+Otherwise a common factor of positive degree in $T$ would give
+a surface in this open set. Clearing denominators in a polynomial
+Bézout relation gives
+\[
+ L_1 a+L_2 b=H(A,E),\qquad L_1,L_2\in\Z[A,E,T],\qquad H\ne0.
+\]
+Choose integral $A,E$ with $E H(A,E)\ne0$. For the finitely many
+primes outside $S'$ dividing this value of $H$, impose by CRT
+a value of $T$ with $a\not\equiv0\pmod p$. Thus $a,b$ have no
+common odd prime divisor. Neither coordinate vanishes, by the
+residue conditions at $\ell$.
+
+\section{The cubic and the sieve}
+The resulting pair gives even $r$ and $g=\gcd(a,b)=g_2$
+dividing $3r^2/2$. Solve the integral linear equation for $W_0$.
+Over every $\Z_p$ the direction $(-b/g,a/g)$ is primitive, so
+our integral parametrization extended to $\Z_p$ exhausts the
+local solutions. Apply CRT to $t$ to preserve \eqref{res} at
+$S\setminus\{\ell\}$. Write $t=t_0+L j$ with $L$ supported
+on that set. We can take $L$ divisible by $x^2$ and by sufficiently
+large powers of these primes. Then
+\[
+ f(j)=U_1(t_0+Lj)/x^2\in\Z[j],\qquad f(j)\equiv1\pmod M.
+\]
+It takes only unit values at those primes. At $\ell$ the
+parametrization is an invertible affine reparametrization of
+\eqref{special}, followed by multiplication by a unit. Thus
+$f$ has degree three and is irreducible modulo $\ell$.
+
+There is no fixed prime divisor. It remains to verify this for
+$p\notin S$, all exceeding $13$. At such a prime the full line
+of solutions is attained modulo $p$. If $b$ is a unit and $a$ is
+nonzero modulo $p$, take $v=0$ to obtain $U_1=a$. If $b$ is a
+unit and $a$ vanishes, $v$ is free and $U_1$ has leading
+coefficient one in degree three. If $b$ vanishes, $a$ is a unit,
+$v$ is fixed and $U_1=a+(v^2+w^2-3r)v$ is nonzero as a polynomial
+in $w$, even if $v=0$. In all cases the degree is less than $p$.
+
+In particular $f$ is primitive, so its irreducibility modulo
+$\ell$ proves irreducibility over $\Q$. Reversing $j$ if necessary
+gives positive leading coefficient. Richert's theorem in the form
+quoted by \href{https://arxiv.org/abs/1410.3333}{Irving, p.~1}
+gives arbitrarily large $j$ with $d=f(j)>0$ and $\Omega(d)\le4$.
+Both $Y$ and $|U_2|$ tend to infinity, since $a\ne0$ and
+$|F|^2>0$. This proves Theorem~\ref{four} with $y=Y,z=|U_2|$.
+
+\paragraph{What would remove the coefficient?}
+A positive square value $d=s^2$ gives the original equation with
+fourth-power base $xs$. The sieve alone does not give such a value.
+Indeed for each fixed irreducible cubic the equation $s^2=f(j)$
+is a nonsingular genus-one problem. The choice of the initial pair
+and thus the cubic is still free.
+\section{Can the cubic be made singular?}
+There is a direct reason that this does not work even before
+the extra prime $\ell$ is imposed. The following is an alternative
+proof of the nonaxial case of the earlier
+\href{https://github.com/skatefunktion/open-math-agents/blob/8b0acd4aa1df1dba28b612bea4b24dd5e9eb1865/scratch/oeis-a266004/gaps/A266004TripleRoot.md}{repeated-root classification}.
+The curve below is the one in that descent after scaling the
+coordinates by $4$ and $8$.
+
+\begin{proposition}
+For rational $r,a,b$ satisfying $a^2+b^2=r^3-n$ with $ab\ne0$
+and $n>0$, the cubic $U_1$ on the line \eqref{input} has
+distinct roots. For a fixed such integral triple only finitely
+many integral $W$ on the line can have $U_1$ a square.
+\end{proposition}
+\begin{proof}
+The coordinate $v$ is an affine parameter, and
+\[
+ b^2 U_1=Qv^3-3r^2av^2+(9r^4/4-3rb^2)v+ab^2 .
+\]
+Put $A=a^2/n,\ t=r^3/n$. The discriminant of the right side is
+$27b^2 n^4/16$ times
+\[
+ D=16A^2+8(2-10t-t^2)A+t(t-4)^3.
+\]
+If $D=0$, its discriminant as a quadratic in $A$ is a rational
+square, namely $256(2t+1)^3$. Consequently there is a rational
+$s$ with $s^2=2t+1$, the sign chosen so that
+\[
+ A=(s-3)^3(s+1)/16,\qquad b^2/n=(s-1)^2(3+6s-s^2)/16 .
+\]
+Both quantities are positive, forcing $s>3$.
+For $h=s-3$ their ratio times $((h+2)(12-h^2)/h)^2$ is
+$h(h+4)(12-h^2)$, hence a square.
+Multiplying by $(48/h^2)^2$ gives a rational point with $X=12+48/h$
+on
+\[
+ E:\qquad Y^2=X(X^2-24X-48).
+\]
+
+We prove that $E$ has no point with $X>0$. For a positive rational
+abscissa on $y^2=x(x^2+cx+k)$ with nonzero integer $k$ and integral
+$c$, write $x=d u^2/v^2$ with $d>0$ squarefree and $u,v$ coprime.
+Any negative prime valuation of $x$ is even by the unique leading
+term $x^3$, and a positive odd valuation requires the prime to divide
+$k$ by the term $kx$. Thus $d\mid k$, and
+\[
+ (yv^3/(du))^2=d u^4+c u^2v^2+(k/d)v^4
+\]
+is an integral square. Testing the four candidates $d=1,2,3,6$
+modulo $256$ gives the following necessary conditions:
+\[
+ \begin{array}{c|c|c}
+ c&k&\text{possible }d\\\hline
+ -24&-48&1\\
+ 48&768&1,3
+ \end{array}
+\]
+The companion \texttt{verify\_descent.py} checks all pairs
+$(u,v)$ modulo $256$ with at least one entry odd and verifies
+the polynomial calculations above.
+
+Take a positive $X$ on $E$ with smallest numerator in lowest terms.
+Then $X>25$ and $X$ is a square. Solve $X'+768/X'=4X-48$.
+The discriminant $16Y^2/X$ is a square, and both roots are positive
+abscissas on $y^2=x(x^2+48x+768)$ since the right side there is
+$4X(X')^2$. Their product is $768$, so by the second row of the
+table one root $X'$ is a square. Now solve $x-24-48/x=X'$.
+The discriminant $4XX'$ is a square. Its positive root $x$ is
+an abscissa on $E$ since $x(x^2-24x-48)=x^2X'$. Moreover
+\[
+ X=\frac{(x^2+48)^2}{4x(x^2-24x-48)} .
+\]
+Write $x=i/j$ in lowest terms with $i,j>0$. Since $x>25$ is
+a square, $i\ge36$. The numerator $(i^2+48j^2)^2$ and denominator
+$4ij(i^2-24ij-48j^2)$ have no common prime above three.
+Indeed such a prime would divide $24j(i+4j)$, then $64j^2$,
+contradicting coprimality. In $i^2+48j^2$ the valuation at three
+is at most one and that at two at most six. For the latter the
+only equal-valuation case is $v_2(i)=2$, when division by $16$
+gives $1+3=4$ modulo eight. The reduced numerator of $X$ is thus
+at least $i^4/(2^{12}3^2)>i$, a contradiction.
+
+This proves nonsingularity. The finiteness assertion now follows
+from \href{https://people.math.harvard.edu/~pspark/siegel.pdf}{Siegel's theorem}
+applied to the integral points on $y^2=4b^2 U_1(v)$, since
+$y=2b\sqrt{U_1}$ is integral for every desired solution and $v$
+determines $w$. No uniform bound over different starting triples
+is asserted.
+\end{proof}
+\end{document}

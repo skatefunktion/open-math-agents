@@ -1,0 +1,737 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={An almost-prime coefficient at a prescribed target},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries An almost-prime coefficient at a prescribed target\\[4pt]
+\large Gaussian cubic norms and a square divisor}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We fix the positive target $n$ before constructing any coordinates.
+An auxiliary coefficient $d$ can be made congruent to one modulo
+any prescribed integer, with at most nine prime factors counted with
+multiplicity. The argument combines exact integral solutions of
+$y^3=n+P^2+Z^2$, control of the square divisor of $P$, and
+irreducibility of a surface cut out by a cubic norm. Removing the
+coefficient would solve the original problem. This remains open here.
+\end{abstract}
+
+\section{Statement}
+Write $\Omega(d)$ for the number of prime factors counted with multiplicity.
+\begin{theorem}\label{main}
+Fix positive integers $n,M,B$ and prescribe any positive integer
+$x$ with
+\[
+ v_2(x)=[n\equiv8\pmod{16}].
+\]
+Infinitely many triples of integers $y,z,d>B$ satisfy
+\[
+ y^3=n+z^2+d^2x^4,\qquad d\equiv1\pmod M,\qquad \Omega(d)\le9.
+\]
+The coefficient $d$ can be required to be coprime to $nx$, with
+no prime factor $\le B$.
+\end{theorem}
+\begin{theorem}\label{sf}
+For prescribed $n,M,B$, allowing $x$ to vary, one may replace the
+condition $d\equiv1\pmod M$ by the condition that $d$ be a square
+unit at every prime dividing $M$, and require $d$ to be squarefree.
+We can take $x>B$ with the same valuation at 2 and with $x$
+coprime to $nM$ at odd primes. We retain coprimality of $d$ and
+$n$, allowing $d$ and $x$ to have common factors.
+\end{theorem}
+Here the fourth-power term carries the coefficient. Neither theorem
+gives $d=1$ or an integer solution to the original problem in general.
+The proofs below are on paper. The finite calculation at 2 uses
+\texttt{check\_gaussian.py}, with no third-party dependencies.
+
+\section{The norm and the matrices}
+For two-component vectors write $u\cdot v$ for the standard dot product,
+$|u|^2=u\cdot u$, and $J(u_1,u_2)=(-u_2,u_1)$. Use Gaussian
+multiplication on the same pairs, with $i^2=-1$. These conventions
+work also when $-1$ is a square in the base field.
+
+Let $h$ be a positive integer supported on $2,3$, allowing $1$. For a matrix of
+columns $v,w$ with nonzero determinant $D$, define $u$ by
+\begin{equation}\label{dots}
+ 2u\cdot v=-h^2-n|w|^2,\qquad 2u\cdot w=-|v|^2.
+\end{equation}
+Set
+\begin{align}
+ Y&=(|u|^2+2n v\cdot w)/h^2,\label{Y}\\
+ F&=P+iZ=(u^3+n v^3+n^2 w^3-3nuvw)/h^3.\label{F}
+\end{align}
+Then
+\begin{equation}\label{equation}
+ Y^3=n+P^2+Z^2.
+\end{equation}
+Indeed, put $R=\Q[\theta]/(\theta^3-n)$ and let
+$\alpha=(u+v\theta+w\theta^2)/h$. Conjugation changes $i$ to $-i$
+and fixes $R$. Equations \eqref{dots} give
+$\alpha\bar\alpha=Y-\theta$. Taking the cubic norm, defined as
+the determinant of multiplication even for a product algebra, gives
+\eqref{equation} since the norm of $\alpha$ is \eqref{F}.
+The same calculation applies over local fields.
+
+\section{Local choices}
+
+\subsection{At two}
+Put $k=4$ when $n\equiv8\pmod{16}$ and $k=1$ otherwise.
+We can choose $h\in\{1,2,4\}$ and an integral matrix
+$(v,w)$ of nonzero determinant for which $u,Y,P,Z$ are integral
+and $P/k\equiv1\pmod8$, $Z\equiv n\pmod2$.
+Here are the details of the finite test. For each $0\le a<512$, the
+companion script tries the 35 rows $(h,p,q,r,s,D)$ listed there,
+where $v=(p,q)$, $w=(r,s)$, $D=ps-qr$. It checks one common
+row and one common sign $\epsilon=\pm1$ at $n=a+512j$ for
+$j=0,1,2,3$, requiring integrality of the displayed quantities
+and $\epsilon P\equiv k\pmod{8k}$, $Z\equiv n\pmod2$. For a fixed row the components
+of $u$ are affine in $j$, $Y$ is quadratic and $P,Z$ have degree
+at most three. The first four values of each of these polynomials
+and of $(\epsilon P-k)/(8k)$ and $(Z-n)/2$ are therefore enough, by expansion
+in the basis $\binom{j}{m}$ with integer finite differences.
+Negating both columns negates $u$ and $F$, so the sign can be
+absorbed in the matrix. This proves the claim for all $n$.
+In particular $P/k$ has an odd square root in $\Z_2$.
+
+\subsection{A finite-field observation}
+\begin{lemma}\label{ff}
+For a prime $p>7$ and $b\in\F_p$ one can solve
+$Y^3=b+z^2$ with $z\ne0$. For every odd $p$ the equation can
+be solved if $z=0$ is allowed.
+\end{lemma}
+\begin{proof}
+For $b=0$ take $Y=z=1$. If $p\not\equiv1\pmod3$ use
+$z=1$ and bijectivity of cubing. For $p=7$ the cubes
+$0,1,-1$ minus the squares $0,1,2,4$ give every residue.
+Otherwise put $p=6r+1$, $r\ge2$. If no nonzero $z$ works, the function
+$G(Y)=(Y^3-b)^{3r}$ equals $-1$ except at the roots of $Y^3=b$,
+where it vanishes. Consequently
+$\sum Y^3G(Y)=b\sum G(Y)$ in $\F_p$.
+In the binomial expansions of these sums the only positive exponent
+divisible by $p-1$ is $6r$, since $9r+3<12r$.
+Thus $\sum G(Y)=-\binom{3r}{2r}(-b)^r\ne0$,
+and the ratio of the sums is $-2rb/(r+1)$.
+Equality to $b$ would force $3r+1=0$ in $\F_p$, which is impossible.
+\end{proof}
+
+\subsection{At odd primes}
+\begin{lemma}\label{local}
+Fix $h$ as above. At any odd prime $p$ one may choose
+$v,w\in\Z_p^2$ with determinant nonzero in $\Q_p$,
+$u\in\Z_p^2$, and $P\equiv1\pmod p$. One may instead prescribe
+$P\equiv-1\pmod p$. At any $p>7$ not dividing $n$, one may
+alternatively prescribe $v_p(P)=j$ for any $j\ge1$.
+\end{lemma}
+\begin{proof}
+Work first with $R=\F_p[\theta]/(\theta^3-n)$ and $L=R[i]$,
+where adjoining $i$ means quotienting by $i^2+1$.
+When $p\mid3n$, put $\lambda^3=n$ in $\F_p$, so
+$T=\theta-\lambda$ has $T^3=0$. The element
+$\alpha=1-T/2-T^2/8$ satisfies $\alpha\bar\alpha=1-T$
+and has cubic norm 1. Here $Y=1+\lambda$.
+
+When $p\nmid3n$, use Lemma~\ref{ff} with $b=n+1$
+to prescribe $F_0=1+iz$ and $Y$ such that
+$F_0\bar F_0=Y^3-n$. For the valuation assertion use
+$b=n$, $z\ne0$, $F_0=iz$.
+We construct $\alpha\in L$ with
+\[
+ \alpha\bar\alpha=Y-\theta,\qquad
+ \Nm_{L/\F_p[i]}(\alpha)=F_0 .
+\]
+If $i^2+1$ splits, write $L=R\times R$ with conjugation
+exchanging factors. At least one component of $F_0$ is nonzero.
+In the corresponding factor choose $a\in R^\times$ with cubic norm
+that component. This is possible by surjectivity of finite-field
+norms on each field factor. Take the other factor to be
+$(Y-\theta)/a$. This also covers $Y^3=n$.
+
+If $i^2+1$ is irreducible, $F_0$ and $Y-\theta$ are units.
+The norm to $R$ is surjective on units, factor by factor.
+If $R$ has a linear factor, adjust a solution in that factor
+by the quotient of the desired cubic norm by the current one.
+This quotient has norm one over $\F_p$, so the first equation
+is preserved. If $R=\F_{p^3}$, then $L=\F_{p^6}$.
+The subgroup of order $p^3+1$ having norm one to $R$ maps onto
+the group of order $p+1$ having norm one in $\F_{p^2}$.
+Indeed the cubic norm raises to the power $1+p^2+p^4$ and
+$\gcd(p^3+1,1+p^2+p^4)=p^2-p+1$. This proves simultaneous
+solvability.
+
+Lift $Y$ to $\Z_p$. In the split case lift the unit component
+arbitrarily and define the other by division as above.
+In every other case lift $\alpha$ arbitrarily, then multiply it
+by the square root congruent to one of
+$(Y-\theta)/(\alpha\bar\alpha)$ in
+$\Z_p[\theta]/(\theta^3-n)$. This root exists by successive
+lifting since $2$ is invertible. We now have exactly
+$\alpha\bar\alpha=Y-\theta$ and the specified cubic norm modulo $p$.
+For the valuation assertion, multiply $\alpha$ by
+$(1+ic)/(1-ic)$ with $c\in p\Z_p$. The derivative at zero of
+the real part of the new cubic norm is $-6Z$, a unit. We can
+therefore prescribe $P\equiv p^j\pmod{p^{j+1}}$ by lifting.
+
+Finally perturb the solution as little as necessary, still preserving
+$\alpha\bar\alpha$, to make the determinant nonzero. To see this,
+multiply $\alpha$ by
+$(1+i\tau)/(1-i\tau)$ for $\tau$ sufficiently small in the
+three-dimensional cubic algebra over $\Q_p$.
+The determinant of the columns of $h\alpha$ at $\theta,\theta^2$
+is a rational function of the three coordinates of $\tau$.
+Over an algebraic closure, evaluate at the three distinct roots
+$\lambda_j$ of $\theta^3=n$ and the two choices of $i$,
+getting pairs $a_j,b_j$ with $a_j b_j=Y-\lambda_j$.
+The perturbation replaces these pairs by
+$(a_j t_j,b_j/t_j)$ for three independent variables $t_j$
+by an invertible linear substitution followed by fractional linear maps.
+Up to a nonzero constant the determinant becomes
+\[
+ \sum_{j\bmod3}
+ (a_j b_{j+1}t_j/t_{j+1}-a_{j+1}b_j t_{j+1}/t_j).
+\]
+The monomials are distinct and at least two pairs have nonzero
+product. Hence the function is nonzero and cannot vanish on a
+whole $p$-adic open ball. Recover $u,v,w$ from $h\alpha$.
+Negating $\alpha$ gives the alternative sign.
+\end{proof}
+
+\subsection{Prescribing the fourth-power base}
+\begin{lemma}\label{prescribe}
+At each prime $p\ge5$ one may prescribe $P$ in any residue class
+modulo $p^j$ for $j\ge1$, with the integrality and determinant
+requirements of Lemma~\ref{local}.
+\end{lemma}
+\begin{proof}
+First fix $p\nmid 6n$ and an integer $b$ representing the
+desired residue. Choose $Y^3=n+b^2+z^2$ modulo $p$, with
+$z\ne0$ if possible. This is possible for $p>7$ by
+Lemma~\ref{ff}, and at $5$ by taking $z=1$.
+For $z\ne0$ use the proof of Lemma~\ref{local} with
+$F_0=b+iz$. If the quadratic algebra splits, at least one
+component of $F_0$ is a unit. Otherwise $F_0$ is a unit.
+The construction and lifting apply unchanged, and the derivative
+$-6Z$ is a unit so the constant rotation prescribes $P$ modulo
+$p^j$.
+
+It remains to treat $p=7$ if only $z=0$ is possible.
+Then $n+b^2\ne0\pmod7$ since otherwise $Y=z=1$ works.
+Consequently a nonzero cube root $Y$ lifts to
+$Y^3=n+b^2$ in $\Z_7$. When $7\nmid b$ use the same norm
+construction with $F_0=b$ and this lift of $Y$. The resulting
+$F$ satisfies $F\equiv b\pmod7$ and $F\bar F=b^2$.
+There is a cube root $\xi\equiv1\pmod7$ of $b/F$ in
+$\Z_7[i]$ by lifting. Its norm is one, since it is a cube
+root of unity congruent to one after taking the norm.
+Replace $\alpha$ by $\xi\alpha$ to give $F=b$ exactly.
+When $7\mid b$, $n$ is a nonzero cube modulo 7, and all
+three distinct roots $\lambda_1,\lambda_2,\lambda_3$ of
+$T^3-n$ lift to $\Z_7$, with $\lambda_1\equiv Y\pmod7$
+after reordering. The integral cubic algebra is then a product
+of three copies of $\Z_7$. Choose unit components $a_2,a_3$
+in $\Z_7[i]$ of norms $Y-\lambda_2,Y-\lambda_3$ by finite-field
+surjectivity and lifting. Take $a_1=b/(a_2 a_3)$. Its norm is
+$Y-\lambda_1$ because $Y^3-n=b^2$. The resulting element in the
+product algebra has cubic norm $b$.
+
+Next suppose $p\ge5$ divides $n$ and the target residue is
+$b$. If $p\mid b$, take a unit square root of $1-\theta$
+in the integral cubic algebra as before, and take $\alpha$ to
+be $i$ times this root. Then $F$ is purely imaginary and a unit,
+so the constant rotation prescribes $P$ by lifting.
+
+For $p\nmid b$ there is a $\beta\in\F_p[i]$ with
+$\operatorname{Re}(\beta^3)=b$. If cubing is bijective
+on $\F_p$, a real $\beta$ suffices. Otherwise we give
+a short character-sum verification. Write $\chi$ for a cubic
+character of order three and $\psi$ for the quadratic character,
+extended by zero. We have
+\[
+ \sum_{t\in\F_p}\chi(1-3t^2)
+   =\psi(3)\sum_{v\in\F_p}\psi(v)\chi(1-v),
+\]
+of absolute value $\sqrt p$. Indeed the product of the Gauss sums
+of $\psi,\chi$ is the Jacobi sum on the right without $\psi(3)$,
+times the Gauss sum of $\psi\chi$, by grouping terms by the
+sum of the arguments. All three characters are nontrivial and
+their Gauss sums have absolute value $\sqrt p$ by orthogonality.
+Thus the number of $t$ with $\chi(1-3t^2)=\chi(b)$ is at least
+$(p-\#\{t:3t^2=1\}-2\sqrt p)/3$, which is positive for
+$p\ge13$ and also at $7$, where $3$ is a nonsquare.
+Take $a^3=b/(1-3t^2)$ and $\beta=a(1+it)$.
+
+In the split quadratic algebra write $\beta=(A,B)$ with
+$A\ne0$ after exchanging factors. Lift the two components to
+$\Z_p$, put $Y=AB$ and in the two cubic factors take
+$\alpha_+=A$, $\alpha_-=(Y-\theta)/A$. Then
+\[
+ P=(A^3+B^3-n/A^3)/2 .
+\]
+The derivative in $A$ is a unit, so lift $A$ to get $P=b$
+exactly. This includes $B\equiv0\pmod p$.
+
+In the nonsplit case lift $\beta$ arbitrarily to $\Z_p[i]$.
+Put $R=\operatorname{Re}(\beta^3)$ and $U=\beta\bar\beta$,
+both units. Take the sixth root
+$\lambda\equiv1\pmod p$ of $(b/R)^2+n/U^3$ by lifting,
+and take
+\[
+ Y=\lambda^2 U,\qquad
+ \alpha=\lambda\beta\sqrt{1-\theta/Y}.
+\]
+The square root in the cubic algebra lifts
+$1-\theta/(2Y)-\theta^2/(8Y^2)$ modulo $p$, of cubic norm
+one modulo $p$. Hence $\alpha\bar\alpha=Y-\theta$ and
+$P\equiv b\pmod p$. Squaring the cubic norm of this square root
+gives $1-n/Y^3$, so
+$P^2=R^2(\lambda^6-n/U^3)=b^2$, whence $P=b$.
+
+In all cases a sufficiently small last perturbation as in
+Lemma~\ref{local} preserves the finite condition and gives
+nonzero determinant.
+\end{proof}
+
+\subsection{Prescribing a square at two and three}
+We now impose $P\equiv x^2$ to arbitrary finite precision
+at 2 and 3. In this step the coefficients of $\alpha$ in the
+basis $1,\theta,\theta^2$ may have denominators at the current
+prime. The values $Y,P,Z$ themselves are integral.
+Write $C(t)=(1+it)/(1-it)$. For scalar $t$, multiplication of $\alpha$ by
+$C(t)$ changes $F$ to $C(t)^3F$ and preserves $Y$.
+
+\paragraph{At two.}
+Take the table point above, so $r=x^2/P\equiv1\pmod8$.
+If $n$ is odd then $Z$ is odd. The function
+\[
+ t\longmapsto \big(\operatorname{Re}(C(4t)^3F)-P\big)/8
+\]
+is a rational function with integral numerator and unit denominator
+on $\Z_2$, reducing as a function of the indeterminate to $-3Zt$
+modulo 2. Indeed $C(c)^3=(1+ic)^6/(1+c^2)^3$.
+By lifting it attains $(x^2-P)/8$.
+
+Suppose $n$ even. Then $Z$ is even. Put $U=P^2+Z^2$ and
+$e=v_2(U)$. When $k=1$, $U$ and $Y$ are odd. The equation
+$Y_*^3=n+Ur^2$ has a root $Y_*\equiv Y\pmod{16}$ by lifting,
+since $r^2\equiv1\pmod{16}$. Consequently
+\[
+ W=\frac{Y_*-Y}{Y-\theta}
+   =\frac{(Y_*-Y)(Y^2+Y\theta+\theta^2)}{U}
+\]
+belongs to $16\Z_2[\theta]$ in the cubic algebra.
+
+When $k=4$, $n\equiv8\pmod{16}$ and $v_2(P)=2$.
+Reduction modulo 8 forces $4\mid Z$ since $Y$ is even.
+Reduction modulo 16 gives $v_2(Y)=1$ and the sum of two
+squares gives $e=4$ or $5$.
+Lift the equation for $Y_*/2$ instead, which has an odd
+root congruent to $Y/2$ modulo $2^{e+1}$ since the perturbation
+$U(r^2-1)/8$ is divisible by $2^{e+1}$.
+Thus $Y_*-Y$ is divisible by $2^{e+2}$.
+Now $\theta/2$ is integral, with cube $n/8$.
+The same expression for $W$ belongs to
+$16\Z_2[\theta/2]$ since the second factor of its numerator
+is divisible by four in this ring.
+
+In both cases the binomial series gives a square root of $1+W$
+congruent to 1 modulo 8 in the indicated ring. Its cubic norm
+has square $r^2$ and is one modulo 8, hence equals $r$.
+Multiplying $\alpha$ by this square root replaces $Y$ by $Y_*$
+and $F$ by $rF$, as required.
+
+\paragraph{At three.}
+Put $\lambda\equiv n\pmod3$ and $T=\theta-\lambda$ so that
+$T^3\equiv0\pmod3$.
+If $3\mid x$, use $Y=1+\lambda$ and
+$\alpha=i\sqrt{1-T}$, lifting the root with constant term
+one modulo the nilpotent $T$ in the reduction. Then $P=0$
+and $Z$ is a unit. If $3\nmid x$, use $Y=2+\lambda$ and
+$\alpha=(1+i)\sqrt{1-T/2}$ with the analogous root.
+Here $F\equiv(1+i)^3=-2+2i\pmod3$. To obtain
+$P\equiv x^2\pmod9$ in this second case we need a further
+norm-one rotation in the cubic algebra.
+
+Write $n=3^{3a+j}u$, $j=0,1,2$ and $3\nmid u$.
+For $j=0,1$ set $\mu=\theta/3^a$. For $j=2$ put
+$\mu=\theta^2/3^{2a+1}$, so $\mu^3=3u^2$ and
+$\theta=3^a\mu^2/u$. In every case $\mu$ generates the
+same cubic algebra over $\Q_3$, and $m=\mu^3$ has valuation
+zero or one. Take $\tau=b\mu$ if $3\parallel m$, and
+$\tau=b(\mu-\epsilon)^2$ if $m$ is a unit, with
+$\epsilon\in\{1,-1\}$ congruent to $m$ modulo 3.
+Write $H+iI$ for the cubic norm of $1+i\tau$.
+Since $\tau$ is nilpotent modulo 3 in $\Z_3[\mu]$,
+$H\equiv1\pmod3$, $I\equiv0\pmod3$. Formula \eqref{F}
+with $m$ in place of $n$ yields
+\[
+ I=-mb^3\quad(3\parallel m),\qquad
+ I=3b-b^3(1-m\epsilon)^2\quad(3\nmid m).
+\]
+Thus $I/3$ runs through all residues modulo 3 as $b=0,1,2$.
+Multiplication of $\alpha$ by $C(\tau)$ multiplies $F$
+by $(H+iI)/(H-iI)\equiv1+2iI\pmod9$. Since $Z$ is a unit,
+we can impose $P\equiv x^2\pmod9$, preserving $Z$ modulo 3.
+
+In either case the function
+\[
+ t\longmapsto\big(\operatorname{Re}(C(3t)^3F)-P\big)/9
+\]
+has integral numerator and unit denominator and reduces to
+$-2Zt$ modulo 3 by the same sixth-power expansion as before.
+It attains $(x^2-P)/9$ by lifting. This gives $P=x^2$ at three.
+
+\section{From local matrices to integral polynomials}
+Take $S$ to contain the primes dividing $6nMx$ and all primes
+at most $\max(B,9)$. At 2 and 3 use the constructions just given.
+At each of these places apply the final perturbation in the proof
+of Lemma~\ref{local}, valid over both local fields, to retain
+\[
+ P\equiv x^2\pmod{p^{2v_p(x)+v_p(M)+1}}
+\]
+while obtaining nonzero determinant and preserving integrality
+of $Y,P,Z$. Choose $h$ supported on $2,3$ so that $h\alpha$
+has integral coefficients at these two places.
+Changing $h$ only changes the numerators of $\alpha$ and
+leaves $Y,P,Z$ unaltered. At all other primes in $S$ use
+Lemma~\ref{prescribe} with this $h$ and the same congruence.
+For Theorem~\ref{sf} only, also choose a prime $\ell\equiv3\pmod4$
+outside $S$ and adjoin it to $S$, requiring
+$P\equiv-x^2\pmod\ell$ by the same lemma.
+For Theorem~\ref{main} omit this auxiliary prime and its condition.
+We have prescribed the following open local conditions on
+the integral matrices at all $p\in S$:
+\begin{equation}\label{open}
+ u,Y,P,Z\text{ integral},\quad
+ P/x^2\in\Z_p^\times,\quad
+ P/x^2\equiv1\pmod{p^{v_p(M)}},\quad
+ P/x^2\equiv-1\pmod\ell\ \text{if }p=\ell .
+\end{equation}
+Openness follows from nonvanishing of the local determinants
+and continuity of the rational formulas.
+
+Choose a positive integer $D$ sufficiently close to each local
+determinant by the Chinese remainder theorem. Multiplying the first
+column at $p$ by the quotient of $D$ by the local determinant,
+a unit arbitrarily close to 1, gives a matrix of determinant
+exactly $D$ preserving \eqref{open}.
+
+\subsection{The new primes of the determinant}
+At $p\mid D$, $p\notin S$, we still need integrality and a unit
+value of $P$. Here $p>9$. Choose a unit $t\in\Z_p$ with
+$t^3-n$ a unit, and a vector $w\in\Z_p^2$ with
+\[
+ L=|w|^2=h^2/(t^3-n),\qquad
+ \operatorname{Im}(w^3)\not\equiv0\pmod p .
+\]
+Indeed the prescribed nonzero norm has $p-1$ or $p+1$ solutions
+over $\F_p$, according as the quadratic algebra is split or a field.
+At most six give $w^3$ real, since its norm is $L^3$ and its first
+component in a splitting field has at most six possible values.
+The norm equation lifts by a nonzero partial derivative.
+
+Take $a=-Jw/L+c w$, with $c\in\Z_p$, and $v=tw+Da$.
+Then $\det(v,w)=D$. From \eqref{dots},
+\[
+ u\cdot w=-|v|^2/2,\qquad
+ u\cdot a=t^2 w\cdot a+tD|a|^2/2.
+\]
+Thus $u$ is integral since $\det(a,w)=1$, and
+\[
+ u\equiv-t^2w/2-(3/2)c t^2 L Jw\pmod p.
+\]
+Consequently $P\bmod p$ is a cubic in $c$ with nonzero leading
+coefficient by the choice of $w$. Choose $c$ to avoid its roots.
+This establishes \eqref{open} at these additional primes.
+
+\subsection{Global lifting and three shears}
+Put $S'=S\cup\{p:p\mid D\}$. An integral matrix of determinant
+$D$ can approximate all the chosen matrices at $S'$.
+Indeed let $g$ be the product over $S'$ of $p$ raised to the
+least valuation of an entry at $p$. Then $g^2\mid D$.
+At each place, division by $g$ leaves a unit entry.
+Determinant-one row and column operations move it to the upper
+left, normalize it to 1 and clear its column and row. Thus each
+local matrix is a product
+\[
+ L_p\begin{pmatrix}g&0\\0&D/g\end{pmatrix}R_p,
+ \qquad L_p,R_p\in\SL_2(\Z_p).
+\]
+Approximate the two families of determinant-one matrices by
+integral determinant-one matrices. For completeness, the reductions
+over $\Z/p^j\Z$ are generated by elementary shears by the same
+elimination. The signed swap and the diagonal scaling needed there
+come from
+\[
+ \begin{pmatrix}1&a\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-1/a&1\end{pmatrix}
+ \begin{pmatrix}1&a\\0&1\end{pmatrix}
+ =\begin{pmatrix}0&a\\-1/a&0\end{pmatrix}
+\]
+for a unit $a$. Lift the parameters of each shear by CRT with
+zero at the other places, and multiply. This proves the claimed
+approximation.
+
+Write the resulting integral matrix by rows $R_0,S_0$.
+Take a positive integer $N$ supported on $S'$ and divisible by
+sufficiently high powers of all its primes. Form the three row shears
+\begin{equation}\label{shears}
+ R_1=R_0+NA S_0,\qquad
+ S=S_0+NE R_1,\qquad R=R_1+NT S ,
+\end{equation}
+where $A,E,T$ are independent indeterminates. The columns $v,w$
+are now read from the matrix of rows $R,S$.
+The determinant stays $D$.
+At the initial matrix all quantities in \eqref{open} are integral
+at the places of $S'$, and elsewhere this follows from their
+denominators, supported on $2Dhx$. Every nonconstant coefficient
+in the three indeterminates contains a factor $N$ before division
+by those fixed denominators. Taking $N$ large enough prime by prime
+gives
+\begin{equation}\label{poly}
+ Y,Z,\quad f(A,E,T)=P/x^2\quad\text{in }\Z[A,E,T]
+\end{equation}
+and ensures \eqref{open} for every integral specialization.
+
+\subsection{Degree eight and absence of a fixed prime divisor}
+At all primes of $S'$ every value of $f$ is a unit.
+For any other prime $p$, fix any integral $A,E$ and vary $T$.
+The scale $N$ is invertible modulo $p$ so put $t=NT$.
+Write $R_1=(a,b)$ and $S=(c,e)$, so that
+$v=(a+tc,c)$ and $w=(b+te,e)$, with $D=ae-bc$.
+The same calculations work over $\Q$ and modulo $p$.
+Set $L=(c^3-ne^3)/(2D)$. From \eqref{dots} we obtain
+\begin{align*}
+ 2D u_1&=c((a+tc)^2+c^2)-e(h^2+n((b+te)^2+e^2)),\\
+ 2D u_2&=(b+te)(h^2+n((b+te)^2+e^2))-(a+tc)((a+tc)^2+c^2).
+\end{align*}
+If $L\ne0$, then $u_1$ has leading term $Lt^2$ and $u_2$
+has leading term $-Lt^3$. Thus $P$ has leading term
+$-3L^3t^8/h^3$ and $Z$ has leading term $L^3t^9/h^3$.
+Indeed the terms in \eqref{F} besides $u^3$ have degree at
+most five.
+If $L=0$, then $c,e$ are both nonzero since $n$ is a unit.
+Substituting $c^3=ne^3$ gives leading terms $c^2t/e$
+and $-3c^2t^2/(2e)$ in $u_1,u_2$ respectively.
+Now $-3u_1u_2^2/h^3$ gives the unique degree-five term in $P$,
+since all terms in \eqref{F} besides $u^3$ have degree at most four.
+Consequently $P$ is always nonconstant, and $p>9$ guarantees
+a value of $f$ which is a unit modulo $p$. This proves the
+assertion even after fixing $A,E$ arbitrarily.
+
+\section{Irreducibility of the norm section}
+We work over $\C$. We retain the fixed $n,h,D$ and
+the formulas \eqref{dots}--\eqref{F}.
+\begin{proposition}\label{irr}
+On the three-dimensional variety of pairs $v,w$ with
+$\det(v,w)=D\ne0$, the hypersurface $P=0$ is irreducible
+and generically reduced.
+\end{proposition}
+\begin{proof}
+The ambient space is a rescaled copy of $\SL_2$,
+smooth and irreducible of dimension three. The function $P$ is
+regular, and nonzero by the shear calculation in characteristic
+zero. Every component of its zero set has dimension two by the
+principal ideal theorem.
+
+Let $\lambda_1,\lambda_2,\lambda_3$ be the three distinct
+complex cube roots of $n$. As in Lemma~\ref{local}, write
+$a_j,b_j$ for the values of $\alpha$ at $\lambda_j$ and the two
+choices of $i$. This change of the six coordinates of $u,v,w$
+is an invertible linear map. Retaining $Y$ as an additional
+variable, the equations of the section become
+\begin{equation}\label{split}
+ a_j b_j=c_j=Y-\lambda_j,\quad
+ \prod_j a_j+\prod_j b_j=0,\quad
+ \sum_{j\bmod3}(a_j b_{j+1}-a_{j+1}b_j)=C ,
+\end{equation}
+where $C=-2iD\det(1,\lambda_j,\lambda_j^2)_{j=1}^3/h^2$
+is a nonzero constant, using rows $(1,\lambda_j,\lambda_j^2)$.
+In fact the first three equations recover \eqref{dots} and
+\eqref{Y} by interpolation. The norm equation is $2P=0$
+and the last equation follows by expanding the determinant
+with rows $(1,a_j,b_j)$.
+
+\paragraph{No vertical components.}
+For fixed $Y$ with $Y^3\ne n$, write $m=\prod a_j$.
+We have $m^2=n-Y^3$, so at most two choices for $m$.
+Once $m$ is chosen, $a_1,a_2$ are nonzero and determine $a_3$
+and every $b_j$. The last equation of \eqref{split}
+is nonconstant in these two variables. Indeed the six ratios
+$a_j/a_k$ for distinct $j,k$ are distinct Laurent monomials
+up to nonzero scalars. The fiber has dimension at most one.
+At $Y=\lambda_1$ we have $a_1=b_1=0$ by the product relations,
+and $a_2,a_3$ are nonzero with
+$c_3 a_2/a_3-c_2 a_3/a_2=C$, again giving dimension at most one.
+The other two roots are identical after cycling indices.
+Thus every component dominates the $Y$-line.
+
+\paragraph{The generic fiber.}
+Over $\C(Y)$, the relation $m^2=n-Y^3$ defines a quadratic
+field $K$, because the right side has simple zeros.
+Set $R=a_1/a_3$, $S=a_2/a_3$. The last equation of
+\eqref{split}, multiplied by $RS$, becomes
+\begin{equation}\label{cubic}
+ c_2 R^2-c_1 S^2+c_3 RS^2-c_2 R+c_1 S-c_3 R^2 S-C RS=0.
+\end{equation}
+This plane cubic is irreducible even over $\overline K$.
+A factorization would give a line factor, necessarily of one of
+the forms $R=L$, $S=L$, $R-S=L$ by the highest homogeneous part.
+For $R=L$ the constant term in $S$ requires $L=0$ or $1$,
+while the quadratic coefficient requires $L=c_1/c_3$,
+which is neither. For $S=L$ the same argument requires
+$L=c_2/c_3$, again impossible. Substituting $R=S+L$,
+the constant term forces $L=0$ or $1$. At zero the linear
+coefficient is $c_1-c_2\ne0$. At one the quadratic
+coefficient is $c_2-c_1-c_3-C$, nonzero because $Y$
+is transcendental and $C$ is constant.
+
+Finally $a_3^3=m/(RS)$. At the point $(R,S)=(0,1)$
+of the cubic, the derivative in $S$ is $-c_1\ne0$.
+Thus $R$ is a uniformizer there and $RS$ has a simple zero.
+The quotient $m/(RS)$ has a simple pole, so it is not a cube
+in the function field. Adjoining $a_3$ consequently gives a
+field extension of degree three. More explicitly, on the cubic
+localized at $RS$ the monic polynomial for $a_3$ gives a free
+module of rank three injecting into that field. All remaining
+coordinates are recovered by $a_1=Ra_3$, $a_2=Sa_3$,
+$b_j=c_j/a_j$. The generic fiber over $\C(Y)$ is therefore
+integral, including its scheme structure. Combined with the fiber
+dimensions this proves the proposition.
+\end{proof}
+
+\section{Specialization and the almost-prime bound}
+For \eqref{shears} the coefficient of $R_0$ in $S$ is $NE$
+and that of $S_0$ is $1+N^2AE$. Thus on $E\ne0$ these two
+coefficients recover $A,E$ regularly. For a given $S$ in this
+open set all determinant-$D$ first rows are $R_1+NTS$,
+with unique $T$ recovered regularly by using the nonzero $R_0$
+coefficient of $S$. This exhibits the three shears as an
+isomorphism of open sets.
+The leading coefficient of $P$ in $T$ is nonzero for generic $A,E$
+by the degree-eight calculation. Thus the section meets the open set.
+By Proposition~\ref{irr} its defining polynomial there is
+irreducible with multiplicity one, since the localized polynomial
+ring is a unique factorization domain. The only possible extra
+factor before localization is $E$. But at $E=0$ we have
+$S=S_0$ and the one-parameter shear still gives a nonzero
+polynomial, of degree five or eight. Hence $f$ is irreducible
+over $\C$ in $A,E,T$.
+
+\paragraph{Keeping the leading coefficient positive.}
+For a real row write $\Lambda(c,e)=c-\sqrt[3]{n}\,e$.
+Because $D>0$, this linear form has the same sign as $L$.
+We require
+\[
+ \Lambda(S)=\Lambda(S_0)+NE\big(\Lambda(R_0)+NA\Lambda(S_0)\big)<0.
+\]
+Choose integers $A_0,E_0$ and signs $\sigma,\tau$ so that
+this holds on the whole product of half-lines
+$A=A_0+\sigma u$, $E=E_0+\tau v$ with $u,v\ge0$.
+If $\Lambda(S_0)\ne0$, first make the expression in parentheses
+at most $-1$ along a half-line for $A$, then take $E$ sufficiently
+large and positive. Otherwise $\Lambda(R_0)\ne0$ and one can take
+$E$ of the opposite sign.
+
+Now substitute
+\[
+ A=A_0+\sigma(U_1^2+U_2^2),\qquad
+ E=E_0+\tau(V_1^2+V_2^2).
+\]
+The resulting polynomial remains irreducible over $\C$. In fact
+an invertible complex linear change replaces the two sums of squares
+by $U_1U_2,V_1V_2$. After inverting $U_1,V_1$ the ring is
+$\C[A,E,T,U_1^{\pm1},V_1^{\pm1}]$, where irreducibility follows
+from that of $f$. Neither $U_1$ nor $V_1$ divides the polynomial
+before localization since $f$ remains nonzero at $A=A_0$
+or $E=E_0$ by the degree calculation. This proves the claim.
+
+\paragraph{The sieve input.}
+Apply integral Hilbert irreducibility in the form of
+Bodin, Dèbes, König and Najib \cite[Theorem 1.1]{hilbert}
+with the four integral parameters $U_1,U_2,V_1,V_2$ and
+remaining variable $T$. The polynomial is primitive over $\Z$
+and no prime divides the coefficients in $T$ for every integral
+parameter tuple, by the absence of a fixed prime divisor after
+any integral choice of $A,E$. Hence we obtain an irreducible
+polynomial $f_0(T)$ in $\Z[T]$ of degree eight with positive
+leading coefficient. It still has no fixed prime divisor as a
+function of $T$.
+
+By Richert's theorem for almost-prime polynomial values, as
+stated in \cite[p.~1]{richert}, an irreducible integer polynomial
+of degree $g$ with no fixed prime divisor and positive leading
+coefficient takes infinitely many positive values with at most
+$g+1$ prime factors counted with multiplicity. Applied here it gives
+arbitrarily large positive $T$ with $\Omega(f_0(T))\le9$.
+Put $d=f_0(T)$, $y=Y(T)$, $z=|Z(T)|$ using the same substitution
+in all three polynomials. Formula \eqref{equation} and the
+definition of $f$ give
+\[
+ y^3=n+z^2+d^2x^4.
+\]
+All three of $d,y,z$ tend to infinity, and the congruences
+and coprimality assertions follow from \eqref{open}.
+This proves Theorem~\ref{main}.
+
+For Theorem~\ref{sf}, start with any $x>B$ of the specified
+valuation at 2 and coprime to $nM$ at odd primes. Write
+$d=d_0 b^2$ with $d_0$ squarefree.
+The congruence $d\equiv-1\pmod\ell$ shows $d_0>1$.
+All its prime divisors exceed the size bound. Replace $d,x$
+by $d_0,bx$. When applying Theorem~\ref{main} first replace
+$M$ by $8M$, so that $d$ is a square unit at every prime
+of the original $M$, including 2 if applicable. The same is
+true of $d_0$. This proves Theorem~\ref{sf}.
+
+\paragraph{The remaining difficulty.}
+For the original problem one needs an integral point for which
+$P$ is an actual square. Each finite collection of square-unit
+conditions on $P/x^2$ can be imposed in this argument.
+The polynomial and the chosen point can change as more primes
+are specified. Moreover the auxiliary congruence at $\ell$
+explicitly rules out a square for the points used in the
+squarefree conclusion. Omitting that congruence leaves the
+almost-prime bound and supplies no reason for all exponents
+to be even.
+
+\begin{thebibliography}{9}
+\bibitem{hilbert}
+A. Bodin, P. Dèbes, J. König and S. Najib,
+\href{https://arxiv.org/abs/2009.07254}{arXiv:2009.07254},
+Theorem 1.1.
+\bibitem{richert}
+H.-E. Richert, Theorem 6 (1969), as quoted in the introduction
+to A. J. Irving,
+\href{https://arxiv.org/abs/1410.3333}{arXiv:1410.3333},
+p.~1. We use integer inputs.
+\end{thebibliography}
+\end{document}

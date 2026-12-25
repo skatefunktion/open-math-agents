@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={No square identity along a row shear},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries No square identity along a row shear\\[4pt]
+\large A limitation of the Gaussian cubic norm construction}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Gaussian cubic norm construction gives an identity
+$Y^3=n+P^2+Z^2$. An identity $P=X^2$ would produce a fourth
+power. We rule out even a nonzero constant times a square for
+every rational shear adding a multiple of the second row to
+the first. In the degree-eight case with square leading coefficient
+we also obtain an effective finiteness result for square values at
+integer arguments. The calculation allows isolated square values.
+\end{abstract}
+
+\section{The polynomial and the claim}
+
+Take positive rational $n,h$ and rational $a,b,c,e$ with $D=ae-bc\ne0$.
+The matrix, written by columns $v,w$, is
+\[
+ (v,w)=\begin{pmatrix}a+tc&b+te\\c&e\end{pmatrix}.
+\]
+Identify pairs with Gaussian numbers, writing $|v|^2=v\bar v$
+and $u\cdot v=\operatorname{Re}(u\bar v)$.
+Determine $u$ by
+\[
+ 2u\cdot v=-h^2-n|w|^2,\qquad 2u\cdot w=-|v|^2.
+\]
+Set
+\begin{align*}
+ Y&=(|u|^2+2n v\cdot w)/h^2,\\
+ P+iZ&=(u^3+n v^3+n^2 w^3-3nuvw)/h^3.
+\end{align*}
+These are the formulas in \emph{An almost-prime coefficient at a
+prescribed target}. Indeed, in $\Q[\theta]/(\theta^3-n)$ the product
+of $(u+v\theta+w\theta^2)/h$ with its Gaussian conjugate is
+$Y-\theta$. Taking cubic norms gives $Y^3=n+P^2+Z^2$.
+
+\begin{theorem}\label{main}
+For every choice of the above data the polynomial $P(t)$ is
+not a nonzero constant times the square of a polynomial, even
+over $\mathbb{C}$. The same assertion holds after any nonconstant
+rational affine change $t=\alpha T+\beta$.
+\end{theorem}
+The affine extension follows by applying the inverse substitution.
+A square of a rational function would already be a polynomial
+square up to a constant, by reducing the fraction to lowest terms.
+The theorem concerns one fixed row and the stated direction
+of shear. It imposes no obstruction to choosing different
+matrices for different inputs.
+
+\section{Degree and the monic square test}
+
+Write $p=a+tc$, $b'=b+te$, $u=u_1+iu_2$.
+To facilitate changes of scale write $H=h^2$ and use the numerator
+$F=h^3P$. Thus
+\begin{align*}
+ 2D u_1&=c(p^2+c^2)-e\big(H+n((b')^2+e^2)\big),\\
+ 2D u_2&=b'\big(H+n((b')^2+e^2)\big)-p(p^2+c^2),\\
+ F&=\operatorname{Re}(u^3+n v^3+n^2 w^3-3nuvw).
+\end{align*}
+For $L=(c^3-ne^3)/(2D)\ne0$, the leading terms in $u_1,u_2$
+are $Lt^2,-Lt^3$ respectively. The term $-3u_1u_2^2$
+gives the leading term $-3L^3 t^8$ of $F$.
+If $L=0$ then $ce\ne0$, and substituting $c^3=ne^3$
+gives leading terms $(c^2/e)t$ and $-3c^2t^2/(2e)$.
+Here $F$ has degree five, immediately excluding a square identity.
+
+In degree eight put $G=-F/(3L^3)$. The unique monic quartic
+$Q$ with $\deg(G-Q^2)\le3$ is obtained by starting at $t^4$
+and, for $k=7,6,5,4$ in turn, adding
+\[
+ \tfrac12[t^k](G-Q^2)\,t^{k-4}
+\]
+to the current approximation. At each step the new coefficient
+affects the indicated degree with multiplier two, leaving higher
+degrees unchanged. Write $G-Q^2=\sum_{i=0}^3 R_i t^i$.
+An identity over $\mathbb{C}$ would force all four rational $R_i$ to vanish,
+since a square root of a monic polynomial can be taken monic.
+
+\paragraph{The two axes.}
+If $c=0$, divide both columns by $e$ and $H$ by $e^2$.
+This divides $u$ by $e$ and $F$ by $e^3$.
+A translation puts the rows in the form $(a,t),(0,1)$, reusing
+the letters $a,H$ for the transformed data.
+If $e=0$, divide instead by $c$, obtaining rows $(t,a),(1,0)$
+after translation. The recursion gives, respectively,
+\[
+ R_2=-\frac{(3H+4n)^3}{216n^3},
+ \qquad R_2=-\frac8{27}.
+\]
+Both are nonzero since $H,n>0$.
+
+\section{The two remaining branches}
+
+Assume $ceL\ne0$. In the formulas for $u,F$ make the changes
+\[
+ (v,w,u,n,H)\ \longmapsto \left(\frac vc,\frac we,\frac{e}{c^2}u,
+ q=\frac{ne^3}{c^3},\frac{He}{c^3}\right).
+\]
+The dot product equations still hold and $F$ is multiplied by
+$e^3/c^6$. The transformed $H$ can have either sign. Write it as
+$(1-q)\ell$ since $q\ne1$. The second row is now $(1,1)$.
+A translation puts the first row in the form $(t+qr,t+r)$ with
+$r=(a/c-b/e)/(q-1)\ne0$, using the original $a,b,c,e$ here.
+In the transformed data $L=-1/(2r)$.
+Put $w_0=qr^2\ne0$. We obtain
+\begin{align*}
+ u_1/L&=t^2+1-\ell-w_0,\\
+ u_2/L&=-t^3-(1-\ell-3w_0)t+r\big(\ell+(1+q)w_0\big).
+\end{align*}
+
+To simplify the expressions below let $w$ now denote the scalar
+$w_0$. The monic approximation is
+\begin{align*}
+ Q={}&t^4+\frac{8-9\ell-21w}{6}t^2-r\big(\ell+(1+q)w\big)t\\
+ &+\frac{27\ell^2+126\ell w-36\ell+99w^2+300w+8}{72}.
+\end{align*}
+Clear the four coefficients by setting
+\[
+ (H_0,H_1,H_2,H_3)
+ =\left(5184q R_0,\frac{36}rR_1,216R_2,\frac3rR_3\right).
+\]
+After using $r^2=w/q$ they are polynomials in $\ell,q,w$.
+The two highest residual coefficients give
+\begin{align*}
+ H_2&=(3\ell+15w-4)\big((3\ell+3w-4)^2+480w\big),\\
+ H_3&=3\ell^2+3\ell qw+6\ell w-4\ell
+       +3qw^2+28qw+3w^2+28w .
+\end{align*}
+For the two lower coefficients we give only the specializations
+needed below. The companion script \texttt{verify\_shear.py}
+recomputes the identities by exact polynomial arithmetic.
+
+\paragraph{First factor.}
+With $\ell=4/3-5w$ we get
+\[
+ H_3=-4w\big((3w-8)q-12w-4\big).
+\]
+Thus $q=(12w+4)/(3w-8)$, since $w\ne0$ and $w=8/3$ is impossible.
+Substitution gives
+\[
+ H_0=-\frac{1536w}{(3w-8)^2}
+ \big(486w^5+81w^4-15012w^3-6624w^2-6720w+128\big).
+\]
+The quintic has values $3,4,4,2,1$ at $0,1,2,3,4$ modulo 5.
+Its leading coefficient is a unit there, so any rational root
+would have denominator prime to 5 and give a root on reduction.
+This excludes the first factor.
+
+\paragraph{Second factor.}
+Let $j=\ell+w-4/3$. The vanishing of the second factor gives
+$w=-3j^2/160$, so $j\ne0$. Now
+\[
+ H_3=-\frac j{160}\big(3j(3j+32)q-128(3j+5)\big).
+\]
+Since $3j+32=0$ would contradict this equation, we must have
+$q=128(3j+5)/(3j(3j+32))$. Substituting gives
+\begin{align*}
+ H_0&=-\frac{9j^2 A(j)}{8000(3j+32)^2},
+ &H_1&=\frac{j B(j)}{100(3j+32)}.
+\end{align*}
+Here
+\begin{align*}
+ A(j)&=729j^6+618192j^5-7931520j^4-128286720j^3\\
+     &\quad+787415040j^2+1592524800j-52428800,\\
+ B(j)&=(3j-40)(3j-4)(9j^2+480j+640).
+\end{align*}
+The polynomials $A,B$ are coprime over $\Q$, as can be checked
+by the Euclidean algorithm. Even $A$ alone suffices over the
+rationals. Its leading coefficient is a unit modulo 7 and its
+values at the seven residues in order are $3,6,3,5,4,3,3$.
+This rules out the second factor and proves Theorem~\ref{main}.
+
+\section{Individual square values}
+
+\begin{proposition}
+In the degree-eight case, if the leading coefficient of $P$
+is a square in $\Q$, only finitely many integers $t$ give a square
+in $\Q$. Those integers can be found by a finite search.
+\end{proposition}
+\begin{proof}
+Write $P=A^2+B$ with $A=\sum_{i=0}^4 a_i t^i$ rational of
+degree four and $B=\sum_{i=0}^3 b_i t^i$ rational.
+This uses the same recursion after taking the square root of the
+leading coefficient. By Theorem~\ref{main}, $B$ is nonzero.
+Choose a positive integer $d$ clearing all coefficients of $A,P$.
+For integral $t$ with $P(t)=s^2$, $s\in\Q$, we have
+$ds\in\Z$ since $(ds)^2$ is integral. If $B(t)\ne0$, the two
+distinct numbers $|s|$ and $|A(t)|$ differ by at least $1/d$.
+Thus $|B(t)|\ge |A(t)|/d$. For $|t|\ge1$ this implies
+\[
+ |t|\le\frac{\sum_{i<4}|a_i|+d\sum_{i\le3}|b_i|}{|a_4|}.
+\]
+It remains to check $t=0$ and the finitely many integral roots
+of $B$.
+\end{proof}
+
+\paragraph{An isolated square.}
+Take $n=h=1$ and $(a,b,c,e)=(3,0,-1,1)$.
+Here $D=3$, $L=-1/3$, and the leading coefficient of $P$ is $1/9$.
+At $t=0$ we get $u=-2-5i$, $P+iZ=121+71i$ and $Y=27$.
+Thus the same shear covered by the finiteness result gives
+$27^3=11^4+71^2+1$.
+
+The proposition applies separately to each fixed shear satisfying
+the degree and leading-coefficient hypotheses. The polynomial
+obstruction does not exclude individual square values, and the
+finiteness argument does not cover degree five or nonsquare
+leading coefficients. It leaves open the existence of an integral
+solution of $y^3=x^4+z^2+n$ at every prescribed positive integer $n$.
+\end{document}

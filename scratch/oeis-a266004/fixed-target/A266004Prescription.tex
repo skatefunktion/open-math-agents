@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Prescribing one coordinate},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries Prescribing one coordinate\\[4pt]
+\large Exact integral identities at every power of 385}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+The target is
+\[
+ \forall n\in\Z_{>0}\quad\exists x,y,z\in\Z_{\ge0}
+ \quad y^3=x^4+z^2+n .
+\]
+Fix $n$ first. On the auxiliary surface $y^3=f^2+g^2+n$,
+one way to finish would be to make $f$ a square. The following
+statements describe what we can control unconditionally.
+
+\begin{theorem}\label{pres}
+For every $n\ge0$, $R\in\Z$ and $k\ge0$, there are $y,f,g\in\Z$
+with
+\[
+ y^3=f^2+g^2+n,\qquad f\equiv R\pmod{385^k}.
+\]
+\end{theorem}
+\begin{theorem}\label{tw}
+Fix $n,x>0$ with $x\mid385^b$ for some $b\ge0$.
+For any $u\in\Z$ and $k,B\ge0$ there exist nonnegative integers
+$y,z$ and a signed integer $d$ satisfying
+\[
+ y>B,\quad |d|>B,\quad d\equiv u\pmod{385^k},\qquad
+ y^3=x^4 d^2+z^2+n .
+\]
+\end{theorem}
+
+These are the Lean theorems \texttt{A266004Fixed.prescribe} and
+\texttt{A266004Fixed.twisted}. The constructions here impose
+no restriction on the residue of $n$. The bound on the number
+of prime factors in the next two articles is a separate paper result.
+
+\paragraph{Example at the same target.}
+At $n=4974$ the exact equality
+\[
+ 584^3=6161^2+12697^2+4974
+\]
+gives $f=6161=1+16\cdot385=61\cdot101$.
+This is a square unit locally at $5,7,11$, but it lies strictly
+between $78^2$ and $79^2$. A different point gives the actual
+representation $20^3=5^4+49^2+4974$. Thus a nonsquare output is
+no obstruction to existence elsewhere on the same surface.
+
+\newpage
+\section*{How the construction works}
+Use the Gaussian cubic norm in the next article. For the matrix
+with columns $(p,q),(r,s)$, determinant $D=ps-qr$ and scale $h$,
+write $C=2Dh$. The polynomial numerators in the Lean files are
+$C^2 Y,C^3 P,C^3 Z$, written as \texttt{rawY, rawF, rawG}.
+Their norm identity holds over the integers before division.
+The starting matrices are
+\[
+ \begin{array}{c|rrrrrr}
+ \text{condition on }n& h&p&q&r&s&D\\\hline
+ 1\bmod 2 &1&-1&-1&0&-1&1\\
+ 2\bmod 4 &2&-2&0&-1&-1&2\\
+ 4\bmod 8 &2&-2&0&0&-1&2\\
+ 0\bmod 16&4&-2&-2&0&-1&2\\
+ 8\bmod 16&4&-4&0&-1&-1&4
+ \end{array}
+\]
+Each has the three required divisibilities, verified with explicit
+quotient polynomials. For columns $v,w$ apply in succession
+$v\gets v+aw$, $w\gets w+bv$, $v\gets v+tw$. The determinant
+is unchanged. Take $a,b,t$ divisible by $32768$, a multiple of
+each $C^3$, to retain integrality.
+
+For $p_0=5,7,11$, consider the moved numerator $H=C^3P$.
+For each starting matrix and each pair of residues $i,j$ modulo
+$p_0$, a finite certificate provides $a,b,t$ with
+\begin{align*}
+ H(i,a,b,t)&\equiv j\pmod{p_0},\\
+ H(i,a,b,t+p_0)&\not\equiv H(i,a,b,t)\pmod{p_0^2}.
+\end{align*}
+All $5(5^2+7^2+11^2)=975$ certificates are checked by kernel
+reduction. The second condition says that the derivative in $t$
+is a unit. The Lean proof builds the first-order expansion with
+an integral second-order remainder by closure under sums and
+products. It lifts in $t$ one digit at a time, with $i$ replaced
+by $n$ and $j$ the residue of $C^3 R$. The Chinese remainder
+theorem joins the three lifts and the divisibility at two.
+Cancelling $C^3$ modulo $385^k$ proves Theorem~\ref{pres}.
+
+For Theorem~\ref{tw} put $A=B^2+B+|u|+2$ and choose
+$R=x^2(u+385^k A)$ at exponent $2b+k+A+1$.
+Then $f=x^2d$, where for some integer $w$
+\[
+ d=u+385^k(A+385^{A+1}w).
+\]
+Since $385^{A+1}\ge2A$, this forces $|d|>B^2+B$,
+hence $y>B$. Set $z=|g|$. The signed residue for $d$
+is preserved exactly.
+\end{document}

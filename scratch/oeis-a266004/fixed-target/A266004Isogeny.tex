@@ -1,0 +1,565 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={An isogeny removes the prime eleven},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries An isogeny removes the prime eleven\\[4pt]
+\large Simultaneous denominator avoidance at a prescribed target}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At each prescribed positive integer $n$ we find rational solutions of
+$y^3=x^4+z^2+n$ integral at any finite set of primes other than $2,3,7$,
+with uniform denominator bounds at those three primes.
+A sieve gives a uniform bound on the number of denominator prime
+factors, counted with multiplicity, and simultaneous growth
+of all three coordinates.
+On an auxiliary surface the relevant leading coefficient is $1/3$,
+a square at eleven. This allows escape from a denominator obstruction
+for line contacts on the original surface.
+The uncontrolled primes can vary with the finite set. The integral
+existence question remains open.
+\end{abstract}
+
+\begin{theorem}\label{main}
+There is an absolute integer $R$ with the following property. Given $n\in\Z_{>0}$ and any finite set $S$ of primes,
+there exist simultaneously arbitrarily large positive rational $x,y,z$ with $y^3=x^4+z^2+n$
+such that
+\begin{enumerate}
+\item $x,y,z$ are units at $11$ and integral at every
+$p\in S\setminus\{2,3,7\}$,
+\item $84^3x,84^4y,84^6z$ are integral at $2,3,7$,
+\item the least positive $m$ making $m^3x,m^4y,m^6z$ integral
+satisfies $\Omega(m)\le R$, counting prime factors with multiplicity.
+\end{enumerate}
+\end{theorem}
+The proof actually gives $v_2(x)\ge-3$, $v_2(y)=-6$ and $v_2(z)=-9$.
+The binary family and the two contacts alone have a forced factor
+$11$ in their common weighted denominator when $v_{11}(n)$
+lies between 1 and 11, or when $n$ is a nonsquare unit at 11
+(see the earlier note \emph{Removing denominator primes}).
+The present proof changes the surface between contact steps.
+The bound on the number of new denominator primes is qualitative.
+We do not require those primes to split in $\Q(i)$.
+
+\section{The maps}
+
+\paragraph{Input.}
+Use the three binary forms from \emph{Six progressions and rational points},
+with their full coefficients also given in \texttt{verify\_isogeny.py}.
+Write $X,Y,Z$ for their dehomogenizations of degrees $3,4,6$ and put
+\[
+ K=7530804509065488\cdot23518^{12},\quad
+ t=n/(KV^{12}),\qquad (x,y,z)=(V^3X(t),V^4Y(t),V^6Z(t)).
+\]
+The identity $Y^3-X^4-Z^2=Kt$ follows by the thirteen evaluations
+in the script. Thus $V\in\Q^\times$ is a free parameter with $n$ fixed.
+
+\paragraph{Changing the surface.}
+Write $B=x^4+n$. The two maps that we need are
+\begin{align}
+ z^2=y^3-B &\longrightarrow u^3+3v^2=B,
+ &u=\frac{4B-y^3}{3y^2},\quad v=\frac{z(y^3+8B)}{9y^3},
+ \label{go}\\
+ u^3+3v^2=B &\longrightarrow z^2=y^3-B,
+ &y=\frac{u^3+4v^2}{u^2},\quad z=\frac{v(3u^3+8v^2)}{u^3}.
+ \label{back}
+\end{align}
+These are the usual degree-three isogeny formulas in coordinates
+where the intermediate curve has equation
+$(9v)^2=(-3u)^3+27B$. Only the identities obtained by direct
+substitution are needed.
+
+\paragraph{Moving along a line.}
+For either surface put $x'=x+s$, and $y'=y+cs$ or $u'=u+cs$.
+The square coordinate $w$ (equal to $z$ or $v$) has to satisfy
+\[
+ (w')^2=F(s)=w^2+a s+f_2 s^2+f_3 s^3+f_4 s^4 .
+\]
+For example on the second surface
+$F(s)=((x+s)^4+n-(u+cs)^3)/3$.
+Set
+\begin{align*}
+ b&=4w^2f_2-a^2, &d&=b^2-64w^6 f_4,&r&=8w^4f_3-ab,\\
+ L&=d^2+4ard+8br^2,& E&=-d^2-4ard-4br^2.
+\end{align*}
+Define $H=d^3+8ad^2r+8bdr^2+16a^2dr^2+32abr^3+16r^4$.
+The first and second contacts, denoted $C_1,C_2$, are
+\[
+\begin{array}{c|cc}
+ &s&w'\\ \hline
+ C_1 & 8 w^2 r/d & wL/d^2\\[2pt]
+ C_2 & -8w^2rL/H & w(H^2-4arLH+2EL^2)/H^2 .
+\end{array}
+\]
+Both satisfy the equation by expansion, including when $w=0$
+if the displayed denominators are nonzero. The first uses a quadratic
+agreeing with $w$ through order two. The second uses a quadratic
+agreeing through order one and taking the opposite value at the first
+new intersection. This also explains invariance under inversion
+$t_0=1/x,\ w_0=w/x^2$, where the unshifted quartic $G(X)=F(X-x)$
+is replaced by $t_0^4G(1/t_0)$.
+Indeed a quadratic $Q(X)$ becomes the quadratic $t_0^2Q(1/t_0)$
+with contact orders preserved away from zero and infinity.
+The identities for generic data extend as rational identities.
+If the displacement in the reciprocal coordinate is $U_*/D_*$,
+the new $x$ is $D_* /(t_0D_*+U_*)$.
+This expression can be used directly on reduction when the latter
+denominator is a unit. Once the first two coordinates are integral,
+so is the square coordinate by the equation. We also use vertical lines as limits of
+large slopes, taking the change in $y$ or $u$ as parameter.
+
+\paragraph{Order of operations.}
+Starting at the binary point we use
+\[
+ C_2,\quad C_1,\quad [11]\text{ on } z^2=y^3-B,\quad
+ \text{to the twist},\quad C_1,\quad C_1,\quad\text{return}.
+\]
+The four slopes and $V$ are independent.
+We give open local conditions on these five parameters.
+Local input choices can always be made rational, so that $B>0$
+and the characteristic-zero elliptic curve is smooth.
+All scalings in the local computations simply change coordinates
+for the calculation. On both surfaces $x,y,z$ or $x,u,v$ have
+weights $3,4,6$ and $n$ has weight $12$.
+
+\section{The place eleven}
+
+Write $p=11$. Take $V=1/(p q)$ with $q$ a local unit.
+All coefficients of $X,Y,Z$ have valuations at least $2,2,3$
+respectively. Those of the constant terms equal those bounds.
+The reduced polynomial $Y(t)/p^2$ has only the roots $2,7$.
+Since $v_p(K)=12$, we can choose $q$ so that
+$t=n q^{12}/(K/p^{12})$ avoids both roots.
+Thus $p x$ is integral and $p^2y,p^3z$ are units.
+
+Use these scaled coordinates for the two original contacts, with
+scaled slopes $1$. The surface reduces to $z^2=y^3$ in the
+scaled notation. On a unit of this cusp $C_2$ sends $y$ to $y/25$
+and $C_1$ sends $y$ to $y/9$. Indeed the constant-normalized
+data $y=z^2=1$ give $d=9,r=-1,L=-3,H=25$, and rescaling
+the displacement and the equation gives the other units.
+The scaled $x$ stays integral.
+
+For the multiplication step keep the scaled cube and square coordinates
+$Y_0=p^2y, Z_0=p^3z$.
+Now $Z_0^2=Y_0^3-p^6 B$ and $p^6B\equiv0\bmod p^2$.
+The $y$-coordinate of $[11]$ is $\phi_{11}/\psi_{11}^2$
+in standard division polynomial notation \cite{division}.
+Modulo $p^2$ the polynomials evaluate to $Y_0^{121}$ and
+$11Y_0^{60}$ respectively, by their leading terms.
+Hence the unscaled output has $v_p(y)=-4$ and $v_p(z)=-6$.
+Since $v_p(x)\ge-1$, formula \eqref{go} gives
+$v_p(u)=-4,v_p(v)=-6$.
+
+For the first twisted contact scale by $(p^3,p^4,p^6)$,
+denoting the results by $(X_1,U_1,V_1)$.
+On reduction we have $X_1=0$, $U_1^3+3V_1^2=0$ and $U_1V_1\ne0$.
+For each of the ten pairs there is a slope $c$ with $d\ne0$
+sending this point to a point with $X_1',V_1'$ units and $U_1'=0$
+modulo $p$, with $\partial U_1'/\partial c\ne0$ there.
+This is checked in \texttt{verify\_isogeny.py} by varying $c$ by $p$
+modulo $p^2$. The derivative depends only on the input modulo $p$.
+We can therefore lift $c$ to give $v_p(U_1')=1$.
+Returning to unscaled coordinates yields
+\[
+ v_p(x)=v_p(u)=-3,\qquad v_p(v)=-6.
+\]
+
+For the last twisted contact write $u'=cx'+\beta$ with
+$c=(u-\beta)/x$ and $\beta$ integral.
+The residue of $c$ is a fixed unit independent of $\beta$.
+In reciprocal coordinates the unshifted quartic is
+\[
+ \frac{1-t_0(c+\beta t_0)^3+n t_0^4}{3}.
+\]
+Here $t_0$ reduces to zero and $w_0^2$ reduces to $1/3$,
+which is a square modulo 11.
+For each of the 110 pairs $c\ne0,n$ in $\F_{11}$ the script finds
+a $\beta$ giving $r\ne0$ and
+\[
+ x'=d/(8w_0^2 r),\quad u'=cx'+\beta,\quad
+ q'=((x')^4+n-(u')^3)/3
+\]
+all nonzero modulo 11, with $(u')^3+4q'$ and $3(u')^3+8q'$
+also nonzero. Thus \eqref{back} gives three units as claimed.
+
+\section{The places two, three and seven}
+
+At $p=3,7$ take $V=1/p$ and scale by $(p^3,p^4,p^6)$
+throughout this paragraph, so the target becomes $p^{12}n$.
+Since $v_3(K)=4,v_7(K)=2$, reduction gives the three constant
+terms of the binary polynomials.
+
+\paragraph{At seven.}
+The coordinates $x,y$ are units and $z$ vanishes modulo 7.
+For a horizontal line, $a$ is a unit so both contacts preserve the
+reduction. This is a point of order two on the reduced smooth
+elliptic curve at fixed $x$, hence fixed by $[11]$.
+Equation \eqref{go} gives $u=y,v=0$ on reduction.
+Two horizontal contacts again preserve this reduction and
+\eqref{back} is integral.
+
+\paragraph{At three.}
+We have $x,z$ units and $y=-1$ on reduction.
+Use $C_2$ horizontally, so $r=0$ and $d\ne0$ modulo 3.
+Use $C_1$ at slope $-x$ modulo 3. The new reduction has
+$x'=-x$, $y'=1$, $z'=0$ by direct substitution.
+At the new $x$ the reduced cubic $z^2=y^3-1$ has singular point
+$(1,0)$. Denote the lifted point by $P$.
+Its double has nonsingular reduction. Indeed if $z=0$ the double
+is the identity. Otherwise the tangent slope $3y^2/(2z)$
+has negative valuation or is a unit. In the first case the double
+reduces to infinity, and in the second its first coordinate reduces
+to $2$. Points of nonsingular reduction form a subgroup
+\cite[VII.2]{silverman}, since the model is minimal
+(the discriminant has valuation three). Consequently
+$[11]P=P+[5](2P)$ still reduces to the singular point.
+
+Now \eqref{go} takes the form
+\[
+ u=y-4z^2/(3y^2),\qquad v=z(9y^3-8z^2)/(9y^3).
+\]
+Thus $u$ is a unit and $v$ is divisible by 3.
+In a horizontal twisted contact $a=4x^3/3$ has valuation $-1$.
+Thus $b,d,r$ have valuations $-2,-4,-3$ respectively, the
+displacement has valuation at least three, and $L/d^2$ is integral.
+Repeat once and use \eqref{back}.
+
+\paragraph{At two.}
+Take $V=1/4$. Since $v_2(K)=16$, we have $v_2(t)\ge8$.
+The constant terms have valuations $3,2,3$, so
+$v_2(x)=-3$, $v_2(y)=-6$ and $v_2(z)=-9$.
+Keep $x$ fixed locally and scale $y,z$ by $2^6,2^9$.
+This replaces $B$ by $2^{18}B$, divisible by $2^6$.
+Use vertical contacts. The reduced curve is the cusp at unit
+coordinates, and $9,25$ are odd, so both original contacts
+preserve units. The division polynomials at $[11]$ again have
+unit leading values. Both coordinates in \eqref{go} are units,
+the two twisted vertical contacts reduce to the same cusp
+calculation, and \eqref{back} preserves both units.
+By continuity finite slopes sufficiently near vertical give
+the same valuations.
+
+\section{Every other prime in the finite set}
+
+Fix a prime $p\notin\{2,3,7,11\}$.
+Write $A=\psi_{11}(y,B)$ and $C=\phi_{11}(y,B)$ for the
+division polynomials on $z^2=y^3-B$, expressed using $z^2=y^3-B$.
+We arrange that the first two contacts produce an integral point with
+\begin{equation}\label{test}
+ y A C (C^3-4BA^6)\ne0\pmod p.
+\end{equation}
+Then $[11]$ gives a unit $y$ with $y^3\ne4B$ modulo $p$,
+so \eqref{go} produces an integral point with $u$ a unit.
+The division formula is applied over the local field,
+including when the cubic has singular reduction.
+
+\subsection{Small primes and the two exceptional input charts}
+
+The finite verification covers $p\le37000$, excluding the four
+places already considered. For each such prime it suffices to try
+$n=0$ and representatives of the multiplicative classes modulo
+twelfth powers in $\F_p^\times$. Indeed multiplying $n$ by
+$\lambda^{12}$ and $V$ by $\lambda$ scales coordinates
+with weights $3,4,6$ and slopes with weight one.
+Normally we try $V=1/q$ for units $q$, compute the input modulo $p$
+and try the two slopes until \eqref{test} holds, requiring every
+contact denominator to be nonzero.
+
+At $p=17,1069$ take $V=1/(pq)$. The coefficients of $X,Y,Z$
+are respectively divisible by $p^2,p^3,p^4$.
+Here $t$ reduces to zero at 17 and to $nq^{12}/(K/p^{12})$
+at 1069. Require that $px,py,p^2z$ be units.
+Use the line $y'=cx'+\beta$ with $c=(y-\beta)/x$,
+varying $\beta$ modulo $p$.
+In the reciprocal chart the initial parameter is zero on reduction,
+and its unshifted quartic is
+\[
+ -1+t_0(c+\beta t_0)^3-n t_0^4 .
+\]
+If $H_*,U_*$ denote the denominator and displacement numerator
+of the second contact there, require $U_*\ne0$ and take the
+new coordinates modulo $p$ to be $H_*/U_*$ and
+$cH_*/U_*+\beta$. Continue with the ordinary first contact.
+The search succeeds for all 27287 prime and class pairs.
+It is implemented as \texttt{check} in \texttt{verify\_isogeny.py}.
+
+\subsection{Large primes}
+
+For the output $(x,y,z)$ of $C_2$ put
+\[
+ j=4z^2-3y^3,\qquad k=8z^4-9y^3 j.
+\]
+We first arrange
+\begin{equation}\label{good}
+ yzjk(9y^3j^2+8z^2 k)\ne0\pmod p.
+\end{equation}
+
+Suppose $n\ne0$ in $\F_p$.
+Use $V$ a unit and take $C_2$ vertically on reduction.
+With the input denoted by $(x_0,y_0,z_0)$, require $y_0\ne0$
+and write $w=z_0^2/y_0^3$. The normalized vertical calculation
+uses $a=3,b=12w-9,d=b^2,r=8w^2-3b$, with $L,E,H$ as before.
+Put
+\[
+ J=H-8wrL,\quad W=H^2-4arLH+2EL^2,\quad
+ D_1=J^3H,\quad D_2=wW^2 .
+\]
+Indeed $y=y_0 J/H$ and $z=z_0 W/H^2$.
+Consequently we need only avoid the roots of
+\begin{equation}\label{regular}
+ J H D_2 j_* k_* (9 D_1 j_*^2+8 D_2 k_*),\qquad
+ j_*=4D_2-3D_1,\quad k_*=8D_2^2-9D_1j_* .
+\end{equation}
+This has degree at most $247$ in $w$ since $J,H$ have degree
+at most eight, $W$ at most sixteen, and $D_1,D_2$ at most 32 and 33.
+It is nonzero since at $w=0$ we have $J=H=3^{12}$ and
+$W=-5\cdot3^{24}$, giving a simple zero.
+
+Here $w=Z(t)^2/Y(t)^3$ is nonconstant modulo $p$.
+Otherwise $X(t)^4+Kt=hY(t)^3$ for a constant $h$.
+Then $Y^2$ divides
+$t(X^4+Kt)'-(X^4+Kt)=X^3(4tX'-X)$.
+The polynomials $X,Y$ are coprime since a common root
+would be zero, excluded for $X$ by its nonzero constant
+term modulo $p$ (its prime divisors are $2,11,17,29,31,1069$).
+This contradicts the degrees. Both leading coefficients of
+$X,Y$ are units (their prime divisors are among $2,11,17,1069$).
+Thus for the input parameter $V$ the number of excluded units
+is at most $12(247\cdot12+4)<37000$.
+A vertical choice at a good input can again be approximated
+by finite slopes.
+
+Suppose instead $n=0$ modulo $p$. Take $V=1$ so the input
+is the constant triple of the binary forms on reduction.
+If $z_0=0$, then $x_0,y_0$ are units by their gcd with $z_0$.
+Two horizontal contacts leave the reduction fixed, giving a point
+of order two on a smooth reduced curve and satisfying \eqref{test}
+directly. Otherwise try slopes $0,1$ for $C_2$.
+For each slope compute \eqref{regular} over the integers with
+$w$ there replaced in $D_2$ by $z_0^2$, using the actual
+line coefficients $a,b,d,r,L,E,H$ and
+$J=y_0 H-8c z_0^2rL$. The factor $JH$ and the remaining
+factors have precisely the required nonvanishing meaning.
+The gcd of these two integers, after removing primes at most
+37000, divides $Z(0)^2$, as checked by \texttt{regular} and
+\texttt{verify}. Hence at least one of the slopes works.
+
+\paragraph{Passing from \eqref{good} to \eqref{test}.}
+Consider $C_1$ from this good point as a function of its slope $c$.
+The polynomials $d,r,yd+8cz^2r$ have degrees $4,3,4$ with
+leading coefficients $9y^2 j^2,k,9y^3j^2+8z^2 k$ respectively.
+Thus $x'=x+8z^2r/d$ is nonconstant and $y'=y+c(x'-x)$
+is not identically zero. The function
+$h(c)=((x')^4+n)/(y')^3$ has degree at most sixteen and is nonconstant.
+Indeed a constant value $h$ would be nonzero.
+The polynomial $X^4+n-hY^3$ is absolutely irreducible,
+since $X^4+n$ is not a cube even when $n=0$.
+Substitution $Y=y+c(X-x)$ is a change of coordinates away from
+$X=x$. Consequently the resulting polynomial in $c,X$
+is irreducible there. A factor $X-x$ has multiplicity at most
+one before localization since $y\ne0$ and the partial derivative
+in $Y$ is nonzero at $(x,y)$.
+Thus after removing any such factor the polynomial remains
+irreducible of degree at least three in $X$ over $\overline{\F}_p(c)$,
+contradicting the rational root $x'$.
+
+When $y'$ is a unit, testing \eqref{test} reduces by homogeneity
+to evaluating it at $y=1,B=h(c)$.
+The two normalized polynomials $A,C$ have degrees at most
+20 and 40 in $B$, with values $11,1$ at zero.
+These facts follow from the usual division polynomial recursion
+in \texttt{test}, with $y,B$ of weights 1 and 3.
+Thus the resulting nonzero polynomial has degree at most 181.
+At most $4+4+16\cdot181$ slopes fail, including the possible
+zeros of $d$ and the numerator of $y'$. This proves \eqref{test}.
+
+\subsection{The two twisted contacts}
+
+It remains to preserve integrality and a unit $u$ through each
+twisted $C_1$. Write $q=v^2$ and $N=ud+8cq r$.
+Both $d,N$ have degree at most four in $c$.
+They are nonzero polynomials for every unit $u$.
+For $d$ the leading coefficient is $u^2(4q+u^3)^2$.
+If it vanishes then $q\ne0$ and $b$ is at most linear,
+with linear coefficient $8u^2x^3/3$. If $x=0$ then $b=0$
+and $d=-64q^3/3\ne0$. For $N$, if $x=0$ its constant
+coefficient is $-64u q^3/3$ and when also $q=0$ its leading
+coefficient is $u^9$. Otherwise the coefficients of degrees
+three and four are
+\[
+ \frac{16ux^3(2q+u^3)(4q-u^3)}{3},
+ \qquad -\frac{64q^3+48q^2u^3-3u^9}{3}.
+\]
+The second equals $-u^9/3$ whenever the first vanishes with $x\ne0$.
+This proves the claim. For $p>8$ choose a slope avoiding the
+at most eight roots. For $p=5$ the script checks every triple
+with $u\ne0$ by direct substitution. The return map is then integral.
+
+\section{Simultaneous approximation}
+
+Choose rational parameters meeting all these local conditions
+simultaneously by weak approximation on affine space, equivalently
+clearing a common denominator and applying the Chinese remainder
+theorem. Every nonvanishing condition and every specified valuation
+is open. Local choices involving an intercept determine a slope
+at the chosen local input, and sufficiently close approximations
+to the full parameter tuple preserve the conditions.
+The unit calculations at eleven guarantee that all final
+coordinates are nonzero. Taking absolute values of $x,z$ gives
+positive coordinates. The final step controls the number of
+additional denominator primes.
+
+\section{A uniform bound by sieving one parameter}
+
+The following argument also gives simultaneous growth in all
+three coordinates. Set $s=1/V$ and scale the construction by
+$(s^3,s^4,s^6)$.
+The normalized input is $(X(t),Y(t),Z(t))$ with
+$t=ns^{12}/K$, the normalized target is $ns^{12}$ and the
+four normalized slopes are $s c_i$.
+
+At $s=0$, every step of the normalized calculation is defined
+and the three outputs are nonzero. This can be checked modulo 23.
+The successive triples (verified by \texttt{leading\_path}) are
+\[
+\begin{array}{c|cccc}
+ &\text{input}&C_2&C_1&[11]\\\hline
+ &(8,21,6)&(11,21,18)&(19,21,9)&(19,21,14)\\[3pt]
+ &\text{to twist}&C_1&C_1&\text{return}\\\hline
+ &(19,17,2)&(16,17,11)&(16,17,11)&(16,10,5).
+\end{array}
+\]
+The four contacts have nonzero denominators. For $[11]$ use
+one doubling and nine successive additions of the starting point.
+The first coordinates at multiples 2 through 10 are
+$7,20,13,14,12,14,13,20,7$, all distinct from 21.
+
+Combining denominators in this calculation gives the normalized
+outputs as three polynomials divided by a common polynomial
+$G(s)$, with coefficients in $\Z[n,c_1,c_2,c_3,c_4]$.
+Here $G(0)=g$ is a fixed nonzero integer independent of all five
+inputs, since those variables occur only through $ns^{12},sc_i$.
+We use the elementary addition formulas only for writing rational
+functions. Where a local point needs a different chart, nearby
+generic inputs still satisfy the open conditions by continuity
+of elliptic multiplication on smooth fibers.
+
+Choose a fixed positive $D$ at least the degrees in $s$ of all four
+polynomials. Enlarge $S$ before the local construction by all primes
+dividing $g$ and all primes through a sufficiently large constant
+$P_0>2D$. We may require the rational slopes to have denominators
+supported on the enlarged set, by the Chinese remainder theorem.
+Fix them and choose $V=(a+Jb)/q$ with positive integers $J,q$
+supported on the enlarged set and $a$ an integer such that all
+the local requirements persist for every $b\in\Z$.
+For sufficiently large $b$, each unscaled output has absolute
+value tending to infinity by the nonzero limits above.
+Outside the enlarged set the denominators of all three unscaled
+coordinates divide
+\[
+ W(b)= V^D G(1/V)
+\]
+in the sense of local divisibility. Indeed multiplication by $V^D$
+clears all negative powers in the normalized formulas and
+unscaling adds only nonnegative powers. Clear the coefficients
+of $W$ by a fixed integer supported on the enlarged set,
+retaining the letter $W$. The leading coefficient is a unit
+outside that set, so the number $\rho(p)$ of roots modulo
+each remaining prime is at most $D$. At all remaining primes
+we have $v_p(m)\le v_p(W(b))$.
+
+\paragraph{Elementary sieve.}
+For completeness, consider only primes outside the enlarged set.
+Put $g_p=\rho(p)/p$. By Mertens' estimate for the sum of reciprocal
+primes, $P_0$ may be chosen so that each interval $(U,U^2]$,
+$U\ge P_0$, has $\sum g_p\le 2D$. Thus
+$\prod(1-g_p)\ge e^{-4D}$ on each such interval.
+Choose an even integer $K_0$ so large that
+\[
+ e^{4D}\sum_{i\ge0}\frac{(2D)^{K_0+2i}}{(K_0+2i)!}<1/2.
+\]
+Let $A_0=2K_0+5$, $L=T^{1/A_0}$. Partition the eligible
+primes up to $L$ into blocks $(L^{2^{-i-1}},L^{2^{-i}}]$
+for $i\ge0$, stopping once the upper endpoint is at most $P_0$.
+The last nonempty block obeys the same bound by comparison
+with $(P_0,P_0^2]$.
+
+Let $e_{i,j}$ be the elementary symmetric sum of degree $j$ in
+the indicators $[p\mid W(b)]$ in block $i$.
+Take $k_i=K_0+2i$, $U_i=\sum_{j=0}^{k_i}(-1)^j e_{i,j}$.
+Bonferroni's inequalities put the block survival indicator
+between $U_i-e_{i,k_i}$ and $U_i$. Telescoping the difference
+of products therefore gives the following lower bound for
+survival in all blocks:
+\[
+ \prod_i U_i-\sum_i e_{i,k_i}\prod_{j\ne i} U_j .
+\]
+Replacing the indicators by $g_p$ leaves the same Bonferroni
+inequalities, by independent Bernoulli trials.
+Now $U_i\ge e^{-4D}$, and
+$e_{i,k_i}\le(2D)^{k_i}/k_i!$. Hence this replacement gives
+a lower bound of at least half the full product
+$\prod(1-g_p)\gg_D(\log L)^{-2D}$.
+
+On summing over $T<b\le2T$, the Chinese remainder theorem gives
+$T$ times this model expression plus an error. Every expanded
+monomial is indexed by a squarefree
+$d\le L^{A_0-1}$ since $\sum_i k_i2^{-i}=2K_0+4$,
+and has coefficient $O(1+\log\log L)$.
+The counting error for that monomial is at most
+$D^{\omega(d)}\ll_{D,\epsilon} d^\epsilon$, by splitting off
+the finitely many primes $p$ with $p^\epsilon<D$.
+The total error is $o(T/(\log T)^{2D})$ for sufficiently small
+fixed $\epsilon>0$. There are consequently survivors for
+arbitrarily large $T$. For those $b$, the contribution to
+$\Omega(m)$ outside the enlarged set is at most
+$\log|W(b)|/\log L\le D A_0+o(1)$.
+The remaining contribution is at most $\Omega(84)=4$.
+This proves Theorem~\ref{main}.
+
+The bound depends only on the fixed algebraic construction.
+It does not force $m=1$.
+
+The companion \texttt{A266004Isogeny.lean} proves the two maps'
+polynomial identities and the first contact. The second contact
+identity was checked in \texttt{A266004Contact.lean}.
+The approximation argument, elliptic multiplication, finite
+test interpretations and sieve are paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{division}
+A. V. Sutherland,
+\href{https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/resources/mit18_783s21_notes5/}{Isogeny kernels and division polynomials},
+MIT 18.783, Lecture 5, 2021.
+\bibitem{silverman}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Springer, 2009, Chapter VII.
+\end{thebibliography}
+\end{document}
