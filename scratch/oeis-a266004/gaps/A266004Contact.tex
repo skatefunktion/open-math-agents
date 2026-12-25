@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Removing denominator primes},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Removing denominator primes\\[4pt]
+\large Two quadratic contacts on a line section of a quartic surface}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We treat positive rational points of \(y^3=x^4+z^2+n\). After a
+fixed weighted scale dividing 924, all remaining denominator primes
+can be chosen congruent to one modulo four, outside any prescribed
+finite set, with at most 324 prime factors counting multiplicity.
+The fixed scale is optimal within the construction even if the maps
+are iterated arbitrarily. The argument combines a polynomial identity,
+a rational map and
+a sieve. The two quadratic contacts that define the map are elementary.
+Their main algebraic identities are checked in Lean. The proof of the
+denominator theorem is on paper. The integer problem is open here.
+\end{abstract}
+
+\section{A finite set of excluded primes}
+For rational coordinates \(x,y,z\) write \(m\) for the least positive
+integer with \(m^3x,m^4y,m^6z\) integral. Let \(v_p\) be the additive
+valuation at \(p\), normalized by \(v_p(p)=1\).
+
+\begin{theorem}\label{thm}
+Let \(N\) be a positive integer with
+\[
+\begin{gathered}
+ v_2(N)=4\ \mathrm{or}\ v_2(N)\ge16,\qquad
+ v_3(N)\ge4,\qquad v_7(N)\ge2,\\
+ v_{11}(N)\ge12\ \mathrm{or}\ N\bmod11\in\{1,3,4,5,9\}.
+\end{gathered}
+\]
+Given any finite set of primes, there are positive rational solutions
+\[
+ y^3=x^4+z^2+N
+\]
+with arbitrarily large \(m\), all of whose prime factors are congruent
+to \(1\bmod4\) and outside the given set. Moreover one can impose
+\(\Omega(m)\le324\), counting multiplicities.
+\end{theorem}
+
+For any positive integer \(n\), take \(N=nd_0^{12}\) with
+\(d_0=924=2^2\cdot3\cdot7\cdot11\), or the smallest divisor of 924
+satisfying the hypotheses. Dividing by \(d_0^3,d_0^4,d_0^6\)
+respectively gives rational solutions at \(n\) with weighted denominator
+dividing \(d_0m\). Equivalently, the target \(n(d_0m)^{12}\) has a
+positive integral representation. The set of possible \(m\) includes
+an infinite pairwise coprime sequence, by successively excluding the
+prime factors of previous terms. Thus two represented twelfth-power
+multiples of \(N\) have gcd exactly \(N\). No closure under gcd is known.
+The theorem does not supply \(m=1\).
+
+\section{The rational map}
+
+At a point \((x,y,z)\) take the line \(y'=cx'+\beta\) with
+\(\beta=y-cx\), and write \(x'=x+s\). Its section has equation
+\[
+ (z')^2 = F(s)=z^2+a s+f_2s^2+f_3s^3+f_4s^4,
+\]
+where
+\[
+ a=3y^2c-4x^3,\quad f_2=3yc^2-6x^2,\quad f_3=c^3-4x,
+ \quad f_4=-1 .
+\]
+The following formulas work with general quartic coefficients as well.
+Set
+\[
+\begin{aligned}
+ b&=4z^2f_2-a^2,&d&=b^2-64z^6f_4,&r&=8z^4f_3-ab,\\
+ E&=-d^2-4ard-4br^2,& L&=d^2+4ard+8br^2.
+\end{aligned}
+\]
+Define
+\[
+\begin{split}
+ H&=d^3+8ad^2r+8bdr^2+16a^2dr^2+32abr^3+16r^4,\\
+ U&=-8z^2rL,\qquad W=z(H^2-4arLH+2EL^2).
+\end{split}
+\]
+Then \(W^2=H^4 F(U/H)\), interpreted after clearing denominators.
+For \(H\ne0\) we obtain the new rational point
+\begin{equation}\label{map}
+ x'=x+U/H,\qquad y'=y+cU/H,\qquad z'=W/H^2 .
+\end{equation}
+The file \texttt{A266004Contact.lean} verifies this polynomial identity
+and its application to the surface under the names \texttt{contact}
+and \texttt{line}.
+
+For the derivation, assume generic coefficients and put
+\(Q(s)=z+as/(2z)+bs^2/(8z^3)\). The difference \(F-Q^2\)
+has a triple zero at zero and a fourth root \(s_1=8z^2r/d\).
+Replace the quadratic coefficient of \(Q\) by \(E/(32z^3r^2)\).
+The new quadratic agrees to order two with the same branch at zero
+and has value \(-Q(s_1)\) at \(s_1\). The remaining intersection gives
+\eqref{map} by expansion. Only \(H\ne0\) is needed to apply that formula.
+
+\subsection{The reciprocal chart}
+When \(x\ne0\), write \(t=1/x,\ w=zt^2\). The same line gives the equation
+\[
+ w^2=G(t)=-1+t(c+\beta t)^3-Nt^4 .
+\]
+Use the coefficients of \(G(t+h)\) in \(h\) to form
+\(\widetilde a,\widetilde b,\widetilde d,\widetilde r,
+ \widetilde H,\widetilde U\) as before, with \(w\) replacing \(z\).
+Directly expanding \((t+h)^4 F(-h/(t(t+h)))\), with \(q=tz^2\), gives
+\[
+ \widetilde a=t^2(4q-a),\quad
+ \widetilde b=t^4(b-4qa+8q^2),\quad
+ \widetilde d=t^8(d+8qr),\quad \widetilde r=-t^6r .
+\]
+Consequently
+\[
+ \widetilde H=t^{24}(H+tU),\qquad \widetilde U=-t^{26}U,
+ \qquad t\widetilde H+\widetilde U=t^{25}H.
+\]
+The polynomial substitution for \(L,H\) is verified in
+\texttt{A266004Contact.inversion}. In particular
+\begin{equation}\label{rec}
+ x'=\frac{\widetilde H}{t\widetilde H+\widetilde U}.
+\end{equation}
+
+\section{Selecting a slope at each prime}
+
+\begin{lemma}\label{finite}
+For every prime \(p\ge5\) and every nonzero triple
+\((x,y,z)\in\mathbb F_p^3\) there exists \(c\in\mathbb F_p\)
+for which \(H\ne0\) in the line formula.
+\end{lemma}
+\begin{proof}
+At 5 this is a direct evaluation for the 124 nonzero triples.
+For larger primes write \(H=\sum_{j=0}^{12}H_j c^j\).
+If \(x=0\), the constant term is \(2^{18}z^{18}\).
+If also \(z=0\), the leading coefficient is \(729^2 y^{24}\).
+If \(x\ne0\), by weighted homogeneity we may test whether the
+polynomial is identically zero over the algebraic closure after setting
+\(x=1\). Indeed \((x,y,z,c)\) have weights \((3,4,6,1)\),
+with \(H\) of weight 108. Write \(s=z^2\) in this normalization. Then
+\[
+\begin{aligned}
+ H_0&=2^{18}(s+1)^3 F_0(s),&
+ H_1&=-6\cdot2^{18}y^2(s+1)^2 F_1(s),\\
+ F_0(s)&=(s^2+4)(s^4+56s^3+136s^2+96s+16),\\
+ F_1(s)&=2s^6+73s^5+150s^4+360s^3+720s^2+528s+96 .
+\end{aligned}
+\]
+When \(y=0\), \(H_{12}=2^{16}s^8\), which cannot vanish together
+with \(H_0\). For \(s=-1\), \(H_3=-28311552y^6\).
+In the remaining case \(H_0,H_1\) cannot vanish together since
+\(\lvert\operatorname{Res}(F_0,F_1)\rvert=2^{57}\).
+Thus \(H\) is a nonzero polynomial of degree at most 12, sufficient
+for \(p\ge13\). For \(p=7,11\), the existence of a suitable slope
+can instead be checked by direct evaluation over each finite field.
+\end{proof}
+
+\begin{lemma}\label{initial}
+Suppose \(p=17\) or \(1069\), and
+\(v_p(x)=v_p(y)=-1,\ v_p(z)=-2\).
+There is a residue class of slopes \(c\) modulo \(p^2\)
+giving an integral triple at \(p\).
+\end{lemma}
+\begin{proof}
+In \eqref{rec}, \(t\equiv0\pmod p\) and \(w^2\equiv-1\pmod p\).
+Choose \(\beta\) integral and \(c=(y-\beta)/x\),
+so that \(c\bmod p\) is a fixed unit independent of \(\beta\).
+Modulo \(p\), the four nonconstant coefficients of \(G(t+h)\) are
+\[
+ c^3,\quad3c^2\beta,\quad3c\beta^2,\quad\beta^3-N .
+\]
+In \(\beta\), \(\widetilde r\) has degree two and leading coefficient
+\(24w^4c\), while \(\widetilde d\) has degree three and leading
+coefficient \(-64w^6\). Hence \(\widetilde L\) has degree six
+with leading coefficient \((-64w^6)^2\).
+Choose \(\beta\bmod p\) avoiding the at most eight roots of
+\(\widetilde r\widetilde L\). The denominator in \eqref{rec} is a unit.
+This proves integrality of \(x'\), hence of \(y'=cx'+\beta\)
+and then of \(z'\) by the equation. The choice is preserved under
+changes of \(c\) by a multiple of \(p^2\).
+\end{proof}
+
+\begin{lemma}\label{inert}
+If \(p=2\) or \(p\equiv3\bmod4\) and the initial triple is
+integral at \(p\), any slope integral at \(p\) and even if \(p=2\)
+preserves integrality when \eqref{map} is defined.
+\end{lemma}
+\begin{proof}
+In this statement the slope is required to be even at 2.
+Suppose \(e=v_p(x')<0\). Noncancellation of two squares gives
+\(v_p((x')^4+(z')^2)\le4e+\delta\), with
+\(\delta=0\) for odd \(p\) and \(\delta=1\) for \(p=2\).
+For odd \(p\) the line equation gives \(v_p(y')\ge e\);
+for \(p=2\) it gives \(v_2(y')\ge e+1\). Either contradicts
+\(3v_p(y')\le4e+\delta\). Thus both \(x',y'\) are integral,
+as is \(z'\).
+\end{proof}
+
+\subsection{A limitation for arbitrary rational slopes}
+The converse at 2 and the inert primes is useful when looking for an integral
+solution by iteration. It allows slopes with poles.
+
+\begin{proposition}
+Let \(p=2\) or \(p\equiv3\bmod4\) be prime, and let \(N\in\Z\). Suppose a rational point at
+target \(N\) has \(v_p(y)<0\). For \emph{any} rational slope,
+whenever the image in \eqref{map} is defined,
+\[
+ v_p(y')\le v_p(y).
+\]
+This holds also for the first contact alone, with displacement
+\(U_1/d=8z^2r/d\), when defined. In particular no finite sequence
+of these steps removes such a prime from the denominator.
+\end{proposition}
+
+\begin{proof}
+Write \(e=v_p(y)<0\) and \(b_0=\min(4v_p(x),2v_p(z))\).
+By noncancellation of two squares at odd inert primes \(b_0=3e\).
+At 2 one can also have \(b_0=3e-1\), since two odd squares add to
+two modulo four. If \(v_p(y')>e\), then
+\[
+ \min(4v_p(x'),2v_p(z'))\ge 3(e+1)-1>b_0.
+\]
+Work in the extension of \(\Q_p\) obtained by adjoining a twelfth
+root of \(p\), with reduction modulo its maximal ideal. Scale the
+input and output simultaneously, multiplying the coordinates by
+\(\lambda^3,\lambda^4,\lambda^6\) with \(\lambda=p^{-b_0/12}\).
+This replaces \(N\) by \(\lambda^{12}N\) and the slope by
+\(\lambda c\). The formulas commute with this substitution by
+homogeneity. Our scaled \(X,Y,Z\) are integral, and the scaled output
+\(X',Y',Z'\) vanishes on reduction.
+
+First consider \(p=2,\ b_0=3e-1\). Here \(X,Z\) are units and
+\(v_2(Y)=1/3\). The scaled slope
+\(C=(Y-Y')/(X-X')\) has valuation \(1/3\).
+The scaled formulas for \(a,f_2,f_3\) give valuations
+\(1,\ge1,\ge1\), respectively. Substituting in the definitions yields
+\[
+ v_2(b)=2,\quad v_2(d)=4,\quad v_2(r)=3,\quad
+ v_2(L)=8,\quad v_2(H)=12 .
+\]
+Indeed in each case the term of smallest valuation is unique.
+Hence both displacements have valuation two, contradicting
+\(X'\equiv0\).
+
+In the remaining cases \(b_0=3e\), so \(Y\) is a unit.
+Use the unshifted coordinate \(s=X\) as parameter on the scaled
+line if \(X\) is a unit. In this case
+\(Y=CX+\beta\) with \(C=(Y-Y')/(X-X')\) a unit and \(\beta\)
+zero on reduction. Otherwise use \(s=Y\) and express \(X\) as an
+affine function of \(Y\), with both coefficients zero on reduction.
+Switching parameters does not change either contact. Indeed under
+rescaling a displacement by a nonzero scalar, the coefficients
+\(a,b,r,d\) have respective degrees \(1,2,3,4\), and the two
+displacement fractions both have degree \(-1\) in that scalar.
+
+In both cases the equation of the line section reduces to
+\(Z^2=A s^3+B s^4\) with \(A\) nonzero, and the initial \(s\) is a unit.
+Thus after inversion \(t=1/s\) the polynomial reduces to \(At+B\).
+In the reciprocal chart the entries reduce to
+\[
+ \widetilde a=A,\qquad\widetilde b=-A^2,\qquad
+ \widetilde d=A^4,\qquad\widetilde r=A^3,\qquad
+ \widetilde H=A^{12}.
+\]
+In particular both reciprocal denominators are units.
+But \(\widetilde H=t^{24}(H+tU)\) and
+\(\widetilde d=t^8(d+tU_1)\). The original \(H,d\) are integral.
+It follows that neither \((H+tU)/(tH)\) nor
+\((d+tU_1)/(td)\) can have positive valuation when defined.
+This contradicts reduction of the output parameter to zero.
+\end{proof}
+
+\section{Proof of the prime avoidance statement}
+
+Use the integral binary forms \(X,Y,Z\) from
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Universal.lean}{A266004Universal.lean}.
+Their coefficients are also listed in the companion
+\texttt{check\_contact.py} in ascending powers of the first variable.
+The degrees are \(3,4,6\) respectively, and
+\[
+ Y(T,V)^3=X(T,V)^4+Z(T,V)^2+KTV^{11},\qquad
+ K=MD^{12},
+\]
+\[
+ M=2^4 3^4 7^2 17^9,\qquad D=2\cdot11\cdot1069 .
+\]
+In particular \(K\) has prime exponents \(16,4,2,12,9,12\)
+at \(2,3,7,11,17,1069\), respectively.
+Set
+\[
+ B=17\cdot1069\cdot 2^{[v_2(N)=4]}11^{[v_{11}(N)=0]},
+ \qquad V=1/(Bq),\qquad T=\frac{N}{KV^{11}},
+\]
+where \(q\) is an arbitrarily large prime congruent to one modulo four,
+subject to conditions specified below. Write
+\((x,y,z)=(X(T,V),Y(T,V),Z(T,V))\).
+
+\paragraph{Primes 2, 3, 7 and 11.}
+When \(p\) is one of these primes with \(p\nmid B\), both \(T,V\)
+are integral at \(p\). If \(p\mid B\), so \(p=2\) or 11, put
+\(v=DV\), a unit at \(p\). Then
+\[
+ DT=N/(M v^{11}).
+\]
+The substitution \(T=u+887v/D,\ V=v/D\) gives integral
+polynomials in \(u,v\) by the reduced identity in the same file.
+It therefore suffices to require \(N/M\equiv887v^{12}\pmod p\).
+This is automatic at 2. At 11, both \(M\) and 887 are nonsquares,
+so \(N/(887M)\) is a square by the hypothesis. Twelfth powers of
+units modulo 11 are exactly squares. Choose the corresponding
+nonzero class of \(q\bmod11\). Lemma~\ref{inert} applies with
+any even integer slope.
+
+\paragraph{Primes 17 and 1069.}
+At either prime \(p\), the coefficients of \(X,Y,Z\) are respectively
+divisible by \(p^2,p^3,p^4\), and the coefficients of pure powers of
+\(V\) have those valuations exactly. Here \(v_p(V)=-1\).
+Write \(s=T/V=N(Bq)^{12}/K\). It is divisible by 17,
+and integral at 1069. If it is a unit at 1069, choose
+\(q\bmod1069\) so that \(s\) avoids the roots of the three reduced
+polynomials
+\[
+ X(s,1)/p^2,\qquad Y(s,1)/p^3,\qquad Z(s,1)/p^4
+\]
+modulo \(p=1069\). Their nonzero constant coefficients leave at most
+\(3+4+6=13\) forbidden values, while there are \(1068/12=89\)
+available values. This gives exactly the three valuations required
+in Lemma~\ref{initial}. By the Chinese remainder theorem and Dirichlet's
+theorem the imposed classes are met by arbitrarily large primes \(q\).
+Take one outside the excluded set.
+
+\paragraph{The auxiliary prime \(q\).}
+The scaled point
+\((q^3 x,q^4y,q^6z)=(X(qT,qV),Y(qT,qV),Z(qT,qV))\)
+reduces at \(q\) to \((X(0,1/B),Y(0,1/B),Z(0,1/B))\).
+By homogeneity, applying \eqref{map} at slope \(qc\) to the scaled point
+gives the scaled image. For any integral \(c\), this slope is zero
+modulo \(q\). At the fixed point \((X(0,1),Y(0,1),Z(0,1))\) with
+slope zero, \(H\) and all three transformed coordinates are nonzero
+by substitution. Thus by taking \(q\) sufficiently large, all three
+scaled outputs are units at \(q\). This proves that the map is
+defined and the outputs are nonzero. Moreover \(v_q(m)=1\).
+
+\paragraph{All remaining primes.}
+The inputs are integral away from the primes already considered.
+At each such prime the reduction is a nonzero triple. Indeed
+this is clear if \(p\nmid N\), and otherwise \(T\equiv0\pmod p\),
+\(V\) is a unit, and the gcd of \(X(0,1),Y(0,1),Z(0,1)\) is
+\((2\cdot11\cdot17\cdot1069)^2\). For every remaining prime in
+the excluded set, choose \(c\bmod p\) by Lemma~\ref{finite}.
+Together with evenness and the two choices in Lemma~\ref{initial},
+these conditions define a nonempty arithmetic progression of
+integer slopes. For every prime \(p\equiv3\bmod4\), including
+those outside the excluded set, Lemma~\ref{inert} applies.
+Taking absolute values for \(x',z'\) gives positive coordinates.
+This proves Theorem~\ref{thm} apart from the bound on \(\Omega(m)\).
+
+\section{Optimality of the fixed scale within this construction}
+
+\begin{proposition}
+For fixed positive \(n\), start with any rational \(T,V\) such that
+\(KTV^{11}=n\) in the binary identity. Allow arbitrary finite sequences
+of the two contacts above at rational slopes, together with sign
+changes of the fourth-power and square bases. Among all resulting points
+the gcd of the weighted denominators is the smallest divisor \(d_0\)
+of 924 for which \(nd_0^{12}\) meets the hypotheses of
+Theorem~\ref{thm}.
+\end{proposition}
+\begin{proof}
+Let \(m\) be the weighted denominator of an output and scale the entire
+construction by \(m\), so that the binary inputs become \(mT,mV\)
+and the target becomes \(N=nm^{12}\). Slopes also scale by \(m\).
+The output is integral. By the preceding obstruction, the scaled
+initial cube base \(Y(mT,mV)\) must be integral at \(2,3,7,11\).
+
+Fix one of these primes \(p\). Write \(a=v_p(mT)\) and \(b=v_p(mV)\).
+If \(v_p(N)<v_p(K)\), then \(a+11b<0\). Whenever \(a\ne b\) the
+valuation of \(Y(mT,mV)\) is
+\[
+ 4\min(a,b)+
+ \begin{cases}
+ 2 & p=2,11,\\
+ 0 & p=3,7.
+ \end{cases}
+\]
+Indeed the coefficients of the two pure powers both have the displayed
+extra valuation and all other coefficients have at least that valuation.
+This gives a contradiction. Thus \(a=b<0\), forcing
+\(v_p(N)=v_p(K)+12a\ge0\). This is impossible at 3 and 7, and at
+2 it requires \(v_2(N)=4\). At 11 it requires \(a=b=-1\) and
+\(v_{11}(N)=0\). For integrality there, \(s=T/V\bmod11\) must be a
+root of the reduction of \(Y(s,1)/11^2\). The only roots are 2 and 7,
+both nonsquares. Since \(K/11^{12}\) is a nonsquare modulo 11,
+\[
+ N=(K/11^{12})(T/V)(11mV)^{12}
+\]
+is a square modulo 11. Thus \(N\) satisfies the hypotheses of
+Theorem~\ref{thm}. These conditions on \(v_p(m)\) are independent:
+at 11 the unit contributions from other primes are squares.
+It follows that \(d_0\mid m\).
+
+Conversely the construction in the proof of Theorem~\ref{thm},
+rescaled to target \(n\), yields denominators dividing \(d_0 m_i\)
+for two coprime \(m_i\). Their gcd divides \(d_0\), as desired.
+\end{proof}
+
+This obstruction applies only to the given binary family and
+the specified operations. In particular it imposes no restriction
+on integer solutions obtained by another method.
+
+\section{Bounding the number of prime factors}
+
+We include an elementary sieve argument so the constant is explicit.
+Write \(P\) for the set of primes congruent to one modulo four.
+By Mertens' theorem in arithmetic progressions \cite{Williams},
+there is an absolute threshold \(P_0>1069\) such that
+for all \(w\ge P_0\),
+\[
+ \sum_{\substack{w<p\le w^{3/2}\\p\in P}}12/p\le 2.44,\qquad
+ \prod_{\substack{w<p\le w^{3/2}\\p\in P}}(1-12/p)^{-1}\le e^{2.44}.
+\]
+Indeed the sum and the logarithm of the product both tend to
+\(6\log(3/2)\). Include all primes up to \(P_0\) in the original
+excluded set and take \(q>P_0\). Write the progression obtained
+above as \(c=c_0+Jj\), with \(J\) supported on excluded primes
+and \(2,17,1069\).
+
+Let \(G(j)\) be \(H\) at this slope, multiplied by a fixed positive
+integer supported on the primes dividing \(Kq\) to clear its
+coefficients. It has degree at most 12. For \(p\in P\) outside the
+excluded set and different from \(q\), Lemma~\ref{finite} shows
+that the number \(\rho(p)\) of roots of \(G\) modulo \(p\) is at most
+12, since \(p\nmid J\). Call these primes eligible.
+Only eligible primes and \(q\) can divide \(m\).
+By \eqref{map}, for eligible primes,
+\(v_p(m)\le v_p(G(j))\).
+We will find \(1\le j\le T_0\) for arbitrarily large \(T_0\)
+such that \(G(j)\) avoids all eligible primes up to
+\(Z_0=T_0^{1/26.99}\). Then
+\[
+ \Omega(m)-1\le \frac{\log |G(j)|}{\log Z_0}
+   \le 12\cdot26.99+o(1)<324 .
+\]
+This proves the stated bound by integrality and \(v_q(m)=1\).
+
+Partition eligible primes through \(Z_0\) into blocks
+\[
+ B_i=(Z_0^{r^{i+1}},Z_0^{r^i}]\qquad(i\ge0),\qquad r=2/3
+\]
+until the lower endpoint is at most \(P_0\).
+For each \(p\) write \(I_p=[p\mid G(j)]\) and put \(g(p)=\rho(p)/p\).
+Let \(e_{i,h}\) denote the elementary symmetric polynomial of degree
+\(h\) in the indicators for block \(i\).
+Truncate the expansion of \(\prod_{p\in B_i}(1-I_p)\) at even
+degree \(k_i\), where \(k_0=k_1=8\), \(k_2=\cdots=k_9=10\)
+and \(k_i=10+2(i-9)\) for \(i\ge10\). This gives an upper bound
+\(U_i=\sum_{h=0}^{k_i}(-1)^h e_{i,h}\) by the Bonferroni inequalities.
+The error is at most \(e_{i,k_i}\), by the corresponding odd truncation.
+All products are over eligible primes. Hence the indicator of
+survival is bounded below by
+\[
+ \mathcal B(I)=\prod_i U_i-\sum_i e_{i,k_i}\prod_{j'\ne i}U_{j'} .
+\]
+This follows by telescoping the difference of the products,
+since the exact factors and the upper bounds are nonnegative.
+
+Replacing \(I_p\) by \(g(p)\) preserves the Bonferroni bounds, for
+instance by taking expected values under independent Bernoulli trials.
+In particular \(U_i(g)\ge\prod_{p\in B_i}(1-g(p))\ge e^{-2.44}\).
+The final truncated block also satisfies the bound by comparison
+with \((P_0,P_0^{3/2}]\). Put
+\(b_k=e^{2.44}(2.44)^k/k!\). Since
+\(e_{i,k_i}(g)\le(2.44)^{k_i}/k_i!\), the relative subtraction is
+bounded by
+\[
+ 2b_8+8b_{10}+\sum_{j\ge0} b_{12+2j}
+ \le 2b_8+8b_{10}+\frac{b_{12}}{1-2.44^2/(13\cdot14)}
+ <0.91 .
+\]
+Thus \(\mathcal B(g)\gg(\log Z_0)^{-6}\) by the same Mertens estimate.
+
+Each monomial in the expansion of \(\mathcal B\) corresponds to
+a squarefree integer \(d\le Z_0^{26.98}\) since
+\[
+ \sum_i k_i r^i \le 24+6r^2+18r^{10}<26.98 .
+\]
+Each coefficient is at most one plus the number of blocks in absolute
+value. Counting the corresponding \(j\) by the Chinese remainder
+theorem gives \(T_0\prod_{p\mid d}g(p)+O(12^{\omega(d)})\),
+where \(\omega\) counts distinct prime factors. The total error is
+\[
+ O_\epsilon\big((1+\log\log Z_0) Z_0^{26.98(1+\epsilon)}\big)
+   =o(T_0/(\log T_0)^6)
+\]
+for sufficiently small fixed \(\epsilon>0\), using
+\(12^{\omega(d)}\ll_\epsilon d^\epsilon\).
+The lower bound \(T_0\mathcal B(g)\) dominates this error, as required.
+
+\begin{thebibliography}{9}
+\bibitem{Williams} K. S. Williams,
+\href{https://doi.org/10.1016/0022-314X(74)90032-8}{Mertens' theorem for arithmetic progressions},
+Journal of Number Theory \textbf{6} (1974), 353--359.
+\end{thebibliography}
+\end{document}

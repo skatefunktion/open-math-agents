@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Multiple representations below each cube},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\title{\color{ink}\bfseries Multiple representations below each cube\\[4pt]\large Congruence classes and the least cube base}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a residue class, we find a progression of cube bases \(Y\)
+such that each sufficiently large \(Y\) in this progression supplies
+many targets \(n\) just below \(Y^3\) in the given class. Each target
+has any prescribed finite number of representations by
+\(Y^3-x^4-w^2\). For the requirement of at least two representations
+at the first possible cube, we determine the counting exponent
+\(2/3\) in every residue class. These results extend to every fixed
+gap between the least cube base and the first possible cube base.
+The Lean proof supplies arbitrarily large targets for any prescribed
+gap and multiplicity in each residue class. The question of
+representation of every individual positive integer remains open.
+\end{abstract}
+
+\section{Statements}
+Fix \(m\ge1\) and \(a\in\Z\). For \(j\ge1\), let
+\(L_j(X;a,m)\) count the positive integers \(n\le X\) congruent to \(a\)
+modulo \(m\) that have at least \(j\) representations
+\[
+  Y^3=n+x^4+w^2,\qquad x,w>0,\qquad (Y-1)^3<n<Y^3
+\]
+with distinct \(x\). Thus \(Y\) is the least possible cube base even
+when zero coordinates are allowed. Let \(R_j(X;a,m)\) count targets
+with \(j\) such positive representations at a common \(Y\) without the
+restriction \((Y-1)^3<n\).
+
+\begin{theorem}\label{main}
+For every \(j\ge1\), as \(X\to\infty\),
+\[
+ L_j(X;a,m)\gg_{m,j} X^{1/2},\qquad R_j(X;a,m)\gg_{m,j} X^{7/12}.
+\]
+There is a class \(y_0\bmod m\) such that each sufficiently large
+\(Y\equiv y_0\bmod m\) gives \(\gg_{m,j} \sqrt Y\) distinct qualifying
+targets in \(((Y-1)^3,Y^3)\).
+\end{theorem}
+
+\begin{theorem}\label{two}
+For at least two representations,
+\[
+ X^{2/3}\ll_m L_2(X;a,m)\ll X^{2/3}(\log(2X))^7 .
+\]
+For all sufficiently large \(Y\) in the same class \(y_0\bmod m\),
+the number of qualifying targets in \(((Y-1)^3,Y^3)\) is between
+\(c_m Y\) and \(C Y(\log(2Y))^7\) for suitable positive constants.
+\end{theorem}
+
+The constants can be made uniform over \(a\) because there are only
+\(m\) classes. The lower bound in Theorem~\ref{two} uses a result of
+Stewart and Xiao. An elementary variant gives the same exponent with
+a logarithmic loss. The arguments below identify the finite constructions
+proved in Lean. The asymptotic estimates are paper arguments.
+
+\section{A congruence with two powers}
+Choose positive integers \(y_0,z\) such that
+\begin{equation}\label{seed}
+ y_0^3-z^2\equiv a\pmod m.
+\end{equation}
+Here is an elementary proof of existence. At a prime \(p\), it suffices
+to find a point modulo \(p\) with a nonzero partial derivative.
+Such a point lifts successively to all powers of \(p\), by varying the
+corresponding coordinate by a multiple of the previous modulus.
+At 2 take \(y_0=1\) and solve for \(z\). At 3 take \(z=1\) and solve
+for \(y_0\). If \(p>3\) and \(a=0\bmod p\), take both coordinates
+equal to one. For \(p>3\) and nonzero \(a\bmod p\), every solution is
+nonsingular. Cubing is bijective when \(p\equiv2\bmod3\). Otherwise
+let \(h=(p-1)/2\) and \(b=(p-1)/3\). If there is no solution then
+\((u^3-a)^h=-1\) for every \(u\in\mathbb F_p\), by Euler's criterion.
+But the finite-field power sums give
+\[
+ 0=\sum_{u\in\mathbb F_p}(u^3-a)^h
+   =-\binom hb(-a)^{h-b}\ne0
+\]
+since the only positive multiple of \(p-1\) among the exponents
+\(3i\) for \(0\le i\le h\) is \(p-1\). Combining the lifted solutions
+by the Chinese remainder theorem and choosing positive representatives
+proves \eqref{seed}, also trivially valid for \(m=1\). The congruence is
+formalized in \texttt{A266004Seed.seed}.
+
+\section{Prescribing the multiplicity}
+We first construct \(d>0\), \(d\equiv z^2\bmod m\), with at least \(j\)
+representations as \(x^4+w^2\) in positive integers with distinct \(x\).
+Take \(L=z^2(3m)^4\) and maintain
+\begin{equation}\label{curve}
+ L u^4+c^2=(1+L)b^4,\qquad b\equiv1\pmod{9m}.
+\end{equation}
+The initial triple \((u,c,b)=(1,1,1)\) works. Given one triple, put
+\(s=(1+L)b^4\), \(t=Lu^4\) and
+\begin{align*}
+ F&=3s^2-6st-t^2,\qquad G=s^2+6st-3t^2,\\
+ H&=s^4-28s^3t+6s^2t^2-28st^3+t^4.
+\end{align*}
+Direct multiplication gives
+\[
+ tF^4+(s-t)H^2=sG^4 .
+\]
+Consequently \((uF,cH,bG)\) solves \eqref{curve}. Since
+\((s,t)\equiv(1,0)\bmod9m\), we have
+\((F,G,H)\equiv(3,1,1)\bmod9m\).
+Thus the exact exponent of three in \(u\) increases by one, and
+\(c\) stays a unit modulo three. Each earlier pair \((u',c')\) at
+the old denominator can be retained by replacing it with
+\((u'G,c'G^2)\), preserving the exponent of three in \(u'\).
+
+After \(j-1\) iterations there are \(j\) pairs at a common \(b\), with
+distinct exponents \(0,\ldots,j-1\). Set
+\[
+ d=z^2(1+L)b^4,\qquad x=3mz|u|,\qquad w=z|c|.
+\]
+Then \(x^4+w^2=d\), \(d\equiv z^2\bmod m\), and all coordinates are
+positive. This construction is \texttt{common\_shift} in
+\texttt{A266004Tripling.lean}.
+
+For each \(Y\equiv y_0\bmod m\), take the targets
+\[
+ n=Y^3-dT^4,\qquad T>0,\quad T\equiv1\pmod m.
+\]
+The new coordinates are \(Tx,T^2w\). If \(dT^2<Y\), then
+\(dT^4<Y^2\le Y^3-(Y-1)^3\), so each \(n\) is counted at its least
+possible cube base. The finite assertion from \eqref{seed} is
+\texttt{from\_seed} in the same Lean file. For large \(Y\) this gives
+\(\gg_{m,j}\sqrt Y\) different values, and summing over the disjoint
+intervals up to \(Y\le X^{1/3}\) gives the lower bound for \(L_j\).
+
+For \(R_j\), instead take \(X/2\le Y^3\le X\) and
+\(1\le T\le(X/(4d))^{1/4}\), still in the stated residue classes.
+There are \(\gg_{m,j} X^{7/12}\) pairs. Two distinct pairs producing
+the same value give
+\[
+ Y_1^3-Y_2^3=d(T_1^4-T_2^4)\ne0.
+\]
+For each ordered pair of \(T\)'s, the difference \(Y_1-Y_2\) divides
+the right side and determines at most one positive pair of bases by
+strict monotonicity. Hence only \(O_{m,j,\eps}(X^{1/2+\eps})\) ordered
+collisions occur, by the elementary divisor bound. Taking
+\(\eps<1/12\) proves Theorem~\ref{main}.
+
+\section{Two witnesses at the first cube}
+Choose \(y_0,z\) as in \eqref{seed}. Take positive integers \(u,v\)
+such that \(v\ge2u\), \(u\equiv0\bmod m\), \(v\equiv1\bmod m\).
+Let
+\[
+ c=4m^4z^3,\qquad A=c(v^2-u^2),\qquad B=z(v^2+u^2).
+\]
+Factoring a difference of squares gives
+\begin{equation}\label{binary}
+ D(u,v)=(2mzu)^4+(A+B)^2=(2mzv)^4+(A-B)^2.
+\end{equation}
+Here \(A>B>0\) and \(D\equiv z^2\bmod m\). With
+\(K=(2mz)^4+(c+2z)^2\) we have \(D\le K v^4\).
+If \(Kv^2<Y\) and \(Y\equiv y_0\bmod m\), the target
+\(Y^3-D(u,v)\) therefore qualifies for \(L_2\).
+See \texttt{identity} and \texttt{many\_pairs} in
+\texttt{A266004Twice.lean} for this finite part.
+
+For each sufficiently large such \(Y\), restrict
+\(v\) to \([U/2,U]\), \(u\) to \([1,U/4]\), with
+\(U=\sqrt{Y/(2K)}\). This gives \(\gg_m Y\) pairs. The binary form
+\[
+ D(u,v)=(c+z)^2(u^4+v^4)+2(z^2-c^2)u^2v^2
+\]
+is positive definite, and has nonzero discriminant since
+\(-1<(z-c)/(z+c)<1\). Apply Stewart and Xiao
+\cite[Lemma~2.4 and (1.9)]{SX} with value bound \(Y^2\).
+Among all integer pairs with \(0<D\le Y^2\), only
+\(O_{m,\eps}(Y^{3/4+2\eps})\) pairs give a value whose
+representations do not form a single orbit under rational linear
+automorphisms of \(D\). This group is finite, since its projective
+image permutes the four distinct projective roots faithfully and its
+scalar kernel is finite. Taking \(\eps<1/8\), our box still gives
+\(\gg_m Y\) distinct targets. This proves the lower bound after
+summing over \(Y\).
+
+\paragraph{Upper bound.}
+Fix a cube base \(Y\ge2\). In a pair of representations counted by
+\(L_2\) we have \(x_1<x_2\le V=\lfloor 3^{1/4}\sqrt Y\rfloor\) and
+\[
+  (w_1-w_2)(w_1+w_2)=(x_2^2-x_1^2)(x_2^2+x_1^2).
+\]
+Write \(\tau\) for the positive divisor function. Each choice of the
+two \(x\)'s permits at most
+\(\tau(x_2^2-x_1^2)\tau(x_2^2+x_1^2)\) pairs of square bases. By
+Cauchy--Schwarz, their sum over \(x_1<x_2\le V\) is bounded by the
+geometric mean of the two sums of squared divisor functions.
+For the difference, each value \(h>0\) occurs at most \(\tau(h)\)
+times by factoring. The corresponding bound for the sum of two
+squares is \(4\tau(h)\) by the classical two-square formula,
+or by counting Gaussian integer factorizations of norm \(h\).
+The total is therefore
+\[
+ \ll\sum_{h\le2V^2}\tau(h)^3\ll V^2(\log(2V))^7 .
+\]
+The last inequality follows from \(\tau(h)^3\le d_8(h)\), where
+\(d_8\) counts ordered factorizations into eight positive factors.
+Indeed \((e+1)^3\le\binom{e+7}7\) at each prime power, and summing
+over the first seven factors suffices. This proves the upper bound
+per cube and then globally by summing to \(Y\le X^{1/3}+1\).
+
+\paragraph{An elementary lower bound.}
+Each value \(D\) in the preceding box has at most \(4\tau(D)\)
+preimages there by the first expression in \eqref{binary}. The term
+\((2mzu)^2\) determines \(u\), and then \(A+B\) determines \(v\).
+This gives \(\gg_{m,\eps} X^{2/3-\eps}\) qualifying targets without
+the binary form estimate. One can instead obtain a logarithmic loss. Let \(r(D)\) count
+the pairs in the box producing the given value. Two distinct pairs
+giving the same \(D\) have different \(u\), since for fixed \(u\) the
+quantity \(A+B\) increases strictly with \(v\). Thus the argument for
+the upper bound counts all the corresponding unordered pairs. It gives
+\[
+ \sum_D r(D)^2=\sum_D r(D)+2\sum_D\binom{r(D)}2
+     \ll Y(\log(2Y))^7.
+\]
+Since \(\sum_D r(D)\gg_m Y\), Cauchy--Schwarz now supplies
+\(\gg_m Y/(\log(2Y))^7\) distinct targets at this base. This gives the
+elementary lower bound \(\gg_m X^{2/3}/(\log(2X))^7\) in total.
+
+\section{Any fixed gap at the minimum}\label{gaps}
+
+For a nonnegative integer \(h\), let \(L_{j,h}(X;a,m)\) count the
+positive \(n\le X\) with \(n\equiv a\bmod m\) for which some integer
+\(Y>h\) satisfies all three requirements below.
+\begin{enumerate}
+\item We have \((Y-h-1)^3<n<(Y-h)^3\).
+\item There is no representation \(y^3=n+x^4+w^2\) with
+\(0\le y<Y\), even allowing \(x,w\) to be zero.
+\item There are at least \(j\) representations with cube base \(Y\),
+positive \(x,w\) and distinct \(x\).
+\end{enumerate}
+In particular \(L_{j,0}=L_j\). The least base is
+\(Y=\lceil n^{1/3}\rceil+h\), or equivalently
+\(Y=\lfloor n^{1/3}\rfloor+h+1\). Exact cubes are excluded by the first
+condition. They cannot meet the other two at their minimum with
+positive \(x,w\).
+
+\begin{theorem}\label{thm:gaps}
+For each fixed \(h\ge0\), \(j\ge1\) and \(m\ge1\),
+\[
+ L_{j,h}(X;a,m)\gg_{m,j,h} X^{1/2},\qquad
+ X^{2/3}\ll_{m,h} L_{2,h}(X;a,m)
+       \ll_h X^{2/3}(\log(2X))^7 .
+\]
+There is a fixed progression of bases \(Y\) on which the lower bounds
+per sufficiently large base are \(\gg_{m,j,h}\sqrt Y\) and
+\(\gg_{m,h} Y\), respectively.
+\end{theorem}
+
+\begin{proof}
+The preceding sections give the case \(h=0\). For \(h>0\),
+choose distinct primes \(p_i>3h\), \(1\le i\le h\), all coprime
+to \(m\) and satisfying \(p_i\equiv7\bmod12\). For completeness,
+arbitrarily large primes in this class follow from the elementary
+polynomial \(b^2+b+1\). Take \(b\equiv1\bmod4\) divisible by three
+and by every odd prime up to a given bound. Then
+\(b^2+b+1\equiv3\bmod4\) has a prime divisor \(p\equiv3\bmod4\)
+above the bound. Since \(p\ne3\), the residue \(b\) has order three
+modulo \(p\), giving \(p\equiv1\bmod3\) as well.
+
+For each \(i\), set \(g_i(U)=(U-i)^3-U^3\). As \(p_i\equiv1\bmod3\),
+there is a nontrivial cube root of unity \(\omega\bmod p_i\).
+The residue \(U=i/(1-\omega)\) solves \(g_i(U)=0\bmod p_i\).
+This root is simple since \(g_i'(U)=3i(i-2U)\), and \(U=i/2\)
+would give \(\omega=-1\). Of its \(p_i\) lifts modulo \(p_i^2\)
+exactly one remains a root. Select any other lift, denoted by
+\(b_i\). Put \(P=\prod_{i=1}^h p_i\), and prescribe
+\[
+ Y\equiv y_0\pmod m,\qquad Y\equiv b_i\pmod{p_i^2}
+     \quad (1\le i\le h).
+\]
+These congruences specify a progression modulo \(mP^2\).
+For any integer offset \(E\) divisible by \(P^2\) and target
+\(n=Y^3-E\), we have
+\[
+ v_{p_i}((Y-i)^3-n)=v_{p_i}(g_i(Y)+E)=1.
+\]
+A prime \(p_i\equiv3\bmod4\) dividing \(x^4+w^2\) must divide both
+\(x\) and \(w\), because \(-1\) is not a square modulo \(p_i\).
+Thus no cube base among \(Y-1,\ldots,Y-h\) gives a representation.
+All still smaller bases are excluded by the size of \(n\) if
+\begin{equation}\label{window}
+ Y^3-(Y-h)^3<E<Y^3-(Y-h-1)^3.
+\end{equation}
+After division by \(Y^2\) the endpoints tend to \(3h\) and \(3(h+1)\).
+
+First take \(E=dT^4\) with the shift \(d\) constructed for \(j\)
+witnesses. Choose constants \(0<\alpha<\beta\) with
+\[
+ 3h<d\alpha^4<d\beta^4<3(h+1).
+\]
+For large \(Y\) it suffices to take
+\(\alpha\sqrt Y<T<\beta\sqrt Y\) with
+\(T\equiv1\bmod m\), \(T\equiv0\bmod P\). This gives
+\(\gg_{m,j,h}\sqrt Y\) distinct targets in the required residue class
+with \eqref{window} and \(P^2\mid E\).
+
+For two witnesses take \(E=D(u,v)\) as in \eqref{binary}.
+There is a closed rectangle of positive area in the real region
+\[
+ 0<2r<s,\qquad 3h<D(r,s)<3(h+1).
+\]
+Indeed, rescaling the point \((1,3)\) puts the positive quartic value
+at the midpoint of the indicated interval, and continuity permits a
+small rectangle around it. Take \((u/\sqrt Y,v/\sqrt Y)\) in that
+rectangle and impose
+\[
+ u\equiv0,\quad v\equiv1\pmod m,\qquad
+ u\equiv v\equiv0\pmod P .
+\]
+There are \(\gg_{m,h}Y\) such pairs, each with \(P^4\mid D(u,v)\).
+By homogeneity and compactness \eqref{window} holds uniformly for
+large \(Y\). Applying the same binary form estimate as above with
+value bound \(3(h+1)Y^2\) gives \(\gg_{m,h} Y\) distinct targets.
+
+The earlier upper bound applies with
+\(V=\lfloor (3(h+1))^{1/4}\sqrt Y\rfloor\) because
+\(E<Y^3-(Y-h-1)^3\le3(h+1)Y^2\).
+For each \(Y\) the two lower bounds count values in
+\(((Y-h-1)^3,(Y-h)^3)\). These intervals are disjoint as \(Y\)
+varies, so summing over the progression up to \(Y\le X^{1/3}\)
+proves the lower bounds. For the upper bound it suffices to sum
+over all \(Y\le X^{1/3}+h+1\).
+\end{proof}
+
+\section{The formal gap theorem}
+
+The Lean theorem \texttt{A266004Gaps.prescribed} proves the following
+finite statement. Its conclusion is called \texttt{ExactGap}.
+Here \(T\) denotes the floor of the cube root, and \(s\) will denote
+the scaling factor used earlier.
+
+\begin{theorem}
+For all nonnegative integers \(m,a,h,k,B\) with \(m>0\) there are
+nonnegative integers \(n,T,Y\) satisfying
+\[
+ n>B,\qquad n\equiv a\pmod m,\qquad
+ T^3<n<(T+1)^3,\qquad Y=T+1+h .
+\]
+Whenever \(t^3=x^4+z^2+n\) for nonnegative integers \(t,x,z\), one has
+\(t\ge Y\). Moreover there exist \(k+1\) pairs \((x_i,w_i)\), indexed by
+\(0\le i\le k\), with pairwise distinct \(x_i\), satisfying
+\[
+ x_i>0,\qquad w_i>0,\qquad m\mid x_i,\qquad
+ Y^3=x_i^4+w_i^2+n.
+\]
+\end{theorem}
+
+\begin{proof}
+The modular seed and the iteration in Section~3 supply a common
+shift \(d\), with all fourth-power bases divisible by \(m\).
+The formal proof uses a variant of the prime construction from
+Section~\ref{gaps}. At stage \(i\) let \(L\) be the modulus accumulated
+so far, starting at \(m\). Put \(u\) equal to twice the odd part of
+\(Li\) and set \(F(u)=3u^2+3u+1\). Since \(F(u)\equiv3\bmod4\),
+some prime \(p\equiv3\bmod4\) divides it. This prime divides neither
+\(Li\) nor 3. If \(p^2\mid F(u)\), replace \(u\) by \(u+p\). Indeed
+\[
+ (6u+3)^2+3=12F(u),\qquad
+ F(u+p)=F(u)+p(6u+3)+3p^2,
+\]
+so this replacement ensures that \(p\) divides the new value exactly
+once. Prescribe \(Y\equiv i(u+1)\) and \(s\equiv0\) modulo \(p^2\).
+For \(n=Y^3-ds^4\) we get
+\[
+ (Y-i)^3-n\equiv-i^3F(u)\pmod{p^2},
+\]
+so the same sum-of-squares argument excludes base \(Y-i\). See
+\texttt{A266004Obstruction.obstacle} for the formal proof of this step.
+
+Combine all these conditions by CRT, including the two original
+classes modulo \(m\). To meet the size constraint, use
+\(W(t,r)=(t+r)^3-t^3\). In the final modulus \(L\), take an arithmetic
+progression \(t_0,t_1,\ldots\) of step \(L\) such that
+\(t_i+1+h\) lies in the required class for \(Y\). Start sufficiently
+far beyond \(B\) that for all \(t\ge t_0\),
+\[
+ W(t+L+1,h)<W(t,h+1).
+\]
+The difference of the right side and left side has leading term
+\(3t^2\). Choose \(s>0\) in its required class with \(ds^4\ge W(t_0,h+1)\).
+Select the first index \(i+1\) with \(W(t_{i+1},h+1)>ds^4\).
+Taking \(T=t_{i+1}\) now gives
+\[
+ W(T+1,h)<W(t_i,h+1)\le ds^4<W(T,h+1).
+\]
+Thus \(Y=T+1+h\) and \(n=Y^3-ds^4\) have the desired strict
+inequalities. This is the integer argument in
+\texttt{A266004Crossing.window}. Scaling each pair by \((s,s^2)\)
+preserves distinctness, positivity and divisibility by \(m\)
+of the fourth-power bases. The combination is formalized in
+\texttt{A266004Gaps.via\_obstacles}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{SX}
+C. L. Stewart and Stanley Yao Xiao,
+\href{https://arxiv.org/abs/1605.03427}{On the representation of integers by binary forms},
+Lemma 2.4 and equation (1.9).
+\end{thebibliography}
+\end{document}

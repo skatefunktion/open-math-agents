@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={A sieve for polynomial sections},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\title{\color{ink}\bfseries A sieve for polynomial sections\\[4pt]
+\large Fourth, cube and square bases of degrees 3, 4 and 5}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+A polynomial identity
+\[
+ Y^3-X^4-Z^2=L t+M,\qquad X,Y,Z\in\mathbb Q[t]
+\]
+could supply whole progressions of solutions after imposing
+integrality. We examine the case of degrees 3, 4 and 5, in that
+order for \(X,Y,Z\). Cancellation at the top gives leading coefficients
+\(d^3,d^4\) for \(X,Y\), where \(d\) is rational and nonzero.
+Divide \(X,Y,Z\) by \(d^3,d^4,d^6\) and translate the variable to
+remove the quadratic term of \(X\). If the leading coefficient of
+\(Z\) is now \(w\), substitute \(wt\) and divide the three polynomials
+by \(w^3,w^4,w^6\), respectively. The new \(Z\) is monic.
+Matching degrees eleven, ten and nine gives
+\[
+ X=t^3+at+b,\qquad Y=t^4+\frac{4a+1}{3}t^2+\frac{4b+2f}{3}t+e,
+ \qquad Z=t^5+ft^4+\cdots .
+\]
+
+\paragraph{Finite exclusion.}
+There is no rational identity in this normalization with
+\(\max(|u|,v)\le65535\), where \(f=u/v\) is in lowest terms,
+\(v>0\). There is no bound on \(a,b,e\). This result uses a finite
+C++ computation. Its scope is restricted to the stated degrees
+and heights. The proof does not exclude other polynomial identities
+or individual solutions.
+
+\paragraph{Why denominators of the other coefficients do not interfere.}
+Fix a prime \(p>3\), \(p\ne13\), at which \(-6\) is a nonsquare.
+If \(f\) is integral at \(p\), then so are all other coefficients.
+Indeed, if \(a,b,e\) are integral at \(p\), so is \(Z\) by successive
+comparison of degrees eight through five. Otherwise put
+\[
+ \delta=\max\{-v_p(a)/2,-v_p(b)/3,-v_p(e)/4\}>0.
+\]
+Use a valued extension with an element \(\pi\) of valuation
+\(\delta\) and residue field \(\mathbb F_p\). For example use a power
+of a twelfth root of \(p\), a totally ramified extension by Eisenstein.
+Substitute \(t/\pi\) and multiply \(X,Y,Z\) by
+\(\pi^3,\pi^4,\pi^6\), respectively. Denote the results by \(U,V,W\).
+The first two have integral coefficients with reductions
+\[
+ \bar U=t^3+A t+B,\qquad \bar V=t^4+\tfrac43 A t^2+\tfrac43 B t+E,
+\]
+with \(A,B,E\) not all zero. Write \(W=\sum_{i=0}^5w_i t^i\).
+Then \(w_5=\pi\) and \(w_4=\pi^2 f\).
+The coefficients of \(W^2\) in degrees at least two are integral, since
+they equal those of \(V^3-U^4\).
+
+\paragraph{Control of the constant coefficient.}
+Suppose some \(w_i\) is nonintegral. Divide \(W\) by its coefficient
+of largest absolute value, using the extended \(p\)-adic norm.
+The reduced square has degree at most one, so the reduced polynomial
+is constant. Thus \(|w_0|>1\) and \(|r|<1\) for \(r=w_1/w_0\).
+Let \(c_i\) be the coefficients of \(\sqrt{1+2t}\), starting
+\(1,1,-1/2,1/2,-5/8,7/8\). Comparing coefficients of
+\((W/w_0)^2\) and \(1+2rt\) successively gives
+\[
+ |w_i-w_0c_i r^i|\le |w_0|^{-1}\qquad(0\le i\le 5).
+\]
+Indeed the differences between the coefficients of the two squares
+are bounded by \(|w_0|^{-2}\), and the recursion divides by the unit
+two. Since \(p\ge17\) for our primes, \(c_4,c_5\) are units.
+If \(|w_0|^2|r|^5>1\), then \(|w_5|<|w_4|\), which contradicts
+\(|w_5|=|\pi|>|\pi|^2\ge |w_4|\).
+Thus \(|w_0|^2|r|^5\le1\). For \(i+j\ge6\) with \(i,j\le5\),
+both indices are positive. The displayed estimate gives
+\(|w_i w_j|<1\), since \(|w_0|^2|r|^{i+j}<1\)
+and each cross term contains at least one factor \(r\).
+
+\paragraph{The leading equations.}
+Consequently, either \(W\) is integral with reduction of degree at most
+three, or all coefficients of \(W^2\) in degrees at least six reduce
+to zero. In both cases degrees eight and seven of
+\(\bar V^3-\bar U^4\) give \(E=2A^2/9\) and \(AB=0\).
+If \(A=0\), degree six forces \(-2B^2/3\) to be a square, so \(B=0\)
+by the choice of \(p\), an impossibility. Thus \(A\ne0\) and \(B=0\).
+In degrees six down to two the difference is
+\[
+ \frac{4A^3}{27}t^6+\frac{A^4}{3}t^4+\frac{16A^5}{81}t^2 .
+\]
+The degree-six coefficient is nonzero, forcing \(W\) integral.
+The vanishing odd terms force its reduced cubic to be odd.
+A square of an odd cubic would require four times the product of
+the outer coefficients minus the middle coefficient squared to
+vanish. Here that expression is \(13A^8/2187\ne0\).
+This proves the denominator assertion.
+
+\paragraph{Reproducing the sieve.}
+Run \texttt{c++ -O3 -std=c++17 search5.cpp -o search5} followed
+by \texttt{./search5}. For each \(f\bmod p\) and \(a,e\bmod p\),
+the equations at degrees eight to five recover the remaining four
+coefficients of \(Z\). The degree-four constraint is at most quadratic
+in \(b\). This follows also from the respective degrees \(0,1,2,2\)
+in \(b\) of the four recovered coefficients. Interpolate at \(0,1,-1\)
+and test every root against degrees three and two, including the case
+of an identically zero quadratic. Keep a fraction at a prime dividing
+its denominator. For other primes require its residue to pass.
+Replacing \(t\) by \(-t\) and changing the signs of \(X,Z\) accounts
+for both signs of \(f\).
+For height \(65535\), the numbers of surviving nonnegative fractions
+after all eligible primes through the following cutoffs are
+\[
+\begin{array}{c|rrrrrr}
+ p&191&383&479&523&541&547\\ \hline
+ \text{count}&1437594&510&40&2&1&0
+\end{array}
+\]
+The last elimination is a necessary-condition test. No assumption about
+lifting finite-field solutions to rational coefficients enters the proof.
+
+\newpage
+\section*{When the square base has degree at most four}
+There is a complete classification for this smaller degree.
+Assume \(\deg X=3,\ \deg Y=4,\ \deg Z\le4\), with the same
+rational linear or constant remainder. Normalize \(X,Y\) to be
+monic and translate as before. If \(\deg Z\le3\), the leading
+equations on the previous page apply directly over the rationals.
+They force \(X=t^3,Y=t^4\), and \(Z\) is constant. Thus the remainder
+is a nonpositive constant.
+
+For a quartic \(Z\), change its sign if necessary to make its leading
+coefficient \(w>0\). Replace \(t\) by \(\sqrt w\,t\) and divide the
+polynomials by \(w^{3/2}, w^2,w^3\), respectively. Write
+\(X=t^3+at+b\) in these new coordinates. Here \(a\) is rational,
+since the original linear coefficient was divided by \(w\).
+The constant \(b\) may be irrational. Matching coefficients gives
+\[
+ Y=t^4+\tfrac43at^2+\tfrac43bt+\tfrac13+\tfrac29a^2 .
+\]
+The four lower coefficients of \(Z\) follow by halving successively
+at degrees seven through four. Let \(R=Y^3-X^4-Z^2\).
+Then \([t^3]R=bF(a,b^2)\) and \([t^2]R=G(a,b^2)\).
+The script \texttt{verify\_sections.py} reproduces the following
+exact resultant and checks all formulas used in the quintic computation.
+
+If \(b\ne0\), the resultant of \(F,G\) in the second variable vanishes.
+Up to a nonzero constant it is
+\[
+ a(2a^2+3)^2(2a^6+7a^4+28a^2+27)P(a),
+\]
+where
+\begin{align*}
+ P(a)={}&2912a^{18}+37296a^{16}-32760a^{14}-1337850a^{12}\\
+        &-6569667a^{10}-16951761a^8-26157006a^6\\
+        &-23540868a^4-10648503a^2-1476225.
+\end{align*}
+The leading coefficient is a unit modulo eleven and there is no root
+modulo eleven. Hence \(P\) has no rational root. This leaves \(a=0\),
+but \(\gcd(F(0,h),G(0,h))=h\), contrary to \(b\ne0\).
+At \(b=0\) the remaining constraint is
+\[
+ 0=G(a,0)=2a^3(4a^6-27a^4-162a^2-243)/19683 .
+\]
+The sextic factor has no root modulo five and its leading coefficient
+is a unit there, so \(a=0\). We obtain \(Z=t^4+1/6\) and \(R=1/108\).
+
+Undoing the normalization, the original remainder is \(d^{12}w^6/108\).
+If this is a positive integer \(n\), write \(n=432u^6\)
+with \(u=d^2w/6\). Its reduced denominator has sixth power dividing
+432, hence \(u\) is integral. Conversely every such \(n\) occurs:
+\[
+ (t^4+12u^2)^3-(t^3)^4-(6ut^4+36u^3)^2=432u^6.
+\]
+The converse and unboundedness are checked in
+\texttt{A266004TripleRoot.lean}. No nonconstant linear remainder
+occurs for any of these lower degrees.
+\end{document}

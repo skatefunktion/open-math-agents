@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Quadratic sections and prime removal},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Removing inert denominator primes\\[4pt]
+\large A cubic with triple contact on a parabola}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a family of rational points on \(y^3=x^4+z^2+n\)
+in which one parabolic move replaces prescribed negative valuations
+of \(y\) at primes congruent to 3 modulo 8 by nonnegative valuations.
+This change is impossible for the two line contacts in the companion
+note \emph{Removing denominator primes}. Other denominator primes
+may enter. Clearing the new denominator gives explicit integer
+representations on another family of targets. The construction
+does not give integer points for every positive target.
+\end{abstract}
+
+\begin{theorem}
+Let \(P>1\) be an integer all of whose prime factors are congruent to
+\(3\bmod8\). Let \(m>\sqrt3\,P^6\) be an integer coprime to \(P\).
+Put
+\[
+ R=P^6,\quad A=m^2-3R^2,\quad B=m^2-R^2,\quad n=2A^3B^2.
+\]
+Starting from the point
+\[
+ (x_0,y_0,z_0)=(0,AB/P^4,A^2B/P^6)
+\]
+at target \(n\), a single parabolic move produces a rational point
+with \(x\ne0\) and all coordinates integral at every prime of \(P\).
+Moreover, the construction below gives an explicit nonzero \(j\)
+coprime to \(P\) for which \(nj^{12}\) is represented in integers.
+\end{theorem}
+
+\begin{proof}
+Choose an integer \(v\) with
+\[
+ v^4\equiv -2m^6\pmod {P^2}.
+\]
+Indeed at each \(p\mid P\), \(-2\) is a square by the quadratic
+character formulas for \(-1,2\). The squares modulo \(p\) form
+a group of odd order, so each is also a fourth power. A fourth
+root lifts through all powers of \(p\) since its derivative is
+a unit. Combine the roots by the Chinese remainder theorem.
+
+First work at the scaled target \(P^{12}n\). Take the following
+three polynomials in a rational parameter \(t\):
+\[
+\begin{aligned}
+ X(t)&=P^3 v t,\\
+ Y(t)&=AB+2A(m+R)t+(m+3R)^2t^2,\\
+ Z(t)&=A^2B+3AB(m+R)t+3A(m+R)(m+3R)t^2+(m+3R)^3t^3.
+\end{aligned}
+\]
+Their initial values give the scaled starting point. The leading
+terms of \(Y^3,Z^2\) cancel in degrees six and five.
+The constant term of \(Y^3-Z^2\) is \(A^3B^2(B-A)=P^{12}n\).
+The linear and quadratic terms vanish. Explicitly, with
+\[
+ C=8A^2(m+R)(m^2-6mR-3R^2),\qquad
+ D=6A(m+R)(m-3R)(m+3R)^2
+\]
+expansion gives
+\[
+ Y(t)^3-Z(t)^2-X(t)^4-P^{12}n=P^{12}t^3\big(C+(D-v^4)t\big).
+\]
+Hence there is a second intersection at \(t=q/j\), where
+\(q=C\) and \(j=v^4-D\). Indeed,
+\[
+ q\equiv8m^7,\qquad j\equiv-8m^6\pmod {P^2},
+\]
+so \(q,j,v\) are units at all primes dividing \(P\).
+In particular \(q,j\ne0\), and \(q+mj\equiv0\bmod P^2\).
+
+Write \(Y_*=j^2Y(q/j)\) and \(Z_*=j^3 Z(q/j)\), both integers.
+Reduction modulo \(P^6\), which sets \(R\) to zero, gives
+\[
+ Y_*\equiv(m^2j+mq)^2,\qquad Z_*\equiv(m^2j+mq)^3\pmod {P^6}.
+\]
+Thus \(P^4\mid Y_*\) and \(P^6\mid Z_*\).
+The new point at target \(n\) is
+\[
+ (x,y,z)=\left(\frac{vq}{j},\frac{Y_*}{P^4j^2},
+                         \frac{Z_*}{P^6j^3}\right).
+\]
+It is integral at all primes dividing \(P\). Multiplication of
+the coordinates by \(j^3,j^4,j^6\) gives the promised integer
+representation of \(nj^{12}\), with signs of the first and last
+coordinates adjustable freely.
+\end{proof}
+
+\paragraph{A simple specialization.}
+Take \(P=3\) and any integer \(m\ge1264\) prime to 3.
+Then \(m^6\equiv1\bmod9\), so \(v=2\) always works.
+Both \(n\) and \(nj^{12}\) are congruent to two modulo three.
+The original point has \(v_3(y_0)=-4\). The output has \(v_3(y)\ge0\).
+Theorem~1 starts from a particular point with \(x_0=0\), which
+already requires a rational solution of \(y_0^3-z_0^2=n\).
+An arbitrary target need not admit such a starting point.
+
+\paragraph{Verification.}
+The Lean 4 file \texttt{A266004Osculation.lean} proves the
+homogenized polynomial identity (\texttt{parabola}), evaluation
+at the fourth intersection (\texttt{residual}), the two required
+divisibilities (\texttt{clear}) and the final signed integer equation
+(\texttt{scaled}). The prime-power selection, nonvanishing,
+and interpretation of the rational points are on paper.
+The script \texttt{check\_osculation.py} verifies examples with
+prime powers and several primes simultaneously.
+\end{document}

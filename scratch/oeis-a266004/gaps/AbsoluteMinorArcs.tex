@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Cancellation on part of the minor arcs},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{proposition}{Proposition}
+\title{\color{ink}\bfseries Cancellation on part of the minor arcs}
+\author{skatefunktion \quad $\cdot$ \quad Supplement to SquarefreeIntervals.tex}
+\date{}
+\begin{document}
+\maketitle
+\normalsize
+\noindent
+Use the notation, weights and ranges of the companion paper.
+Write \(V=ABC/T\), \(Q=T^{4/21}\), \(Q'=QT^{1/100}\) and
+\(\mathcal U=\mathbb T\setminus\mathcal M\).
+The expected order for a single Fourier coefficient is \(V\), up to
+arithmetic factors. Taking absolute values before integration incurs a
+power loss, even on a small subset of \(\mathcal U\).
+
+\begin{proposition}
+For each \(\eps>0\), uniformly in \(N,T\) and all integers \(n\),
+\[
+ \int_{\mathcal U}|F(\alpha)\e(-n\alpha)|\,\mathrm d\alpha
+ \gg_\eps V T^{1/8-\eps}.
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to take \(0<\eps<1/20\).
+Let \(D=T^{1/4-\eps}\). For each prime \(p\in[D,2D]\) with
+\(p\equiv7\bmod12\), take the arcs \(\alpha=a/p+\beta\),
+\(1\le a<p\), \(|\beta|\le c/T\), for a small fixed \(c>0\).
+They are disjoint by spacing of reduced fractions and lie outside
+\(\mathcal M\), since \(p>Q\) and \(cQ+2DQ'<T\)
+for sufficiently large \(T\).
+
+Here \(2D\) is smaller than all three variable lengths by a power of \(T\).
+Poisson summation and integration by parts therefore give
+\[
+ F(a/p+\beta)
+ =ABC\,p^{-3} S_3(p,a)S_2(p,-a)S_4(p,-a)
+   \e(\beta N) I(T\beta)+O_\eps(T^{-10}),
+\]
+where \(I(v)\) is the product of the three zero-frequency integrals,
+with the quadratic and quartic integrals conjugated. At zero each is
+the integral of a fixed nonnegative weight and is positive. Their first
+derivatives are bounded independently of \(\delta\in[0,1]\).
+Thus \(|I(T\beta)|\gg1\) by taking \(c\) sufficiently small.
+
+For these primes, the second and fourth powers have identical
+multiplicities modulo \(p\). Hence \(|S_4(p,-a)|=|S_2(p,-a)|=\sqrt p\).
+Cubing has three preimages for every nonzero cube. By orthogonality,
+\[
+ \sum_{a=1}^{p-1}|S_3(p,a)|^2=p(1+3(p-1))-p^2=2p(p-1).
+\]
+As \(|S_3(p,a)|\le2\sqrt p\) by the cubic character expansion,
+the first absolute moment over the numerators is \(\gg p^{3/2}\).
+The indicated arcs for one prime therefore contribute \(\gg V p^{-1/2}\).
+The prime number theorem for the fixed progression \(7\bmod12\)
+gives \(\gg D/\log D\) such primes. Summing gives
+\(\gg V D^{1/2}/\log D\), as claimed.
+\end{proof}
+
+\paragraph{Cancellation on the very same arcs.}
+For these primes, \(S_2(p,-a)S_4(p,-a)=S_2(p,-a)^2=-p\).
+Consequently
+\[
+ \sum_{a=1}^{p-1} S_3(p,a)S_2(p,-a)S_4(p,-a)\e(-na/p)
+ =-p^2\big(\#\{r\bmod p:r^3\equiv n\bmod p\}-1\big).
+\]
+The signed integral over this union is \(O(V/\log D)\) for every
+\(n\), by summing \(O(V/p)\) over the indicated primes.
+
+
+\section*{Signed estimates beyond the quartic length}
+
+Fix \(0<\eta<1/36\). Put
+\[
+ H=C/(\log T)^{13},\qquad L=BT^{-\eta},\qquad
+ D_1=C\sqrt{\log T}.
+\]
+In particular \(Q'<H<C<D_1<L\) for large \(T\).
+For \(Q<q\le L\) and \(0<R\le L\), set
+\[
+ \mathcal A(q,R)=
+ \bigcup_{a\bmod q}^{*}
+ \left\{\alpha\in\mathbb T:\left|\alpha-\frac aq\right|
+       \le \frac{R}{qT}\right\}.
+\]
+All sets with distinct denominators are disjoint and contained in
+\(\mathcal U\), by the spacing of reduced fractions and \(2L^2<T\).
+For any measurable set \(\mathcal D\), write
+\(E_n(\mathcal D)=\int_{\mathcal D}F(\alpha)\e(-n\alpha)\,\mathrm d\alpha\).
+
+\begin{proposition}\label{signed}
+For each fixed integer \(n\ne0\), as \(T\to\infty\),
+\[
+ \mathcal D_0=\bigcup_{Q<q\le L}\mathcal A(q,H)
+ \quad\Longrightarrow\quad
+ |E_n(\mathcal D_0)|\ll_{n,\eta} V/\log T.
+\]
+The additional regions for prime denominators satisfy
+\[
+ \sum_{\substack{Q<p\le D_1\\ p\ {\rm prime}}}
+ \left|E_n\big(\mathcal A(p,L)\setminus\mathcal A(p,H)\big)\right|
+ \ll_\eta V/\sqrt{\log T}.
+\]
+The second estimate holds uniformly for arbitrary integers \(n\).
+\end{proposition}
+
+Here the outer denominator limit is \(BT^{-\eta}\), larger than
+the quartic length by a power. The width in the first assertion
+shrinks accordingly. Even when this width is small, nonzero quartic
+Poisson frequencies contribute to the calculation. The first estimate
+uses the earlier paper's denominator-ordered convergence
+\cite[Theorem~1]{Pointwise}. We first establish the new estimate
+for nonzero frequencies separately.
+
+\paragraph{Complete sums.}
+For integer \(m\), put
+\[
+ K(q,m)=\sum_{a\bmod q}^{*}S_3(q,a)S_2(q,-a)S_4(q,-a,m)\e(-na/q),
+ \qquad W(q)=q^{-2}\max_m |K(q,m)|.
+\]
+Then \(K(q,0)=q^3 A_q(n)\). Chinese remaindering makes
+\(W\) multiplicative. Indeed the numerator and linear coefficient
+acquire the same unit twist at each coprime factor, and the twisted
+linear coefficients range independently. We claim
+\begin{equation}\label{sumW}
+ W(p)\le8\quad(p\ge5),\qquad
+ \sum_{q\le L}\frac{W(q)}q\ll_n(\log T)^{12}.
+\end{equation}
+For the first bound \(n\) is unrestricted. If \(p\equiv2\bmod3\)
+then \(S_3(p,a)=0\) for unit \(a\). Otherwise expand \(S_3,S_2\)
+using multiplicative characters. There are two terms, each a constant
+of absolute value \(p\) times a character \(\chi(a)\) of order six.
+Expanding \(S_4\) and summing over \(a\) by a Gauss sum, each resulting
+term in \(K(p,m)\) has absolute value
+\[
+ p^{3/2}\left|
+ \sum_{r\bmod p}\overline{\chi}(r^4+n)\e(mr/p)\right|,
+ \qquad \chi(0)=0.
+\]
+When \(p\nmid n\), the polynomial \(r^4+n\) has four distinct
+geometric roots. For \(p\nmid m\), Katz's mixed character estimate
+\cite[Theorem~1.1]{Katz} in dimension one with degrees \(1,4\)
+bounds the inner sum by \(4\sqrt p\). For \(p\mid m\), the ordinary
+multiplicative Weil bound gives \(3\sqrt p\).
+When \(p\mid n\), the character reduces to \(\overline\chi^4(r)\),
+so the ordinary Gauss sum bound suffices. This proves \(W(p)\le8\).
+
+For \(p\nmid6n\) and \(h\ge2\), the product
+\(S_3(p^h,a)S_2(p^h,-a)\) depends only on \(a\bmod p\).
+Indeed any unit equal to one modulo \(p\) is both a square and a cube
+modulo \(p^h\). Summing first over lifts of \(a\bmod p\), the quartic
+variable \(r\bmod p^h\) must satisfy
+\(r^4+n\equiv0\bmod p^{h-1}\). There are at most \(4p\) choices
+by nonsingularity. At \(h=2\) both complete monomial sums are \(p\),
+so \(W(p^2)\le4p\). For \(h\ge3\) the monomial bounds yield
+\[
+ W(p^h)\ll p^{-2h}p^{h}p^{2h/3+h/2}p=p^{1+h/6}.
+\]
+For \(p\mid 6n\), use \(a\bmod p^3\) instead, as units equal to
+one modulo \(p^3\) are squares and cubes by Hensel's lemma. For
+\(h>3\) the same argument requires \(p^{h-3}\mid r^4+n\).
+The number of such residues modulo \(p^h\) is \(O_n(1)\).
+Indeed once \(h-3>v_p(n)\), a root has \(4v_p(r)=v_p(n)\).
+After removing these powers the unit fourth-power congruence has
+at most eight solutions at its reduced modulus, by the unit group
+structure at odd primes and at two. The number of lifts to the
+original modulus is bounded in terms of \(n\). Thus each exceptional
+prime contributes a finite factor to \(\sum_{h\ge0}W(p^h)p^{-h}\).
+For all other primes that factor is at most
+\[
+ 1+12/p+O(p^{-3/2}).
+\]
+Multiplication and Mertens' estimate give \eqref{sumW}.
+
+\paragraph{Nonzero quartic frequencies.}
+On \(\mathcal A(q,L)\) we have \(q(1+T|\beta|)\le 2L\).
+This is smaller than both \(A\) and \(B\) by a power of \(T\).
+Thus the quadratic and cubic Poisson expansions retain only their zero
+frequencies with error \(O_\eta(T^{-10})\) even after multiplication
+by the remaining sums. Put \(v=T\beta\). In the quartic expansion
+keep every frequency, with real integral
+\[
+ J_m(v,q)=\int_{\mathbb R}w(u)\e(-vu^4-mCu/q)\,\mathrm du.
+\]
+Write \(I_{23}(v)\) for the product of the zero-frequency quadratic
+and cubic integrals with their respective signs and the constant phase
+\(\e(\beta N)\) removed, so \(I_{23}(v)J_0(v,q)=I(v)\).
+All derivatives of \(w(u)\e(-vu^4)\) of orders up to two are
+\(O((1+|v|)^2)\), while \(I_{23}\) decreases rapidly by integration
+by parts. Consequently
+\[
+ \sum_{m\ne0}|J_m(v,q)|
+ \ll (1+|v|)^2\sum_{m\ne0}(1+|m|C/q)^{-2}
+ \ll (1+|v|)^2 q/C.
+\]
+On summing over the reduced numerators before taking absolute values,
+the nonzero-frequency contribution on any measurable subset of
+\(|v|\le R/q\) common to those numerators is bounded by
+\[
+ V q^{-3}\int_{|v|\le R/q}|I_{23}(v)|
+  \sum_{m\ne0}|K(q,m)J_m(v,q)|\,\mathrm dv
+ \ll \frac{V W(q)}C\min(1,R/q).
+\]
+Summing this with \(R=H\) proves a bound
+\(O_n(VH(\log T)^{12}/C)=O_n(V/\log T)\) by \eqref{sumW}.
+For the second assertion use \(R=L\), \(W(p)\le8\), and
+\(\pi(D_1)\ll D_1/\log D_1\). This gives \(O(V/\sqrt{\log T})\).
+
+\paragraph{The zero frequency.}
+On the inner arcs the total is, to negligible error,
+\[
+ V\sum_{Q<q\le L} A_q(n)
+ \int_{|v|\le H/q} I(v)\e(v(N-n)/T)\,\mathrm dv .
+\]
+The multiplier of \(A_q(n)\) after removing \(V\) is bounded and has
+bounded total variation as \(q\) increases, by the nested intervals
+and \(\int |I(v)|\,\mathrm dv\ll1\). The estimate
+\(\sum_{q\le X}A_q(n)=\mathcal S(n)+O_n(X^{-1/6})\)
+of \cite{Pointwise} now gives \(O_n(V Q^{-1/6})\) by partial summation.
+On the extra prime arcs use \(|A_p(n)|\le8/p\) and the rapid decay
+of \(I(v)\) outside \(|v|\le H/p\). The total of the absolute values
+after summing over numerators for each prime is
+\[
+ \ll V\sum_{Q<p\le D_1}p^{-1}\min(1,p/H)
+ \ll V\left(\frac1{\log H}+\frac{\log\log T}{\log T}\right).
+\]
+For the last step use \(\pi(X)\ll X/\log X\), splitting above \(H\)
+into dyadic ranges. This proves Proposition~\ref{signed}.
+
+\paragraph{Other denominators and the remaining issue.}
+Whenever \(q\) has a prime \(p\equiv2\bmod3\) dividing it exactly
+once, the cubic zero frequency vanishes by Chinese remaindering.
+The entire contribution on \(\mathcal A(q,L)\) is then negligible,
+even after summing over all such denominators.
+These \(q\) have natural density one. Indeed, avoiding any fixed finite
+set of such exact prime divisibilities has density
+\(\prod_p(1-1/p+1/p^2)\) over that set, and these products tend to zero
+by divergence of the sum of prime reciprocals in this progression.
+
+A density-one set of denominators need not account for most of the
+integral. In particular, the argument leaves parts of the arcs with
+\(q(1+T|\beta|)\) larger than \(H\) uncontrolled, including the
+region where nonzero cubic frequencies matter. No estimate here
+rules out cancellation of the entire main term at a prescribed integer.
+
+\section*{A larger region with a positive main term}
+
+We now take \(T=N\) and fix a positive integer \(n\), independently
+of \(T\). The region below includes all denominators up to nearly
+the quartic length, together with some larger denominators. For this
+section extend the definition of \(\mathcal A(q,R)\) to \(1\le q\le L\).
+Use natural logarithms and let \(\omega\) count distinct prime divisors.
+Set
+\[
+ D=C/(\log T)^4,\qquad H_*=C/(\log T)^5.
+\]
+Let \(\mathcal B\) contain the arcs \(\mathcal A(q,H_*)\) for every
+\(q\le L\), widened to \(\mathcal A(q,L)\) whenever at least one of
+the following conditions holds:
+\begin{enumerate}
+\item \(q\le D\),
+\item \(q\le D_1=C\sqrt{\log T}\) and \(\omega(q)\le(\log\log T)/20\),
+\item some prime \(p\equiv2\bmod3\) divides \(q\) exactly once.
+\end{enumerate}
+Take precisely this union, without any other arcs.
+\begin{proposition}
+For the weights of the companion paper, the signed integral satisfies
+\[
+ E_n(\mathcal B)
+  =T^{1/12}\left(\mathcal S(n)J_1(-1)
+      +O_{n,\eta}\big((\log T)^{-1/5}\big)\right),
+ \qquad \mathcal S(n)J_1(-1)>0.
+\]
+Here \(J_1\) is the real density at \(\delta=1\).
+\end{proposition}
+\begin{proof}
+First sharpen the second prime power bound for \(p\nmid 6n\).
+The two complete sums at exponent two are \(p\). Summing the unit
+numerators therefore gives
+\[
+ K(p^2,m)=p^2\sum_{r\bmod p^2}\e(mr/p^2)
+ \left(p^2\mathbf 1_{p^2\mid r^4+n}-p\mathbf 1_{p\mid r^4+n}\right).
+\]
+The two indicators have at most \(4\) and \(4p\) occurrences,
+respectively, so \(W(p^2)\le8\).
+The previous estimates at exponents \(h\ge3\) give
+\(\sum_{p,h\ge2} W(p^h)\log(p^h)/p^h\ll_n1\), with \(p\) prime.
+For the finitely many primes dividing \(6n\) the same convergence
+with a logarithm follows from the geometric bounds above.
+
+For \(r=1\) or \(1/32\), let \(g(q)=r^{\omega(q)}W(q)\).
+Since \(W(p)=0\) for \(p\equiv2\bmod3\) and \(W(p)\le8\) for
+\(p\ge5\), Mertens' theorem in the fixed progression
+\(1\bmod3\) gives, for \(X\ge3\),
+\[
+ \sum_{q\le X}g(q)/q\ll_n(\log X)^{4r},\qquad
+ \sum_{q\le X}g(q)\ll_n X(\log X)^{4r-1}.
+\]
+For the second estimate, use
+\(\sum_{p^h\le Y}g(p^h)\log(p^h)\ll_n Y\)
+by Chebyshev's bound and the convergent sum at higher powers.
+Expand \(\log q\) over the exact prime powers in \(q\), giving
+\[
+ \sum_{q\le X}g(q)\log q
+ \le\sum_{b\le X}g(b)\sum_{p^h\le X/b}g(p^h)\log(p^h)
+ \ll_n X\sum_{b\le X}g(b)/b.
+\]
+Divide by \(\frac12\log X\) for \(q>\sqrt X\) and apply the
+first estimate directly for smaller \(q\).
+In particular, for every \(D\le X\le D_1\),
+\[
+ \sum_{\substack{q\le X\\\omega(q)\le(\log\log T)/20}} W(q)
+ \ll_n X (\log T)^{-7/8+(\log 32)/20}
+ \ll_n X(\log T)^{-7/10}.
+\]
+The last strict exponent inequality follows from \(\log 32<7/2\).
+
+On all arcs the nonzero quadratic and cubic frequencies are
+negligible by the preceding completion argument. Exact prime
+divisibility in condition three annihilates the cubic zero frequency,
+so we may ignore those widenings. Divide all integral estimates by
+\(V=T^{1/12}\). For nonzero quartic frequencies the contribution at
+\(q\le D\) is \(O_n(D(\log T)^3/C)\). The narrow arcs above \(D\)
+contribute \(O_n(H_*(\log T)^4/C)\). Condition two at the remaining
+denominators contributes
+\(O_n((D_1/C)(\log T)^{-7/10})=O_n((\log T)^{-1/5})\).
+
+For the zero frequency at \(q\le D\), the integration range
+\(|v|\le L/q\) extends to infinity with negligible error, since
+\(L/D\) grows by a power of \(T\). Fourier inversion gives
+\[
+ J_1(-1+n/T)\sum_{q\le D} A_q(n)
+  = J_1(-1)\mathcal S(n)+O_n(D^{-1/6}+T^{-1}).
+\]
+Use smoothness of the density and denominator-ordered convergence
+as in Proposition~\ref{signed}. The narrow arcs with \(q>D\)
+contribute \(O_n(D^{-1/6})\) by the same nested-interval argument.
+The remaining widenings of condition two cost at most a constant times
+\[
+ \sum_{\substack{D<q\le D_1\\\omega(q)\le(\log\log T)/20}} W(q)/q
+ \ll_n (1+\log\log T)(\log T)^{-7/10},
+\]
+by dyadic subdivision. Finally \(\mathcal S(n)>0\) by
+\cite[Theorem~1]{Pointwise}. For the real density take the normalized
+quartic and square variables both equal to one. The cubic variable
+then has translated coordinate \(2^{1/3}-1\), strictly between \(1/4\)
+and \(5/4\). The weights are one in a neighborhood and the derivative
+is nonzero, proving \(J_1(-1)>0\).
+\end{proof}
+
+If a fixed positive integer admits only finitely many representations,
+the support condition on the quartic variable forces the full coefficient
+to vanish for all sufficiently large \(T\). Its integral over the complement
+of \(\mathcal B\) must then cancel the displayed positive main term.
+Controlling that complement remains necessary for this approach.
+
+\begin{thebibliography}{9}
+\bibitem{Katz} N. M. Katz,
+\href{https://web.math.princeton.edu/~nmk/addmult15.pdf}{Estimates for nonsingular mixed character sums},
+Theorem 1.1 and the preceding one-variable estimates.
+\bibitem{Pointwise} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Pointwise.tex}{The singular series at a fixed integer},
+research draft for A266004, result on convergence in denominator order.
+\end{thebibliography}
+\end{document}
