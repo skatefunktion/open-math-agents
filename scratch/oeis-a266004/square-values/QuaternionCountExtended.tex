@@ -1,0 +1,537 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries Counting targets with square multipliers\\[3pt]
+\large A sieve supplement to the quaternion construction}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}\label{main}
+There is an absolute constant $R$ such that, for all sufficiently large $X$,
+at least
+\[
+ \gg \frac{X^{1/4}}{(\log X)^6}
+\]
+distinct positive integers $n\le X$ satisfy all the following conditions.
+\begin{enumerate}
+\item $n\equiv432\bmod512$ and $\Omega(n)\le R$, counting prime factors with multiplicity.
+\item There is a fixed positive $x_0$ such that for every positive integer $M$
+there are arbitrarily large positive $s,y,z$ with
+\[
+ s\equiv1\bmod M,\qquad
+ y^3=x_0^4(s^2)^2+z^2+n.
+\]
+\end{enumerate}
+\end{theorem}
+
+The argument selects a subset of the quaternion seeds in the companion
+paper \cite{Pell}. Sieving five factors simultaneously bounds the
+number of seeds giving the same target. A sixth logarithm comes from
+using a prime modulus to construct the seeds. Theorem~\ref{composite}
+saves this logarithm by admitting squarefree moduli. The proof below includes
+the passage from a seed to an unbounded sequence of representations.
+Theorem~\ref{general} extends the count to every residue class
+containing a seed. The proof does not provide a seed for every
+prescribed target.
+
+\section{Construction}
+
+Let $H$ tend to infinity. Take a prime $H<p\le2H$ with
+$p\equiv-1\bmod32$. Use independent indices $0\le j_1,j_2,j_3<p$ and set
+\[
+ b=1+32j_1,\qquad g=96p+32j_2,\qquad e=32j_3.
+\]
+Keep the triples with $3g^2+3e^2-b^2\equiv0\bmod p$ and define
+\[
+ u=\frac{3g^2+3e^2-b^2-p^2}{2p},\qquad a=u+p.
+\]
+The numerator is even and is $-2\bmod64$, so $u$ is an integer,
+$u\equiv1\bmod32$, and $32\mid a$. In particular
+\[
+ a^2+b^2-3g^2-3e^2=u^2,\qquad 13311p<u<26112p,
+\]
+where the bounds use $b,e<32p$ and $96p\le g<128p$.
+Put
+\begin{align*}
+ h&=5a^2+b^2+6g^2+18e^2+19ae+5bg,\\
+ c&=(5a+9e)^2+6(b+2g)^2,\qquad
+ t=3ag-ab+3ge-3be,\\
+ L&=2c-9h=5a^2+9ae+3b^2+3bg-6g^2,\\
+ D&=-c^2+6ch-6h^2,\qquad n=4c^2h^3L,\qquad F=uchLD.
+\end{align*}
+Here $t>0$ since $g>b$ and $L\ge5a^2-6g^2>0$.
+We have $c,h,L\asymp H^2$, $t\ll H^2$, $n\asymp H^{12}$ and
+$0<|F|\ll H^{11}$, using $c/h\ne3\pm\sqrt3$.
+The congruences $c\equiv6\bmod64$, $h\equiv1\bmod32$ and
+$L\equiv3\bmod32$ give $n\equiv432\bmod512$ and $v_2(F)=2$.
+In particular $c$ is not a square.
+
+For the algebraic identity work in the rational quaternion algebra
+$i^2=-1$, $j^2=3$, $ij=k=-ji$. A bar denotes quaternion conjugation
+and $Nq=q\bar q$. For
+$q=a+bi+gj+ek$, $r=(2+k)q$ and $v=3i+j$ one has
+$Nr=Nq=u^2$, $Nv=6$. Direct multiplication gives
+\[
+ rv\bar r=3Ci+Aj-2tk,\qquad C=2h+u^2,\quad A=2c-3C+2u^2 .
+\]
+Taking norms and simplifying $9C^2-3A^2-12t^2=6u^4$ yields
+\begin{equation}\label{seed}
+ t^2-cu^2=D .
+\end{equation}
+For any $M\ge1$, take a positive Pell unit $A_1+B_1\sqrt c>1$
+of norm one with $A_1\equiv1$, $B_1\equiv0\bmod Mu$.
+Such units of arbitrarily large size follow by taking powers of
+a positive Pell solution in the finite unit group modulo $Mu$
+(the congruences are vacuous for $Mu=1$). Write
+\[
+ T+us\sqrt c=(t+u\sqrt c)(A_1+B_1\sqrt c),\qquad
+ s=A_1+tB_1/u\equiv1\bmod M .
+\]
+Then $T^2-cu^2s^2=D$ and both $T,s$ grow without bound.
+With $x_0=cu$ put
+\[
+ y=T^2+c^2-4ch,\qquad z=T(T^2+c^2-6ch).
+\]
+These are eventually positive, and expansion using
+$(x_0s)^2=c(T^2+c^2-6ch+6h^2)$ gives $y^3-z^2-(x_0s)^4=n$.
+
+\section{Local densities}
+
+For a prime $\ell>22$ different from $p$, let $\rho_p(\ell)$
+be the proportion of the $\ell^3$ triples $(b,g,e)$ over $\F_\ell$
+with $F=0$, computing $u,a$ by the displayed formulas. The proportion
+is independent of $p$ by scaling all five coordinates by $p^{-1}$.
+Write it as $\rho(\ell)$ and extend multiplicatively to squarefree
+integers supported on such primes. As a polynomial in $e$,
+$(2p)^{11}F$ has degree $22$ and leading coefficient $-5^6\,3^{11}$.
+Thus $\rho(\ell)\le22/\ell<1$.
+
+\begin{lemma}\label{density}
+With $\chi_\ell$ the Legendre symbol, one has
+\[
+ \rho(\ell)\le
+ \frac{5+\chi_\ell(-6)+\chi_\ell(3)}
+      {\ell}+O(\ell^{-2}) .
+\]
+In particular $\prod_{22<\ell\le z}(1-\rho(\ell))\gg(\log z)^{-5}$
+over primes.
+\end{lemma}
+\begin{proof}
+Write $Q_0=a^2+b^2-3g^2-3e^2-u^2$. Our triples are in bijection
+with points of $Q_0=0$ in $\PP^4(\F_\ell)$ with $a-u\ne0$, since
+each such point has a unique representative with $a-u=p$.
+We use the whole projective quadric for upper bounds.
+
+Recall the quadratic exponential sum in $m$ variables for a form
+of rank $r$. Its magnitude is $\ell^{m-r/2}$ by diagonalization,
+and scaling the form by $\lambda\ne0$ multiplies the sum by
+$(\lambda/\ell)^r$. Indeed the one-variable sum at coefficient $d\ne0$
+is $(d/\ell)$ times the sum at $1$ by counting square roots.
+Its squared magnitude is $\ell$ by the invertible substitution
+$(x,y)\mapsto(x-y,x+y)$ in the squared sum.
+Thus a hyperplane section of $Q_0$ has $\ell^2+O(\ell)$ points.
+The restricted form has rank at least three in four variables.
+By additive orthogonality the zero frequency gives $\ell^3$
+affine solutions, the nonzero frequencies cancel in odd rank
+or contribute $O(\ell^2)$ in rank four. Remove the origin and divide
+by $\ell-1$. This handles $u=0$.
+If $-6$ is a square, $c=0$ gives two hyperplanes.
+Otherwise it requires $5a+9e=b+2g=0$, with only $O(\ell)$ points
+on the quadric, since $[a:b:g:e]$ lies on a line and $u$ has at most
+two choices after a representative is fixed.
+
+We claim that each of the sections
+\[
+ h=0,\qquad L=0,\qquad c-\lambda h=0
+ \quad(\lambda^2-6\lambda+6=0,\ \lambda\in\F_\ell)
+\]
+has $\ell^2+O(\ell)$ points on $Q_0=0$.
+Let $J$ denote one of the indicated forms. Its two symmetric
+matrix blocks in $(a,e)$ and $(b,g)$ have determinants, respectively,
+\[
+ (-1/4,-1/4),\qquad (-81/4,-81/4),\qquad
+ (-\lambda^2/4,-\lambda^2/4)
+\]
+for the three choices of $J$. Both cross coefficients in each case
+are nonzero. In the last case these are $90-19\lambda$ and $24-5\lambda$,
+as $90^2-6\cdot90\cdot19+6\cdot19^2=24^2-6\cdot24\cdot5+6\cdot5^2=6$.
+In the pencil $\alpha Q_0+\beta J$, each nonzero pair gives rank
+at least three, by the two blocks and the $u$ coordinate if
+$\alpha\beta\ne0$, and directly otherwise. At most five projective
+directions have rank below five, by the determinant polynomial and
+the nonsingularity of $Q_0$. Apply additive orthogonality twice.
+Among nonzero frequency pairs the odd ranks cancel under scaling.
+Each rank-four direction contributes at most
+$(\ell-1)\ell^3/\ell^2$ to the affine count.
+Thus there are $\ell^3+O(\ell^2)$ affine solutions, proving the claim.
+
+If $3$ is a square, $D=0$ is the union of the last two sections
+corresponding to the two roots $\lambda$. Otherwise $D=0$ requires
+$h=c=0$, already counted. Adding the upper bounds proves the density
+estimate. The two displayed characters are nonprincipal of fixed
+moduli, so Mertens' theorem for arithmetic progressions
+\cite{Williams} gives $\sum_{22<\ell\le z}\rho(\ell)
+\le5\log\log z+O(1)$. Since $\sum_\ell\rho(\ell)^2$ converges, the
+product bound follows.
+\end{proof}
+
+\section{Distribution and sieving}
+
+Fix $W=5^7\cdot3\cdot7\cdot11\cdot13\cdot17\cdot19$ and
+impose $b\equiv g\equiv e\equiv0\bmod W$. For $p>22$ this gives
+$F\equiv5^6(p/2)^{11}\bmod W$, using the inverse of two modulo $W$.
+Thus the primes at most $22$ contribute precisely $2+6=8$ to $\Omega(|F|)$.
+
+\begin{lemma}\label{dist}
+For squarefree $d\le H^{1/8}$ supported on primes $\ell>22$,
+the number of retained triples satisfying the additional conditions
+modulo $W$ and $d\mid F$ is
+\[
+ \frac{p^2}{W^3}\rho(d)+O\big(d^3 p(\log p)^3\big).
+\]
+\end{lemma}
+\begin{proof}
+The cone $3g^2+3e^2-b^2=0$ over $\F_p$ has $p^2$ points and
+every nonconstant additive Fourier coefficient of its indicator
+has absolute value at most $p$, with unnormalized transforms.
+Indeed express the indicator by additive orthogonality. At a
+nonzero frequency the zero multiplier gives zero. For each nonzero
+multiplier $s$, completing the three squares gives a fixed constant
+of magnitude $p^{3/2}$ times $(s/p)\ee_p(K/s)$, where
+$\ee_p(x)=\exp(2\pi i x/p)$ and $K$ depends on the frequency.
+The sum over $s$ has size at most $\sqrt p$ by inversion and the
+quadratic Gauss sum, and the orthogonality factor is $1/p$.
+At the zero frequency the nonzero multipliers cancel.
+
+For one prescribed triple of residues modulo $Wd$, each
+coordinate runs through an arithmetic progression modulo $p$
+with length $p/(Wd)+O(1)$ and invertible step $32Wd$.
+The sum of absolute values of the Fourier coefficients of its
+indicator is $O(p\log p)$ by the geometric sum bound.
+Fourier inversion in all three coordinates now gives
+\[
+ \frac{p^2}{(Wd)^3}+O(p(\log p)^3)
+\]
+points in this residue triple, including the rounding error.
+By the Chinese remainder theorem there are exactly $d^3\rho(d)$
+admissible triples of residues modulo $Wd$, giving the result.
+\end{proof}
+
+We include a lower sieve argument to keep the dependence on the
+level explicit. Take an integer $K$ sufficiently large, fixed below,
+$\delta=1/(8(4K+6))$ and $z=H^\delta$. Group primes $22<\ell\le z$
+in bands $\mathcal B_i$ with
+$z^{2^{-i-1}}<\ell\le z^{2^{-i}}$, for $i\ge0$, omitting empty bands.
+Uniformly in $i$,
+\[
+ \sum_{\ell\in\mathcal B_i}\rho(\ell)\le A,\qquad
+ V_i=\prod_{\ell\in\mathcal B_i}(1-\rho(\ell))\ge v_0>0
+\]
+for fixed constants $A,v_0$, by Mertens' theorem, $\rho(\ell)\le22/\ell$
+and $\rho(\ell)\le22/23$.
+For the indicator $I_i$ that no prime of $\mathcal B_i$ divides $F$,
+let $U_i,L_i$ be the inclusion-exclusion sums truncated after
+$k_i=2(K+i)$ and $k_i+1$ prime factors respectively. By the binomial
+identity for alternating partial sums, $L_i\le I_i\le U_i$ and $U_i\ge0$.
+Telescoping gives
+\[
+ \prod_i I_i\ \ge\ \prod_i U_i-
+     \sum_i (U_i-L_i)\prod_{j\ne i}U_j .
+\]
+In the expansion on the right each $d\mid F$ has coefficient of
+absolute value at most one, since its prime counts in each band
+determine the summand uniquely, and
+$d\le z^{4K+6}=H^{1/8}$ because $\sum_{i\ge0}(k_i+1)2^{-i}=4K+6$.
+Summing Lemma~\ref{dist} therefore costs a total error
+$O(pH^{1/2}(\log p)^3)$.
+
+For the main term evaluate the same expression with independent
+events $\ell\mid F$ of probabilities $\rho(\ell)$, giving exactly
+the weights $\rho(d)$. In this model
+$\mathbb E U_i\ge V_i$ and
+$\mathbb E(U_i-L_i)\le A^{k_i+1}/(k_i+1)!$.
+Choose $K$ so that $\sum_{i\ge0} A^{k_i+1}/(k_i+1)!<v_0/2$.
+By independence between bands the expected right hand side is
+at least $\tfrac12\prod_i V_i$. Lemma~\ref{density} then gives
+$\gg p^2/(\log H)^5$ triples with no prime $22<\ell\le H^\delta$
+dividing $F$, after absorbing the error.
+For these triples $\Omega(|F|)\le8+12/\delta$ for all sufficiently
+large $H$. Also $\Omega(n)\le2+3\Omega(|F|)$.
+
+\section{Multiplicity}
+
+Fix $n$ among the sieved targets. Since $c,h$ divide $n$, there
+are at most $\tau(n)^2=O(1)$ choices for $(c,h)$ by the bound on
+$\Omega(n)$. For a fixed pair, $D\ne0$ is determined and
+$\tau(|D|)=O(1)$ since $D$ divides $F$ in any surviving tuple.
+The element $\theta=t+u\sqrt c$ in the ring of integers of
+$\Q(\sqrt c)$ has norm $D$. There are at most $\tau(|D|)$ ideals
+of norm $|D|$, by unique ideal factorization and the three possible
+splitting types of each rational prime in a quadratic field.
+For each principal ideal only $O(1)$ choices of $\theta$ occur,
+since $\theta\asymp H^2$ uniformly by $t>0$, $u\asymp H$ and
+$c\asymp H^2$. Indeed the ratio of two distinct positive generators
+with the same norm, in decreasing order, is a unit $w>1$ of norm one,
+so $w+w^{-1}$ is an integer at least three. This bounds the number
+of such generators in a fixed multiplicative interval uniformly in
+the field. Thus only $O(1)$ pairs $(t,u)$ occur for each $(c,h)$.
+
+Finally fix $(t,u,c,h)$ and one quaternion $q_0$ supplying them.
+Any other such $q$ has $qv\bar q=q_0v\bar q_0$, by the displayed
+formulas for $A,C$ and the invertibility of $2+k$.
+Since $Nq=Nq_0=u^2$, this implies $\bar q_0q$ commutes with $v$.
+Comparing coefficients gives
+\[
+ \bar q_0q=r_1+r_2(3i+j),\qquad r_1,r_2\in\Z,\qquad
+ r_1^2+6r_2^2=u^4 .
+\]
+There are at most $6\tau(u^4)=O(1)$ possibilities, by the same ideal
+count in $\Q(\sqrt{-6})$ and the at most six units of an imaginary
+quadratic field. Here $u\mid F$ and $q$ is recovered uniquely because
+$q_0$ is invertible. Since $p=a-u$, this bounds multiplicity across
+all primes simultaneously.
+
+The prime number theorem in the fixed progression $-1\bmod32$
+\cite{PNT} gives $\gg H/\log H$ choices for $p$.
+Consequently there are $\gg H^3/(\log H)^6$ distinct sieved targets.
+Choosing $H$ a sufficiently small constant times $X^{1/12}$ ensures
+$n\le X$ and proves Theorem~\ref{main}.
+
+\section{Extension to any class containing a seed}
+
+\begin{theorem}\label{general}
+Fix $m\ge1$ and a seed $(c_0,h_0,t_0,u_0)$ for $n_0$ as in
+\cite[Theorem 1]{Pell}. For some fixed $R_1$ and every sufficiently
+large $X$, at least
+\[
+ \gg_{m,c_0,h_0,t_0,u_0} X^{1/4}/(\log X)^6
+\]
+distinct $n\le X$ with $n\equiv n_0\bmod m$ have seeds and
+$\Omega(n)\le R_1$. They satisfy the second conclusion of
+Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+Use the construction of \cite[Theorem 2]{Pell}, restricting its modulus
+to primes. We spell out why the same sieve dimension applies.
+In this section $L$ denotes the progression modulus of that paper.
+Write $\Lambda=2c-9h$ and $D=-c^2+6ch-6h^2$, with subscripts zero
+for initial data. Set
+\[
+ C_0=u_0^2+2h_0,\quad A_0=2c_0-u_0^2-6h_0,\quad
+ B_0=2t_0,\quad v_0=3C_0i+A_0j+B_0k .
+\]
+We have $Nv_0=6u_0^4$ by the seed identity.
+
+Choose a prime dividing $c_0$ to odd exponent $j_0$, say $\ell_0$,
+and take $L$ divisible by $6m\ell_0^{j_0+1}$.
+For primes $H<p\le2H$ with $p\equiv1\bmod 2L$, take $b,e,g$
+multiples of $8L$ in $0\le b,e<8Lp$ and $Rp\le g<(R+8L)p$,
+with $3g^2+3e^2-b^2\equiv0\bmod p$. Put
+\[
+ w=\frac{3g^2+3e^2-b^2}{4p}-p,\qquad a=w+2p,\qquad
+ q=a+bi+gj+ek,\qquad u=u_0w .
+\]
+Thus $Nq=w^2$, $w\equiv-1\bmod 2L$ and $q\equiv1\bmod 2L$.
+Define
+\[
+ 3Ci+Aj+Bk=qv_0\bar q,\quad
+ c=(A+3C-2u^2)/2,\quad h=(C-u^2)/2,\quad t=|B|/2.
+\]
+The coefficients $A,B,C$ are integral polynomials, as direct
+multiplication shows. Hence $c,h,t$ are integers with
+$c\equiv c_0$, $h\equiv h_0\bmod L$, preserving nonsquareness of $c$.
+Choose $R$ sufficiently large with $L$ and the seed fixed.
+Indeed $w\asymp R^2p$ and $q/w$ tends uniformly to $1$
+as $R\to\infty$, so $(c,h,\Lambda)/w^2$ is close to
+$(c_0,h_0,\Lambda_0)$ with all three entries positive.
+Thus $u\asymp H$, $c,h,\Lambda\asymp H^2$ and $t\ll H^2$.
+Norms give $t^2-cu^2=D$, and $n=4c^2h^3\Lambda$ lies in the
+prescribed class with $n\asymp H^{12}$.
+
+For the change of variables put $v_*=3i+j$,
+$V=v_0/u_0^2$, $r=V+v_*$, $d_*=Nr$. Since $V^2=v_*^2=-6$,
+\[
+ rv_*=Vr,\qquad d_*=12+2(9C_0-3A_0)/u_0^2>0 .
+\]
+Here $3C_0^2-A_0^2-B_0^2=2u_0^4$ and $C_0>0$.
+The invertible rational linear map $Q=(2+k)^{-1}qr$ gives
+\[
+ NQ=d_*Nq,\qquad
+ (2+k)Qv_*\overline{(2+k)Q}=\frac{d_*}{u_0^2}\,qv_0\bar q .
+\]
+Consequently $c,h,\Lambda$ are precisely $u_0^2/d_*$ times
+the three quadratic forms of Section 1 evaluated at the coordinates
+of $Q$, with $NQ$ in place of the old squared norm.
+In the projective count the first equation becomes
+$NQ-d_*w^2=0$. Changing the nonzero coefficient of $w^2$
+does not affect any of the rank arguments in Lemma~\ref{density}.
+
+Sieve $G=wch\Lambda D$, of size $0<|G|\ll H^{11}$.
+Exclude a fixed finite set $\mathcal S$ of primes containing those
+at most $22$, those dividing $Lu_0 c_0h_0\Lambda_0 D_0$,
+and those where the displayed change of variables or its inverse
+is undefined or singular. For $\ell\notin\mathcal S$, $\ell\ne p$,
+the triples modulo $\ell$ are identified with the projective chart
+$a-w\ne0$ by taking $a-w=2p$. The proportion with $G=0$
+is independent of $p$ by scaling. Lemma~\ref{density} applies,
+and the elementary bound $22/\ell$ holds since the leading coefficient
+in $e$ of $(4p)^{11}G$ is $3^{11}c_0h_0\Lambda_0D_0$.
+Indeed the top degree comes from the scalar term of $q$ alone.
+
+Set $W'=\prod_{\ell\in\mathcal S}
+\ell^{1+v_\ell(c_0h_0\Lambda_0D_0)}$.
+Require $b,e,g$ to be multiples of $8LW'$, selecting one
+residue modulo $W'$ for each of the three progression indices.
+For all large $p$, this gives $w\equiv-p$, $q\equiv p\bmod 2W'$,
+hence
+\[
+ G\equiv-p^{11}c_0h_0\Lambda_0D_0\bmod W' .
+\]
+All valuations at the excluded primes are now fixed.
+Lemma~\ref{dist} holds with $W'$ in place of $W$ and step
+$8LW'd$, since $p$ is large and each original progression
+has length $p$. The band sieve over primes outside $\mathcal S$
+gives $\gg p^2/(\log H)^5$ triples with $\Omega(|G|)$ bounded.
+
+The multiplicity argument above applies since $u=u_0w$ and $u_0$
+is fixed. There are at most two choices for the sign of $B$.
+Given one $q_1$ with the same image and norm, $\bar q_1q$ lies in
+the centralizer $\Q+\Q v_0$, as seen by comparing coefficients.
+Writing $b_1,b_2$ for its integral scalar and $i$ coordinates gives
+\[
+ \bar q_1q=b_1+\frac{b_2}{3C_0}v_0,\qquad
+ (3C_0 b_1)^2+6(u_0^2 b_2)^2=(3C_0)^2 w^4 .
+\]
+The right hand side has bounded divisor count, so the imaginary
+quadratic argument again bounds multiplicity by a constant.
+Recover $p=(a-w)/2$. Summing over primes in the fixed progression
+and choosing $H$ as before proves the assertion.
+\end{proof}
+
+\section{Saving the prime-modulus logarithm}
+
+\begin{theorem}\label{composite}
+Both Theorem~\ref{main} and Theorem~\ref{general} hold with
+$X^{1/4}/(\log X)^5$ in place of $X^{1/4}/(\log X)^6$.
+\end{theorem}
+\begin{proof}
+Write $m_0$ for the prescribed progression modulus of
+Theorem~\ref{general}. In either construction replace $p$ by a
+squarefree integer $m\in(H,2H]$, using the same formulas.
+Here $\mathcal S$ denotes the excluded primes (those at most $22$
+in Theorem~\ref{main}), $W_0$ denotes $W$ or $W'$,
+$J$ denotes the original step $32$ or $8L$, and
+$F_0$ denotes $F$ or $G$. Use $m\equiv-1$ or $m\equiv1$,
+respectively, modulo a fixed integer divisible by $J$ and
+all primes in $\mathcal S$. Restrict to
+\[
+ \sum_{\ell\mid m,\ \ell\ \mathrm{prime}}1/\ell\le1 .
+\]
+There are $\gg H$ choices. Indeed among integers in the progression,
+the proportion divisible by some prime square is at most
+$\sum_{k>22}k^{-2}+o(1)$, by counting one residue for each
+prime square up to $2H$ with a rounding error of at most one.
+Likewise the mean of the displayed sum is at most
+$\sum_{k>22}k^{-2}+o(1)$, the rounding errors costing
+$O(H^{-1}\log H)$ with a constant depending on the progression.
+The two exclusions together discard fewer than half for large $H$.
+
+For $\ell\notin\mathcal S$ with $\ell\nmid m$ set
+$\rho_m(\ell)=\rho(\ell)$ for the construction in use.
+If $\ell\mid m$, define $\rho_m(\ell)$ to be the proportion of triples
+modulo $\ell^2$ satisfying $F_0\equiv0\bmod\ell$ among the
+$\ell^5$ triples satisfying
+\[
+ P(b,g,e)=3g^2+3e^2-b^2\equiv0\bmod\ell.
+\]
+The quotient $P/m$ modulo $\ell$ is well defined here as
+$(P/\ell)(m/\ell)^{-1}$. Above every nonzero point of the cone
+modulo $\ell$ this quotient is uniformly distributed as the
+three coordinates lift modulo $\ell^2$, by the nonzero gradient.
+The same holds for $u$ in Section 1 or $w$ in
+Theorem~\ref{general}. Since $a$ equals this parameter modulo $\ell$,
+the sieved product is a polynomial of degree $11$ in the parameter
+with nonzero leading coefficient $-5^6$ or
+$c_0h_0\Lambda_0D_0$, respectively. The zero point of the cone
+accounts for a fraction $\ell^{-2}$. Hence
+\[
+ \rho_m(\ell)\le11/\ell+1/\ell^2 \qquad(\ell\mid m).
+\]
+Extend $\rho_m$ multiplicatively on squarefree integers.
+The band bounds and the product lower bound $\gg(\log z)^{-5}$
+are uniform in these $m$. Indeed $\rho_m(\ell)\le22/\ell$ and
+the exceptional local factors change the sum of densities by
+at most $22\sum_{\ell\mid m}1/\ell\le22$ in absolute value,
+where the sum is over prime divisors.
+
+It remains to verify the distribution estimate including moduli
+which share prime factors with $m$. For each squarefree
+$d\le H^{1/8}$ supported outside $\mathcal S$, set
+$m_1=(d,m)$, $m_2=m/m_1$ and $T=W_0 d m_1$.
+The congruences at $W_0$, the cone condition modulo $m_1$ and
+$d\mid F_0$ select exactly
+\[
+ d^3m_1^2\rho_m(d)
+\]
+triples of residue classes of the progression indices modulo $T$, by the Chinese remainder
+theorem. Here one uses $\ell^5\rho_m(\ell)$ choices modulo $\ell^2$
+at $\ell\mid m_1$ and $\ell^3\rho_m(\ell)$ modulo $\ell$
+at $\ell\mid d/m_1$. The remaining cone condition is modulo $m_2$.
+For each such triple the three progressions now have length
+$m_2/(W_0d)+O(1)$ and step $JT$, coprime to $m_2$.
+We claim that the number satisfying the remaining condition is
+\[
+ \frac{m_2^2}{(W_0d)^3}
+       +O\big(m_2\tau(m_2)(\log(2m_2))^3\big).
+\]
+In fact the complete cone has $m_2^2$ points by squarefreeness,
+and its unnormalized Fourier coefficients at frequency
+$\xi=(\xi_1,\xi_2,\xi_3)$ have absolute value at most
+$m_2\gcd(\xi_1,\xi_2,\xi_3,m_2)$ by Lemma~\ref{dist} and CRT.
+The zero frequency gives the main term with rounding error
+$O(m_2)$. Bound the gcd at the other frequencies by summing
+$r$ over divisors $r\mid m_2$ dividing all three coordinates.
+For each $r$ at least one coordinate is nonzero modulo $m_2$.
+For that coordinate the sum of the absolute Fourier coefficients
+of its progression over nonzero multiples of $r$ is
+$O((m_2/r)\log(2m_2))$, by the geometric sum bound at denominator
+$m_2/r$. For the two other coordinates the unrestricted bound
+$O(m_2\log(2m_2))$ suffices. After division by $m_2^3$,
+each $r$ thus costs $O(m_2(\log(2m_2))^3)$, proving the claim.
+
+Multiplying by the number of admissible residue triples gives the
+main term $m^2\rho_m(d)/W_0^3$ with error
+$O_\varepsilon(d^4 m^{1+\varepsilon})$, since $m_1\le d$.
+Summed through $H^{1/8}$ this is
+$O_\varepsilon(H^{13/8+\varepsilon})$.
+The same lower sieve gives $\gg m^2/(\log H)^5$ surviving triples
+for each selected $m$. The multiplicity bounds are unchanged,
+since $m$ can be recovered from the quaternion and its positive
+norm parameter. Summing over the $\gg H$ choices proves the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Pell} skatefunktion, companion research draft
+\texttt{A266004SquarePell.tex}, Theorem 1. The Lean proof
+\texttt{A266004SquarePell.lean} includes \texttt{square\_fixed}
+and \texttt{unbounded}.
+\bibitem{Williams} K. S. Williams,
+\href{https://people.math.carleton.ca/~williams/papers/pdf/057.pdf}
+{Mertens' theorem for arithmetic progressions},
+J. Number Theory 6 (1974), 353--359.
+\bibitem{PNT} Z. Rudnick,
+\href{https://www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed\%20progressions.pdf}
+{Primes in arithmetic progressions with fixed modulus}, lecture notes.
+\end{thebibliography}
+\end{document}

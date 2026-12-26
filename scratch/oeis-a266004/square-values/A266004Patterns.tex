@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Two-prime tests for square values},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Two-prime tests for square values\\[4pt]
+\large A finite obstruction beyond separate local tests}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prescribed positive $n$ we give an alternative to the use
+of Faltings's theorem in the companion paper on locally square
+coefficients. It detects incompatible choices of parameters at two
+primes using one quadratic character. It also yields a sieve
+for retaining possible square values of a given polynomial.
+The construction uses algebraic number fields and can be costly.
+It gives no height bound for the original three-variable problem.
+\end{abstract}
+
+\section{A condition relating different primes}
+Let $f\in\Z[T]$ be irreducible of degree eight with leading
+coefficient $L>0$. Write $\alpha,\beta$ for distinct roots and
+$E=\Q(\alpha,\beta)$. Let $S$ be the primes of $E$ above the
+divisors of $2L\operatorname{disc}(f)$. For $t\in\Q$ put
+\[
+ R(t)=\frac{t-\alpha}{t-\beta}.
+\]
+The ratio has a useful advantage when $t$ has a denominator.
+
+\begin{lemma}
+If $f(t)$ or $-f(t)$ is a rational square, the class of $R(t)$
+lies in the finite group
+\[
+ E(S,2)=\{x\in E^\times:\ v_{\mathfrak p}(x)\equiv0\bmod2,\quad
+ \mathfrak p\notin S\}/E^{\times2}.
+\]
+\end{lemma}
+\begin{proof}
+At a prime outside $S$ all roots are integral with distinct
+reductions in a splitting field. Extend the valuation with its
+original normalization on $E$. If $t$ is not integral, both
+differences have valuation $v(t)$. Otherwise at most one root
+can coincide with $t$ on reduction. If this is $\alpha$ or
+$\beta$, the corresponding difference has valuation $v(f(t))$,
+which is even. In the other cases $R(t)$ is a unit.
+For finiteness send $x$ to the ideal class of the square root of
+its principal ideal in the ring of $S$-integers. The image lies
+in the two-torsion of the class group and the kernel consists of
+$S$-units modulo squares. Both are finite by the class number
+theorem and the unit theorem. See \cite{selmer} for this computation.
+\end{proof}
+
+\begin{theorem}\label{pattern}
+Suppose there are infinitely many primes $p$ with $p\nmid
+2L\operatorname{disc}(f)$ at which $f$ has at least two roots
+modulo $p$ and $L$ is a nonsquare. There exist a choice of ordered
+pair $(\alpha,\beta)$ and an infinite sequence of such primes with
+ordered reductions $(a_p,b_p)$ in $\F_p$ with the following property.
+For every rational $t$ with $\pm f(t)$ a square, the signs
+\[
+ \chi_p((t-a_p)(t-b_p))
+\]
+are identical at all primes of the sequence where $t$ is integral
+and $f(t)$ is a unit. Here $\chi_p$ is the quadratic character.
+For either prescribed sign, $p/4+O(\sqrt p)$ residues $t$ give
+that sign and a nonzero square $f(t)$ modulo $p$.
+\end{theorem}
+\begin{proof}
+At each eligible $p$, take any prime above it in a splitting field.
+Two roots reduce to elements of $\F_p$. The same ordered pair
+works infinitely often by pigeonholing. In $E$ the corresponding
+prime has residue field $\F_p$, since Frobenius fixes both roots
+and thus fixes $E$ pointwise. At this prime take the character on
+$E(S,2)$ obtained by reducing a representative after removing
+an even power of a uniformizer. It is well defined because any
+change contributes a unit square. There are finitely many such
+characters. Restrict to an infinite subsequence giving the same
+one. The lemma now gives equality of all the signs, since a ratio
+of two units and their product have the same quadratic character.
+
+Set $g=(T-a_p)(T-b_p)$, $h=f/g$ modulo $p$. The polynomials
+$g,h,gh$ are squarefree of degrees $2,6,8$.
+For $\delta\in\{1,-1\}$ sum
+$(1+\delta\chi_p(g))(1+\delta\chi_p(h))/4$ over the field,
+omitting the at most eight roots of $f$. The usual square-root
+bound for quadratic character sums, or the Hasse--Weil argument
+of the companion paper, gives the stated estimate.
+\end{proof}
+
+\paragraph{Using the test in a search.}
+At $r$ such primes, even restricting to local square units of
+$f$, every one of the $2^r$ sign patterns occurs by the Chinese
+remainder theorem if the primes are large. At most two patterns
+can contribute an actual square. The fraction $2^{1-r}$ concerns
+patterns, not a count of integer points. The requirement on $L$
+is unnecessary for this statement alone. One may use completely
+split primes for any irreducible octic. At a finite stage, primes
+with matching characters can be found by evaluating generators
+of $E(S,2)$ and comparing the resulting finite sign lists.
+
+\section{Constructing opposite signs without a height bound}
+Suppose $f$ also has a square unit value over each $\Z_\ell$.
+Choose distinct large $p,q$ with matching characters as above.
+Choose $K$ modulo $pq$ giving square units of $f$ but opposite
+signs of the two products. Then
+\[
+ d_1(V)=f(K+pqV)
+\]
+has no integral value equal to a square up to sign. It retains
+the local square-unit property at $p,q$ by lifting and elsewhere
+by bijectivity of the argument. The affine change preserves
+irreducibility.
+
+For a stronger statement, impose square units of $f(K)$ also
+at every prime $\ell\le 1024$ and every prime dividing
+$2L\operatorname{disc}(f)$, by the Chinese remainder theorem.
+Use precision modulo eight at two. Take $K$ sufficiently large
+for $f(T)>0$ when $T\ge K$. Then
+\[
+ d_2(V)=f(K+pqV^2)
+\]
+is positive over the reals. If $V\in\Q$ has a denominator at
+$p$, the argument has valuation $1+2v_p(V)<0$ and the leading
+term dominates. Its value is a nonsquare since $L$ is a nonsquare
+modulo $p$ and the degree is even. The same holds at $q$.
+Otherwise the opposite signs exclude a rational square by
+Theorem~\ref{pattern}.
+
+In $\Q(\alpha)$ at the indicated prime above $p$,
+$(\alpha-K)/(pq)$ has valuation $-1$. Adjoining a square root
+doubles the degree and the root recovers $\alpha$, proving
+irreducibility of $d_2$ over $\Q$. Local square-unit values are
+already ensured at the specified primes. At every remaining prime,
+$f$ has eight distinct geometric roots. At most one equals $K$
+on reduction, so $d_2$ has a simple geometric root.
+The degree-sixteen Hasse--Weil bound of the companion paper gives
+a nonzero square value, which lifts. Thus neither polynomial has
+a fixed prime divisor. The leading coefficient of $d_2$ is
+$L(pq)^8$, a nonsquare, so the smooth completion of $s^2=d_2(V)$
+has no rational point at infinity either.
+
+\section{Why the needed octic exists for each fixed input}
+Use the construction of \emph{When a locally square coefficient
+cannot be a square} and its reference [G]. Start with the three
+row operations and parameters $A,E,T$ there. In this section $E$
+is a shear parameter. Add one congruence on $A,E$ before the final
+integral Hilbert specialization. Our objective is a separable
+reduction with two roots and nonsquare leading coefficient.
+We first produce an auxiliary rational specialization which need
+not obey integrality or positivity.
+
+Normalize the lower starting row to have nonzero second entry as in
+the companion paper. For any large real $c>0$ the row $S_1=(c,0)$
+is attainable because its coefficient of $R_0$ is nonzero.
+Translate the free last shear to put the rows at one argument
+in the form
+\[
+ (0,-D/c),\quad (c,0).
+\]
+Here $D,h>0$. At this argument the components of $u$ are
+\[
+ u_1=c^3/(2D),\qquad
+ u_2=-(h^2+nD^2/c^2)/(2c).
+\]
+Thus $h^3P=u_1^3-3u_1u_2^2-n^2D^3/c^3-3nDu_2>0$
+for large $c$, while the leading coefficient of $P/x^2$ in
+$T$ is $-3N^8(c^3/(2D))^3/(h^3x^2)<0$.
+The strict inequalities persist on a real open set, forcing at
+least two real roots. The discriminant is not identically zero
+by absolute irreducibility in $A,E,T$ and characteristic zero,
+so take rational $A,E$ there with separable octic.
+
+Apply Chebotarev's theorem \cite{cheb} to the conjugacy class of
+complex conjugation on the splitting field enlarged by the square
+root of the auxiliary leading coefficient. It fixes two roots and
+negates that square root. Hence at arbitrarily large primes outside
+the finite exceptional set, the auxiliary octic has the desired
+reduction. At one such prime impose the two auxiliary residue
+classes on $A,E$. This is compatible with the earlier requirements
+by taking a fresh prime. Carry out the positive-leading-coefficient
+specialization of the companion paper with this extra congruence.
+For the resulting actual octic $f$, the good reduction just forced
+gives a Frobenius element fixing at least two roots and negating
+$\sqrt L$. Chebotarev applied to its conjugacy class supplies
+infinitely many such primes for this fixed $f$.
+
+\paragraph{Scope.}
+The two substitutions preserve the simultaneous identities for
+$Y,Z,d$ and any initial congruence $f\equiv1\bmod M$ on integral
+arguments. The construction avoids having to know or bound the
+rational points of the original octic curve. It does not show that
+a surviving pattern supplies a square, or that all choices of
+polynomial at the same $n$ fail.
+
+\begin{thebibliography}{9}
+\bibitem{selmer} SageMath, \href{https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/number_field/selmer_group.html}
+{Selmer groups of number fields}, definition and generators.
+\bibitem{cheb} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes28.pdf}
+{Global class field theory and the Chebotarev density theorem},
+MIT 18.785, Lecture 28, 2019.
+\end{thebibliography}
+\end{document}

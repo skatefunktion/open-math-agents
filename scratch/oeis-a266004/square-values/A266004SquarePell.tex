@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Exact squares at a prescribed integer},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Exact squares at a prescribed integer\\[4pt]
+\large A finite criterion and the number of inputs it certifies}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a positive integer $n$. We give a terminating test for one
+sufficient condition for unbounded solutions to $y^3=x^4+z^2+n$.
+A successful test fixes a factor of the fourth-power base before
+any size or congruence conditions are imposed. In every residue class
+where the test succeeds once, it succeeds for at least
+$X^{1/4-\eps}$ distinct positive inputs up to $X$ for all sufficiently
+large $X$. The test fails on every odd input. The universal problem
+remains open here.
+\end{abstract}
+
+\section{The fixed input and its square multiplier}
+Call $(c,h,t,u)$ a \emph{seed} for $n$ if $c,h,u$ are positive
+integers, $t$ is a nonnegative integer, $c$ is nonsquare and
+\begin{align}
+ n&=4c^2h^3(2c-9h)>0, \label{n}\\
+ t^2+c^2+6h^2&=cu^2+6ch. \label{norm}
+\end{align}
+The distinction between a square multiplier and a square modulo any
+one prescribed integer is essential in this question.
+
+\begin{theorem}\label{lift}
+Given a seed for $n$, fix $x=cu$. For all integers $M>0$, $B\ge0$,
+there exist integers $s,y,z>B$ with
+\[
+ s\equiv1\bmod M,\qquad d=s^2,\qquad
+ y^3=x^4d^2+z^2+n=(xs)^4+z^2+n .
+\]
+In particular $n$ has positive solutions with all three coordinates
+arbitrarily large.
+\end{theorem}
+
+\begin{proof}
+Put $D=c(Mu)^2$. It is nonsquare since a rational square root of
+an integer is integral. Take arbitrarily large positive Pell solutions
+$V^2-Dw^2=1$, obtained by powering a positive unit, and put
+\[
+ A=1+2Dw^2,\qquad b=2Vw,\qquad
+ T=At+cMu^2 b,\qquad s=A+Mbt .
+\]
+Then $A^2-Db^2=1$ and $s\equiv1\bmod M$. Multiplication of
+$t+u\sqrt c$ by $A+Mub\sqrt c$ gives $T+us\sqrt c$. Norms give
+\[
+ (cus)^2=c(T^2+c^2-6ch+6h^2).
+\]
+With $y=T^2+c^2-4ch$ and $z=T(T^2+c^2-6ch)$, expansion gives
+\begin{align*}
+ y^3-z^2
+ &= c^2(T^2+c^2-6ch+6h^2)^2+4c^2h^3(2c-9h)\\
+ &= (cus)^4+n.
+\end{align*}
+Both $T$ and $s$ grow without bound even when $t=0$.
+\end{proof}
+
+Taking $M$ divisible by $nx$ and $B!$ gives
+$\gcd(d,nx)=1$ and excludes every prime factor up to $B$.
+For $n=100$ use $(c,h,t,u)=(5,1,2,1)$, $M=1$, $(V,w)=(9,4)$.
+Then $s=305$, $d=93025$, and
+\[
+ 465129^3=1525^4+317211158^2+100.
+\]
+Another seed, $(22,1,48,11)$, has target $67760$. Even before a
+Pell step one has $2700^3=242^4+127488^2+67760$.
+
+\paragraph{A limitation built into the test.}
+Every input certified by \eqref{n} already satisfies
+$n=(2ch)^3-(6ch^2)^2$. Thus the gain here is unbounded \emph{positive}
+coordinates with the extra divisibility and congruence control.
+A solution allowing the first coordinate to vanish is immediate
+on this family. In particular, $n=1$ fails our test although
+$27^3=11^4+71^2+1$.
+
+\section{A terminating test}
+For each $h$ with $81h^5\le n$, check \eqref{n} by binary search over
+$9h/2<c\le\sqrt{n/(4h^3)}$. These bounds follow from $2c-9h\ge1$.
+The right side of \eqref{n} increases strictly with $c$ there.
+Discard square $c$.
+
+Let $D_0=-c^2+6ch-6h^2$, nonzero because $3\pm\sqrt3$ are
+irrational. Compute any unit $\eta=A+b\sqrt c>1$ of norm one
+with positive $A,b$ by continued fractions. If $D_0$ is a positive
+square, $\sqrt{D_0}\eta$ supplies a seed. Otherwise search
+\[
+ 1\le u\le \left\lfloor\sqrt{2A|D_0|/c}\right\rfloor
+ \qquad\text{for a square }D_0+cu^2.
+\]
+Indeed, if $t+u\sqrt c$ solves the norm equation, multiplication
+by a suitable integral power of $\eta$ puts it in
+$[\sqrt{|D_0|/\eta},\sqrt{|D_0|\eta})$.
+The absolute value of its conjugate is also at most
+$\sqrt{|D_0|\eta}$. Subtraction and $\eta<2A$ give the bound
+on the absolute value of the new coefficient of $\sqrt c$.
+It cannot vanish in this case. Taking both coefficients in absolute
+value preserves the norm. The program \texttt{square\_seed.py}
+implements the test. Large fundamental units can make it slow.
+
+\section{How often the test succeeds}
+
+\begin{theorem}\label{count}
+Fix $m\ge1$ and one seed for $n_0$. For every $\eps>0$ and all
+sufficiently large $X$, at least $X^{1/4-\eps}$ distinct positive
+integers $n\le X$ with $n\equiv n_0\bmod m$ have seeds.
+In fact $c,h,2c-9h,t\ll X^{1/6}$ and $u\ll X^{1/12}$ suffice.
+\end{theorem}
+The constants may depend on $m$ and the original seed. We count
+distinct targets, with no assertion about distinct square classes.
+
+\subsection{An integral action}
+Write
+\[
+ C=u^2+2h,\qquad A=2c-u^2-6h,\qquad B=2t.
+\]
+Then \eqref{norm} is equivalent to
+\begin{equation}\label{sphere}
+ 3C^2-A^2-B^2=2u^4.
+\end{equation}
+Use the associative rational quaternion algebra
+$i^2=-1$, $j^2=3$, $k=ij=-ji$. Quaternion conjugation changes
+the signs of $i,j,k$, and the multiplicative norm of $q=a+bi+gj+ek$
+is $N(q)=a^2+b^2-3g^2-3e^2$.
+For $v=3Ci+Aj+Bk$ the norm is $3(3C^2-A^2-B^2)$.
+
+Use subscript zero for the original seed. Given an integral $q$
+with $N(q)=w^2>0$, define
+\[
+ v=qv_0\bar q=3Ci+Aj+Bk,\qquad u=u_0 w,\qquad
+ h=(C-u^2)/2,\quad c=(A+3C-2u^2)/2,\quad t=|B|/2 .
+\]
+The product is pure and its $i$ coefficient is divisible by three,
+as follows by multiplying in the basis. Norms prove \eqref{sphere}.
+We will enforce parity, positivity and the nonsquare condition.
+
+For illustration start from $3i+j$, which has norm six, and use
+$(2+k)q$ in place of $q$. Here $N(2+k)=1$. With $N(q)=u^2$
+the result is
+\begin{align*}
+ h&=5a^2+b^2+6g^2+18e^2+19ae+5bg,\\
+ c&=(5a+9e)^2+6(b+2g)^2,\\
+ t&=|ab-3ag+3be-3ge|.
+\end{align*}
+These formulas give a simple infinite family by taking
+$a=24r^2$, $b=1$, $g=4r$, $e=0$, $u=24r^2-1$ for $r\ge1$.
+Then $c\equiv6\bmod8$ and
+$2c-9h=2880r^4-96r^2+12r+3>0$. This particular specialization
+and its lift are verified in Lean.
+
+\subsection{Counting quaternions close to a scalar}
+Pick a prime $\ell$ occurring to an odd exponent $j$ in $c_0$.
+Take $L$ divisible by $6m\ell^{j+1}$. Choose a large fixed
+integer $R$ depending on $L$ and the initial seed. For a parameter
+$H$ tending to infinity use all integers $p\in[H,2H]$ with
+$p\equiv1\bmod 2L$. No primality of $p$ is required.
+Let $b,e,g$ be multiples of $8L$ in the intervals
+\[
+ 0\le b,e<8Lp,\qquad Rp\le g<(R+8L)p,
+\]
+satisfying
+\[
+ 3g^2+3e^2-b^2\equiv0\bmod p .
+\]
+Each interval contains a complete residue system modulo $p$ among
+the indicated multiples. Put
+\[
+ w=(3g^2+3e^2-b^2)/(4p)-p,\qquad a=w+2p.
+\]
+Then $w$ is integral, $N(q)=w^2$, $w\equiv-1\bmod 2L$ and
+$q\equiv1\bmod 2L$. Thus $C,A,B$ are congruent to their initial
+values modulo $2L$ (three divides the $i$ coefficient identically
+as a polynomial). In particular $h,c,t$ are integral, $c,h$ are
+unchanged modulo $L$ and $c$ remains nonsquare.
+
+Uniformly over these intervals, $w\asymp R^2p$ and $q/w$ tends
+to $1$ as $R\to\infty$ with $L$ fixed. By continuity the triple
+$(c,h,2c-9h)/w^2$ is as close as desired to
+$(c_0,h_0,2c_0-9h_0)$, whose entries are strictly positive.
+Fix $R$ large enough. With constants now fixed,
+\[
+ u\asymp H,\quad t\ll H^2,\quad
+ c,h,2c-9h\asymp H^2,\qquad n\asymp H^{12}.
+\]
+
+For any prime $r\mid p$ the ternary form is nonsingular modulo
+$r$ since $r\nmid6$. Its zero set has $r^2$ affine points.
+Indeed, additive character orthogonality gives the zero-frequency
+term $r^2$, and the other terms cancel since each is a constant
+times the quadratic character of the frequency, by scaling
+the three quadratic Gauss sums. Each of the $r^2-1$ nonzero zeros
+has a nonzero partial derivative, hence has $r^2$ lifts per level.
+The Chinese remainder theorem gives at least
+\[
+ p^2\prod_{r\mid p,\ r\ {\rm prime}}(1-r^{-2})\gg p^2
+\]
+triples. Distinct tuples give distinct $q$, since $w=\sqrt{N(q)}>0$
+and $p=(a-w)/2$. Altogether there are $\gg H^3$ quaternions.
+
+\subsection{Bounding the number of repetitions}
+We use the elementary divisor bound $\tau(k)\ll_\delta k^\delta$
+for every $\delta>0$. In a quadratic field at most $\tau(k)^2$
+integral ideals divide $(k)$, uniformly in the field. This follows
+from unique factorization of ideals, since a prime of exponent
+$j$ gives at most $(j+1)^2$ choices even in the ramified case.
+
+For fixed $n$, both $c$ and $h$ divide $n$. For each pair, the
+nonzero algebraic integer $\alpha=t+u\sqrt c$ has norm $D_0$
+of magnitude $O(H^4)$, so its principal ideal divides $(D_0)$.
+Generators of the same ideal differ by a unit. The positive values
+of $\alpha$ here are $\asymp H^2$. Their ratios greater than one
+are at least $(1+\sqrt5)/2$ by the integral trace and norm $\pm1$
+of a quadratic unit. Thus there are $O(1)$ such generators per
+ideal, and each determines $t,u$ uniquely.
+
+Now $v$ is fixed up to two choices for the sign of $B$. Given
+one $q_1$ in the fiber, $r=\bar q_1q$ centralizes $v_0$ because
+$q_1$ and $q$ give the same $v$ and have norm $w^2$. Multiplication
+in the basis shows that the centralizer is $\Q+\Q v_0$. Consequently
+\[
+ r=d+(f/(3C_0))v_0,\qquad
+ (3C_0d)^2+6(u_0^2 f)^2=(3C_0)^2 w^4,
+\]
+where $d,f$ are the integral scalar and $i$ coordinates of $r$.
+In $\Q(\sqrt{-6})$ the same ideal bound applies, with only finitely
+many units. Each pair determines $q$ since $q_1$ is invertible.
+This proves that the total multiplicity for each $n$ is
+$O_\delta(H^\delta)$ for every $\delta>0$.
+
+Choose $H$ a sufficiently small fixed multiple of $X^{1/12}$
+so that $n\le X$. The bound $\gg_\delta H^{3-\delta}$ proves
+Theorem~\ref{count} upon taking $\delta<12\eps$.
+
+\paragraph{Sharp exponent in the indicated box.}
+If $h\ll X^{1/6}$ and $u\ll X^{1/12}$, then there are
+$O(X^{1/4})$ pairs $(h,u)$. For each, \eqref{sphere} fixes
+$A^2+B^2=3(u^2+2h)^2-2u^4$, a positive integer $O(X^{1/3})$.
+Its representations number $O_\eps(X^\eps)$ by the same ideal
+bound in $\Q(i)$. This gives an upper bound $O_\eps(X^{1/4+\eps})$
+in these ranges only. It imposes no bound on large fundamental
+solutions in the finite test.
+
+\paragraph{Verification boundary.}
+The Lean files \texttt{A266004SquarePell} and
+\texttt{A266004SquareFamily} verify the lift, the explicit
+polynomial certificate and family, and the example with $n=67760$.
+The finite search proof and the counting argument are paper proofs.
+The latter is an independent argument about the distribution of
+certificates and supplies no certificate for a particular input
+that fails the test.
+\end{document}

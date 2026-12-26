@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={A local square condition on a fixed cubic},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries A local square condition on a fixed cubic\\[4pt]
+\large A single prime excludes all global squares}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For nineteen classes of targets modulo $32$ we arrange a fixed
+cubic coefficient with a square unit value over every $\Z_p$.
+A single auxiliary prime then gives a progression on which neither
+sign is ever a square over $\Z$, preserving all the local solutions.
+A quadratic substitution gives the same obstruction over $\Q$.
+The obstructions apply only to the constructed paths.
+\end{abstract}
+
+\section{Statement}
+Fix positive integers $n,M$ with
+\[
+ n\bmod8\in\{0,3,4,6,7\},\qquad n\not\equiv8\pmod{32}.
+\]
+In particular these hypotheses include $n=3,4,6,7,12,16,24$.
+We use the papers
+\href{https://github.com/skatefunktion/open-math-agents/blob/2fc6659cfc203ee127245f8daa039c5f4d6f7b24/scratch/oeis-a266004/fixed-target/A266004Gaussian.tex}{[G] An almost-prime coefficient at a prescribed target},
+\href{https://github.com/skatefunktion/open-math-agents/blob/2fc6659cfc203ee127245f8daa039c5f4d6f7b24/scratch/oeis-a266004/fixed-target/A266004Four.tex}{[F] A cubic path at a fixed integer},
+and the companion manuscript [L] \emph{When a locally square coefficient cannot be a square}.
+
+\begin{theorem}\label{main}
+There are arbitrarily large positive integers $x$ and integer
+polynomials $Y,Z,d$ of degrees $2,3,3$ respectively with
+\begin{equation}\label{eq}
+ Y^3=n+Z^2+x^4d^2.
+\end{equation}
+Here $x$ is prime except for an extra factor of two when
+$n\equiv24\pmod {32}$. The polynomial $d$ has positive leading
+coefficient and is irreducible. It has the following properties.
+\begin{enumerate}
+\item For all integers $t$ one has $d(t)\equiv1\pmod M$.
+For each prime $p$ there is $t_p\in\Z_p$ with $d(t_p)$
+a square unit.
+\item Neither $d(t)$ nor $-d(t)$ is a square for any integer $t$.
+\item Given positive integers $m,B$, infinitely many positive
+integers $t$ satisfy $Y(t),|Z(t)|,d(t)>B$ and $\Omega(d(t))\le4$
+with $d(t)$ a square unit modulo $m$ and coprime to $nx$ and
+to every prime at most $B$.
+Here $\Omega$ counts prime factors with multiplicity.
+\end{enumerate}
+For these same $x$ one can instead obtain degrees $4,6,6$,
+$\Omega(d(t))\le7$, with $d$ everywhere positive on $\RR$ and
+neither sign a square for any $t\in\Q$. Then the smooth projective
+curve $s^2=d(t)$ of genus two has points over every completion
+but no rational point.
+\end{theorem}
+
+Any integer square $d(t)=\pm s^2$ would solve the original
+problem with fourth-power base $xs$ provided the coordinates
+are nonzero. We construct paths for which this particular
+strategy fails, even with strong local information.
+We do not claim the failure of any other path or a negative
+answer for the target $n$.
+
+\section{Local units on the whole integral line}
+Use the notation of [F]. For fixed $r,F=(a,b)$ with
+$Q=a^2+b^2=r^3-n$, and $W=(v,w)$ satisfying
+$av+bw=3r^2/2$, put
+\[
+ Y=v^2+w^2-2r,\qquad U=F+(Y-r)W.
+\]
+Then $Y^3=n+U_1^2+U_2^2$.
+Work modulo any prime $p>1024$ with $p\nmid n$.
+We require $U_1$ to take a square unit value along the line.
+A polynomial of degree at most sixteen with a geometric root
+of odd multiplicity has such a value by the finite-field
+bound in [L], a direct consequence of Hasse--Weil
+\cite[Corollary 7.2.1]{poonen}. Indeed after square factors
+are removed the double cover has genus at most seven and at
+least $p+1-14\sqrt p$ points. Discarding the points at infinity
+and above all the original roots removes at most $34$ points.
+
+\begin{lemma}\label{bad}
+It suffices to avoid the following three pairs of simultaneous
+vanishings modulo $p$.
+\begin{align}
+ &a=b=0, \label{one}\\
+ &b=0,\qquad r(-r^6+20nr^3+8n^2)=0, \label{two}\\
+ &Q=0,\qquad (9n-12b^2)^2-192b^4=0. \label{three}
+\end{align}
+\end{lemma}
+\begin{proof}
+If $b\ne0$ the coordinate $v$ is free, and
+\[
+ b^2 U_1=Qv^3-3r^2av^2+(9r^4/4-3rb^2)v+ab^2 .
+\]
+For $Q\ne0$ this has odd degree. For $Q=0$ both $r$ and
+$a$ are nonzero, and the discriminant of this quadratic
+equals $r^2((9n-12b^2)^2-192b^4)/16$, nonzero by
+\eqref{three}. If $b=0$ then $a\ne0$ and $v=3r^2/(2a)$.
+The polynomial in $w$ is
+\[
+ U_1=v w^2+a+(v^2-3r)v.
+\]
+The constant term times $8a^3$ is
+$8a^4-36r^3a^2+27r^6=-r^6+20nr^3+8n^2$.
+Thus \eqref{two} ensures both coefficients are nonzero.
+In all cases the polynomial has a geometric root of odd
+multiplicity.
+\end{proof}
+
+\section{Globalizing the three exclusions}
+Apply the local construction of [F], Sections 2 and 3, taking
+the initial bound there to be $1024$. This selects arbitrarily
+large $x$ of the asserted type and a set $S$ including all
+primes up to $1024$, all prime divisors of $nxM$, and an
+auxiliary prime $\ell>1024$ ensuring irreducibility.
+At $S\setminus\{\ell\}$ the construction supplies local
+values of $r,F,W$ with $U_1/x^2$ a square unit congruent to
+one modulo $M$ locally. At two this uses $U_1/k\equiv1\pmod8$
+with $k=2^{2v_2(x)}$. We preserve at least that precision even
+if $M$ is odd. At $\ell$ the line gives a cubic irreducible
+modulo $\ell$, so the finite-field bound supplies the required
+square unit.
+
+Follow [F], Section 4, perturbing determinants and choosing $h,D$.
+At any new prime $p\mid D$ with $p\notin S$, we strengthen [G]'s
+construction as follows. In its notation take $t,L,w$ as there
+and vary the parameter $c$. Thus $L=|w|^2=h^2/(t^3-n)$ is a
+unit, $t$ is a unit, $v\equiv tw$, and
+\[
+ u\equiv -t^2w/2-(3/2)ct^2LJw\pmod p,
+ \qquad J(w_1,w_2)=(-w_2,w_1).
+\]
+These $u,v,w$ denote the Gaussian coefficients of [G], distinct
+from the line coordinates. It follows that
+$r=(|u|^2+2nv\cdot w)/h^2$ is a quadratic in $c$ modulo $p$
+with nonzero leading coefficient. All three pairs in
+Lemma~\ref{bad} require
+\begin{equation}\label{avoid}
+ H_0(r)=(r^3-n)r(-r^6+20nr^3+8n^2)=0 .
+\end{equation}
+We can therefore avoid them all by excluding at most twenty
+residues of $c$. In particular $F$ is primitive locally.
+No higher powers of the new primes are needed for this
+square-unit test.
+
+Set $S'=S\cup\{p:p\mid D\}$. As in [F], determinant-preserving
+approximation and three shears give polynomials
+$r,a,b\in\Z[A,E,T]$ preserving the conditions at $S'$ for all
+integral parameters. For a prime outside $S'$ and any fixed
+$A,E$, the reduction of $r$ is nonconstant of degree at most
+six in $T$. Indeed the leading terms in [G], in the paragraph
+on degree eight, give degree three or two in $u_2$, smaller
+degree in $u_1$, and degree at most two in $v\cdot w$. Thus
+the square of $u_2$ gives the unique top term of $h^2 r$.
+
+To avoid \eqref{one}--\eqref{three} at all remaining primes,
+observe that each pair of equations over $\C$ forces
+$(r,a,b)$ to lie in a finite set. The fibers of the map
+to $(r,a,b)$ on the determinant-$D$ variety have dimension
+at most one. Here are details extending the fiber calculation
+of [G] to arbitrary fixed values. In split coordinates $A_j,B_j$
+for the three conjugates of the Gaussian element, with
+$\lambda_j$ the three cube roots of $n$, one has
+\[
+ A_jB_j=r-\lambda_j,\qquad
+ \prod_j A_j=a+ib,\quad\prod_j B_j=a-ib,\qquad
+ \det(1,A_j,B_j)_{j=1}^3=C
+\]
+where $C$ is fixed by $D,h,n$ and the ordering of the roots.
+These coordinates determine the original element by interpolation.
+If one of the two products is nonzero, interchange the columns
+if necessary so that all $A_j$ are nonzero. Now $A_1,A_2$
+determine all other coordinates. The determinant is a nonconstant
+Laurent polynomial, since the six ratios $A_j/A_k$, $j\ne k$,
+are distinct monomials up to constants and at most one
+$r-\lambda_j$ vanishes. If both products are zero, exactly
+one index, say $1$, has $r=\lambda_1$. Then $A_1=B_1=0$ and
+$A_2,A_3$ obey the nonconstant equation
+\[
+ (r-\lambda_3)A_2/A_3-(r-\lambda_2)A_3/A_2=C .
+\]
+This proves the dimension bound in all cases.
+
+On $E\ne0$ the shear coordinates are an isomorphism of open sets
+as in [G]. Each pair therefore consists of coprime polynomials
+in $\Q(A,E)[T]$, since a common factor of positive degree
+would cut out a surface there. Clearing denominators in the three
+Bézout identities gives a common nonzero $H\in\Z[A,E]$ in
+each ideal generated by the corresponding pair in $\Z[A,E,T]$.
+Fix integral $A,E$ with $EH(A,E)\ne0$. At any prime outside
+$S'$ not dividing $H(A,E)$ the pairs are all avoided
+automatically. At each remaining prime outside $S'$ choose
+$T$ avoiding \eqref{avoid}, possible since the degree in $T$
+is at most sixty and the reduction is nonconstant. Combine
+these finitely many conditions by CRT.
+
+As in [F], $r$ is even, $g=\gcd(a,b)$ is a power of two
+dividing $3r^2/2$, and the integral solutions for $W$ form
+the line $W_0+t(-b/g,a/g)$. This parametrization exhausts the
+local solutions over each $\Z_p$ because its direction is
+primitive. Restrict $t$ to a progression with step supported on
+$S\setminus\{\ell\}$ to obtain
+\[
+ f(j)=U_1(t_0+Lj)/x^2\in\Z[j],\qquad f(j)\equiv1\pmod M.
+\]
+As in [F], take the step divisible by $x^2$ and sufficiently
+high powers at the other prescribed places to keep all the local
+square units, including the above precision at two. The step
+is invertible at all remaining primes. Thus $f$ has a square
+unit value at each prime, by Lemma~\ref{bad} outside $S$
+and the separate argument at $\ell$. Nonzero square residues
+lift at odd primes. The reduction at $\ell$ ensures that $f$
+is an irreducible cubic, primitive because no prime divides
+every value. We reverse $j$ if necessary to make the leading
+coefficient positive. Both $a,b$ are nonzero by construction
+at $\ell$, so $Y,Z=U_2$ have degrees two and three respectively.
+
+\section{A square-class test at a single prime}
+\begin{lemma}\label{test}
+Let $f\in\Z[T]$ be an irreducible cubic. There are arbitrarily
+large primes $p$ and residue classes $a\bmod p$ such that $f(a)$
+is a square unit modulo $p$, yet for every $t\in\Q\cap(a+p\Z_p)$
+neither sign of $f(t)$ is a rational square.
+\end{lemma}
+\begin{proof}
+Write $c$ for the leading coefficient and $\theta$ for a root,
+$K=\Q(\theta)$. Consider each of the two elliptic curves
+$E_\epsilon:s^2=\epsilon f(t)$ for $\epsilon=\pm1$, with the
+origin at infinity. On the rational points, the map
+\[
+ (t,s)\longmapsto [\epsilon c(t-\theta)]\in K^\times/K^{\times2}
+\]
+extended by $1$ at infinity is a homomorphism. Indeed a
+nonvertical chord or tangent $s=L(t)$ meeting at abscissas
+$t_1,t_2,t_3$ gives
+\[
+ \epsilon f(T)-L(T)^2=\epsilon c\prod_{j=1}^3 (T-t_j).
+\]
+Evaluating at $\theta$ shows that the product of the three
+displayed classes is trivial. There is no rational root of $f$
+and a vertical chord joins opposite points with the same class.
+This proves the claim by the chord and tangent law.
+
+By Mordell's theorem \cite{mordell}, each $E_\epsilon(\Q)$
+is finitely generated. The two images are therefore finite.
+Consequently all $t-\theta$ arising from either sign lie in
+finitely many square classes of $K$. Adjoin square roots of
+representatives to $K$, obtaining a number field $L$.
+For arbitrarily large primes $p$ there is an embedding
+$L\hookrightarrow\Q_p$. To see this, take an integral primitive
+element with minimal polynomial $G$. Infinitely many primes
+divide some value of $G$: if they were all in a finite set with
+product $b$, choose $G(j)=d\ne0$ and let $u$ grow. Then
+$G(j+bdu)/d$ is an integer congruent to one modulo $b$ and
+unbounded in magnitude, a contradiction. Excluding the finitely
+many primes dividing the discriminant, lift a simple root of
+$G$ to $\Z_p$. We may also require $p>1024$ and
+$p\nmid c\,\operatorname{disc}(f)$. The image of $\theta$ is
+then integral with reduction $\rho\in\F_p$.
+
+Let $\chi$ be the quadratic character, extended by zero.
+There exists $a\in\F_p$ with
+\[
+ \chi(f(a))=1,\qquad\chi(a-\rho)=-1 .
+\]
+Indeed sum $(1+\chi(f(a)))(1-\chi(a-\rho))$ over $a$.
+The cubic character sum has magnitude at most $2\sqrt p$
+by Hasse--Weil. The linear one vanishes. In the mixed term
+replace $f(a)(a-\rho)$ by $f(a)/(a-\rho)$, interpreted as the
+quotient polynomial, changing the sum by at most one.
+This is a separable quadratic whose character sum has magnitude
+one by completing the square and counting the factorizations
+of a nonzero constant as a difference of squares. Removing
+the at most three roots of $f$ from the sum costs at most six.
+The remaining sum is positive. This proves the assertion.
+For any rational $t$ in the required residue class, $t-\theta$
+is thus a nonsquare unit in $\Q_p$, whereas the construction
+of $L$ would make it a square for a rational point of either
+sign. This proves the lemma.
+\end{proof}
+
+\section{Preserving every local test}
+Choose $p,a$ by Lemma~\ref{test}. First put $d(V)=f(a+pV)$
+and make the same substitution in $Y,Z$. At $p$ all values
+are locally square units. At every other prime the substitution
+is a bijection of the local integers. No integer input gives
+a square of either sign. Irreducibility over $\Q$ is preserved
+and the polynomial has no fixed prime divisor, so is primitive.
+
+For the second construction use the same prime and put
+\[
+ d(V)=f(a+pV^2).
+\]
+Choose the representative $a$ large enough to place $[a,\infty)$
+in the positive range of $f$. At all primes $q\le1024$ or
+$q\mid c\,\operatorname{disc}(f)$ impose by CRT that $f(a)$
+be a square unit locally, using the previously proved property
+of $f$ and just precision modulo $q$ for odd $q$, modulo eight
+for two. These primes exclude $p$. At $p$ the residue is already
+a square unit. At every remaining prime $f$ has three distinct
+geometric roots, at most one of which equals $a$ modulo $q$.
+Thus $d$ has a geometric root of odd multiplicity and the
+finite-field bound supplies a square unit locally.
+
+For rational $V$ with $v_p(V)\ge0$ the lemma excludes both signs
+of a square. For $v_p(V)<0$ one has
+\[
+ v_p(a+pV^2)=1+2v_p(V)<0,\qquad
+ v_p(d(V))=3(1+2v_p(V)),
+\]
+which is odd. The last equality uses $p\nmid c$. This takes
+care of every possible denominator. Further,
+$(\theta-a)/p$ has valuation $-1$ under our embedding of $K$
+into $\Q_p$, since $f(a)$ is a unit. It is not a square in $K$.
+Adjoining its square root produces an extension of degree six
+over $\Q$, as the square root recovers $\theta$. Hence $d$ is
+irreducible. It is primitive by the local unit property.
+The smooth projective model has no rational point at infinity
+because its leading coefficient $cp^3$ has odd $p$-valuation.
+It has genus two by separability and degree six.
+
+Both substitutions preserve $d\equiv1\pmod M$ on all integral
+inputs. To obtain the last assertion of Theorem~\ref{main},
+use CRT to fix a progression giving square units modulo $m$
+and units at primes dividing $nx$ or at most $B$. Taking its
+step supported on the indicated primes preserves the absence of
+any fixed prime divisor. With positive step the composed polynomial
+remains irreducible with positive leading coefficient. Richert's
+theorem as quoted by Irving \cite[p.~1]{richert} gives infinitely
+many positive inputs with $\Omega$ at most the degree plus one.
+The magnitudes of all three polynomial coordinates grow without
+bound, and $Y,d$ are eventually positive.
+
+\paragraph{An application over quadratic fields.}
+For every such $n$ the bound nine in Proposition 1 of [L] can
+therefore be replaced by four if $x$ is chosen as in the present
+theorem. Indeed take $M=8$ and a positive cubic value $d(t)=Db^2$
+with $D$ squarefree and $b>0$. Then $D>1$, $D\equiv1\pmod8$
+and $\Omega(D)\le4$. The field $\Q(\sqrt D)$ has discriminant
+$D$ and supplies the exact solution $X=xb\sqrt D$, $Y=Y(t)$,
+$Z=|Z(t)|$ in its integer ring. Any prescribed finite list of
+primes can be made to split by the square-unit condition.
+At additional sufficiently large primes one can also prescribe
+inertia by using a nonsquare multiple of the cubic in the
+finite-field bound. Enlarging $B$ at each step gives infinitely
+many pairwise coprime discriminants. The base $X$ remains irrational.
+
+\section{An irreducible cubic retaining a genuine square}
+One can also construct irreducible cubics with a global square
+first and then apply Lemma~\ref{test} to lose it. This gives a
+two-parameter family of positive targets, without asserting
+that every prescribed $n$ occurs.
+
+Take a positive multiple $u$ of five, $k\equiv2\pmod5$ with
+$k\ge10(1+u^2)$, and put
+\[
+\begin{aligned}
+ x&=3ku+1,& r&=2k^2,\\
+ a&=(9u^2-3)k^2+6ku,& b&=2k^3+k-3ku^2-2u,\\
+ n&=8k^6-a^2-b^2,& W(t)&=(1+bx^2t,3k-ax^2t).
+\end{aligned}
+\]
+Then $0<a\le15k^2u^2\le3k^3/2$ and $0<b<2k^3$, so
+$n\ge7k^6/4$. For each fixed $u$ there are infinitely many
+such $k$ giving a prime $x$, by Dirichlet's theorem applied to
+$x=15u j+6u+1$ for $k=5j+2$. Here $\gcd(15u,6u+1)=1$.
+
+Now $a+3kb=6k^4=3r^2/2$, so the line identity applies.
+With $f(t)=U_1(t)/x^2$, one obtains
+\[
+ f(0)=1,\quad Y(0)=5k^2+1,\quad Z(0)=11k^3+4k-3ku^2-2u.
+\]
+All three original coordinates are positive at zero. Every
+nonconstant coefficient of $U_1$ is divisible by $x^2$ by
+construction, and the constant term is $x^2$. Moreover
+\[
+ f(t)\equiv1+4t+3t^2+4t^3\pmod5 .
+\]
+The five values modulo five are $1,2,3,3,1$. Thus $f$ is
+a primitive irreducible cubic with positive leading coefficient
+and a genuine integral square value. In particular it has
+a square unit value at every prime. The two substitutions in
+the previous section apply to this very same polynomial,
+yielding paths without integer or rational squares respectively,
+at the same target and with the same base multiplier $x$.
+
+\begin{thebibliography}{9}
+\bibitem{poonen}
+B. Poonen, \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}
+{Rational points on varieties}, Corollary 7.2.1.
+\bibitem{mordell}
+L. J. Mordell's theorem on finite generation over $\Q$,
+as stated in A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.783/2025/LectureSlides1.pdf}
+{MIT 18.783, Lecture 1}.
+\bibitem{richert}
+H.-E. Richert, Theorem 6 (1969), as quoted by A. J. Irving,
+\href{https://arxiv.org/abs/1410.3333}{arXiv:1410.3333}, p.~1.
+\end{thebibliography}
+\end{document}

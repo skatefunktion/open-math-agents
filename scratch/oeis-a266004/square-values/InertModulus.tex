@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\m}{\nu}
+\newcommand{\s}{\xi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries Removing the three coordinate planes\\[3pt]
+\large An auxiliary prime for a prescribed cube minus a square and a fourth power}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We fix a positive integer $n$ and count the representations
+$y^3-z^2-x^4=n$ at height $Q^2$. We first impose the congruence at
+one prime $p\equiv11\pmod{12}$ of size $Q^{18/13}$, and apply a
+divisor identity to the quotient. For almost all choices of $p$,
+the complete contribution of the three coordinate planes in the dual
+variables, including the origin, is the expected positive main term
+with a power saving. Every remaining modulus is $pq$, $q\le Q^{4/13}$,
+and every remaining dual coordinate is nonzero modulo $p$.
+The root-mean-square error is $O_{n,\eps}(Q^{-2/39+\eps})$
+after normalization, using the longer range in Theorem~\ref{long}.
+The proof uses the quadratic large sieve and bounds for the number of
+pairs in one square class. The remaining frequencies are more numerous
+than in a direct application of the divisor identity. Their total squared
+weight after normalization is $O(Q^{-1/6+\eps})$, but controlling their
+correlations is still necessary.
+\end{abstract}
+
+\section{The count and the conclusion}
+Put
+\[
+ f(z,y,x)=y^3-z^2-x^4,\qquad
+ (A,B,C)=(Q,Q^{2/3},Q^{1/2}),\qquad L=(A,B,C).
+\]
+Choose a nonnegative smooth weight $w$ supported in a sufficiently small
+neighborhood of $(1,2^{1/3},1)$, positive there. In particular we require
+$|f|<1/4$ on its support and that each coordinate be bounded away from zero.
+Write
+\[
+ R_n(Q)=\sum_{\substack{z,y,x\in\Z\\ f(z,y,x)=n}}
+             w(z/A,y/B,x/C),\qquad
+ J(u)=\int_{f=u} w\,\frac{\dd S}{|\nabla f|}.
+\]
+Here $J$ is smooth and compactly supported with $J(0)>0$.
+Let $\e(t)=\exp(2\pi i t)$, $\e_l(t)=\e(t/l)$, and for $\m\in\Z^3$ set
+\[
+ K_l(\m)=\sum_{a\bmod l}^{*}\sum_{\s\bmod l}
+       \e_l\big(a(f(\s)-n)+\m\cdot\s\big).
+\]
+The stars indicate units, and $\s$ runs over triples. We use the
+denominator-ordered singular series estimate from \cite[Theorem 1]{Pointwise},
+a previous research draft:
+\begin{equation}\label{series}
+ \sum_{l\le T}K_l(0)/l^3=\mathfrak S(n)+O_n(T^{-1/6}),\qquad
+ \mathfrak S(n)>0 .
+\end{equation}
+The new estimates below for the nonzero frequencies do not require
+\eqref{series}. Write $c_n=J(0)\mathfrak S(n)$.
+
+Fix $0<\alpha<1/4$ and put
+\[
+ S=Q^\alpha,\qquad P=Q^2/S^2,\qquad
+ \mathcal P=\{P<p\le2P:p\text{ prime},\ p\equiv11\bmod12\},
+ \qquad S_p=Q/\sqrt p .
+\]
+The prime number theorem for the fixed progression gives
+$|\mathcal P|\gg P/\log P$. The target $n$ stays fixed throughout.
+For $\omega$ a smooth nonnegative function of integral one compactly
+supported in $(1/2,1)$, extended by zero, put
+\[
+ h(t,r)=\sum_{j\ge1}\frac{\omega(tj)-\omega(|r|/(tj))}{tj},
+ \qquad c(s)=s^{-1}\sum_{j\ge1}\omega(j/s).
+\]
+Write $\m=(m_z,m_y,m_x)$ and $L\m=(A m_z,Bm_y,Cm_x)$.
+Define
+\begin{align*}
+ I_{p,q,l}(\m)&=\int_{\R^3}w(\s)
+    h(q/S_p,f(\s)-n/Q^2)\e(-L\m\cdot\s/l)\,\dd\s,\\
+ U_{p,q}(\m)&=\frac{K_{pq}(\m)}{c(S_p)(pq)^3} I_{p,q,pq}(\m).
+\end{align*}
+For fixed $0<\eta<1/2-\alpha$ let $\mathcal D_p$ consist of
+\[
+ 1\le q\le S_p,\qquad
+ 0<|m_i|\le p S_p Q^\eta/L_i\quad(i=z,y,x).
+\]
+The three upper bounds are all smaller than $p$ for large $Q$.
+For any family $E_p$ use the notation
+$\|E\|_2=(|\mathcal P|^{-1}\sum_{p\in\mathcal P}|E_p|^2)^{1/2}$.
+
+\begin{theorem}\label{main}
+For every $n>0$ as above,
+\begin{align}
+ Q^{-1/6}R_n(Q)
+ &=c_n+\sum_{(q,\m)\in\mathcal D_p}U_{p,q}(\m)+E_p,\label{result}\\
+ \|E\|_2&\ll_{n,\eps} Q^\eps(S^{-1/6}+S Q^{-1/4}),\label{error}\\
+ \sum_{q\le S_p}\ \sum_{\m\in\Z^3}|U_{p,q}(\m)|^2
+ &\ll_{n,\eps} Q^{-1/6+\eps}\qquad(p\in\mathcal P).\label{diag}
+\end{align}
+Implicit constants may depend on the fixed parameters and weights.
+For $\alpha=3/14$ the error in \eqref{error} is
+$O_{n,\eps}(Q^{-1/28+\eps})$. In particular $|E_p|\le Q^{-1/56}$
+except on a proportion $O_{n,\eps}(Q^{-1/28+\eps})$ of the primes.
+\end{theorem}
+
+The total number of retained terms for one prime is at most
+$O(Q^{23/6-2\alpha+3\eta})$, by multiplying out the three side lengths.
+Theorem~\ref{long} below extends the range to $\alpha<1/3$.
+The extra terms are a cost of forcing a large specified factor of
+the remaining moduli and removing the three planes. In particular the
+diagonal alone does not control the sum in \eqref{result}.
+
+\section{Splitting the moduli}
+For any integer $D$ and $s>2$ with $c(s)>0$, the divisor identity gives
+\[
+ \mathbf 1_{D=0}
+ =\frac{1}{c(s)s^2}\sum_{q\ge1}\sum_{a\bmod q}^{*}
+       \e_q(aD)\,h(q/s,D/s^2).
+\]
+Indeed, grouping by $k=qj$ gives
+$\sum_{q\mid k}\sum_{a\bmod q}^{*}\e_q(aD)=k\mathbf1_{k\mid D}$.
+For $D\ne0$ the two divisor sums cancel by $k\mapsto |D|/k$.
+At zero the numerator is $s\sum_k\omega(k/s)$.
+By Poisson summation $c(s)=1+O_N(s^{-N})$ for every $N>0$.
+
+Write $d=f(z,y,x)-n$. First enforce $p\mid d$ and use the identity
+with $D=d/p$ and $s=S_p$. Orthogonality at $p$ supplies the additional
+factor $p^{-1}$, so the prefactor is $1/(c(S_p)Q^2)$.
+On the scaled support $|d|/Q^2<1/3$, so $h(q/S_p,d/Q^2)=0$
+for $q\ge S_p$. In particular $q<p$. For each unit $a\bmod q$
+the combined phases have numerators $a+bq$ modulo $pq$ as $b$
+runs modulo $p$. Exactly one is divisible by $p$, giving the
+reduced fraction with denominator $q$. As $a$ varies, the
+other fractions run once over all unit numerators modulo $pq$.
+This expansion holds for every $d$ since the sum over $b$ is
+zero for $p\nmid d$. Poisson summation in the three variables,
+using $ABC/Q^2=Q^{1/6}$, proves the exact identity
+\begin{equation}\label{poisson}
+ Q^{-1/6}R_n(Q)
+ =\frac{1}{c(S_p)}
+ \sum_{q\le S_p}\ \sum_{l\in\{q,pq\}}
+ l^{-3}\sum_{\m\in\Z^3} K_l(\m) I_{p,q,l}(\m).
+\end{equation}
+
+\subsection{Smooth bounds}
+For $0<t\le1$ we have
+\[
+ h(t,r)=t^{-1}\rho(r/t)+e_0(t),\qquad
+ \rho(v)=\int_0^\infty\omega(u)\frac{\dd u}{u}
+       -\sum_{j\ge1}\frac{\omega(|v|/j)}{j}.
+\]
+Here $e_0(t)$ and its first derivative are $O_N(t^N)$ for every
+$N>0$ by Poisson summation on $\omega(u)/u$ extended by zero.
+The even function $\rho$ is Schwartz. For $v>0$ apply Poisson
+summation at spacing $1/v$ to $u\mapsto\omega(1/u)/u$ on $u>0$
+extended by zero, which is smooth and compactly supported.
+Differentiating the resulting rapidly convergent Fourier series
+gives the same decay for each derivative. Near zero $\rho$ is
+constant. Its integral is one. Indeed for $\omega_e(u)=\omega(|u|)$
+Fourier transformation away from zero gives
+\[
+ \widehat\rho(\xi)=-\sum_{j\ge1}\widehat{\omega_e}(j\xi)
+       =1-|\xi|^{-1}\sum_{k\ge1}\omega(k/|\xi|).
+\]
+The first equality follows by testing against smooth functions
+supported away from zero, and the second by Poisson summation and
+$\int \omega_e=2$. The last sum is empty for small $|\xi|$.
+
+Put $G_t(\s)=w(\s)h(t,f(\s)-n/Q^2)$. The support condition allows
+any coordinate to be replaced by $f$ in a change of variables. Thus
+\begin{equation}\label{Gbound}
+ \int |G_t|^2\ll t^{-1},\qquad
+ \int|\partial^\gamma G_t|\ll_\gamma t^{-|\gamma|},\qquad
+ |I_{p,q,l}(\m)|\ll_N (1+t|L\m|/l)^{-N}
+\end{equation}
+at $t=q/S_p$, the last bound by integration by parts.
+Also $J_t=\int G_t$ and its first derivative in $t$ are bounded,
+since
+\[
+ J_t=\int_\R \rho(v)J(n/Q^2+tv)\,\dd v+ e_0(t)\int w.
+\]
+It tends to $J(n/Q^2)$ at zero. The same change of variables
+shows that integrating $G_t$ in just one of $z,x$ gives a function
+of the other two scaled variables bounded together with its first
+$t$-derivative, uniformly on their support.
+
+\subsection{The short moduli and the truncation}
+For $l=q$ the last estimate of \eqref{Gbound} with $C/S\gg Q^{1/6}$
+makes every nonzero-frequency contribution negligible in total, by
+taking $N$ sufficiently large. For $l=pq$ the same argument disposes
+of any index above one of the three upper bounds defining
+$\mathcal D_p$. In both applications $|K_l|\le l^4$ suffices.
+For $l=q$ the zero vector gives
+\[
+ \frac{1}{c(S_p)}\sum_{q\le S_p}
+              \frac{K_q(0)}{q^3}J_{q/S_p}
+ =c_n+O_n(S^{-1/6}).
+\]
+This follows from \eqref{series} by partial summation since
+$J_t=0$ for $t\ge1$, $J_t'$ is bounded, and
+$J(n/Q^2)=J(0)+O_n(Q^{-2})$.
+
+\section{The complete sums and the squared weights}
+Write $c_l(d)=\sum_{a\bmod l}^{*}\e_l(ad)$ for the Ramanujan sum,
+distinguished by its subscript from $c(s)$.
+For $q\ge1$,
+\begin{equation}\label{qmean}
+ \max_\m|K_q(\m)|\ll_{n,\eps}q^{3+\eps},\qquad
+ \sum_{\m\bmod q}|K_q(\m)|^2\ll_{n,\eps}q^{7+\eps}.
+\end{equation}
+In fact the number of triples $\s\bmod d$ with $f(\s)=n\bmod d$
+is $O_{n,\eps}(d^{2+\eps})$. For $p\nmid6n$ there are at most
+$2p^2$ solutions modulo $p$, all nonsingular, giving at most
+$2p^{2h}$ modulo $p^h$. For $p\mid6n$, when $h>v_p(n)$ at least
+one coordinate has bounded valuation and the corresponding partial
+derivative has valuation at most a constant $e=e(n,p)$.
+For any fixed other two coordinates there are $O_{n,p}(1)$ such roots:
+two roots for this coordinate in the same class modulo $p^{e+1}$
+agree modulo $p^{h-e}$ by Taylor expansion. The smaller exponents
+are absorbed in the constant. This proves the claim by CRT.
+Using $|c_q(d)|\le(q,d)$ and summing the divisors of $q$ gives
+\[
+ \sum_{\s\bmod q}|c_q(f(\s)-n)|^j\ll_{n,\eps} q^{2+j+\eps}
+ \qquad (j=1,2).
+\]
+The triangle inequality and Parseval give \eqref{qmean}.
+
+At the selected prime $p$ we use
+\begin{equation}\label{pbound}
+ |K_p(\m)|\ll p^2,\qquad K_p(\m)=0\text{ if }p\mid m_y .
+\end{equation}
+The second assertion follows since cubing permutes the residues.
+For the first one we recall the short finite-field argument from
+\cite{Fixed}. Partition the three coordinates by which are nonzero
+and use the torus in those coordinates and $a$. The phase
+$a(f-n)+\m\cdot\s$ has full-dimensional Newton polytope at infinity
+because $p\nmid6n$. On a face missing the origin, choose a linear
+functional attaining its maximum one on that face. If a base
+variable occurs in a single monomial there, its derivative never
+vanishes on the torus. Otherwise each occurring base variable $s_i$
+gives both $s_i$ and $a s_i^{d_i}$, forcing the value $1-d_i$
+on $a$. Since the degrees are distinct, this leaves at most one such
+variable, and then the $a$-derivative is nonzero. The face with
+only $-na$ is immediate. The nondegenerate torus estimate of
+Denef and Loeser \cite[Theorem 1.3 and (1.4)]{DL} with the trace
+formula bounds the sum in dimension $d$ by $O(p^{d/2})$, proving
+\eqref{pbound}.
+
+Chinese remaindering factors $K_{pq}(\m)$ as
+$K_p(\bar q\m)K_q(\bar p\m)$ with inverses taken modulo the
+other factor. For any fixed triple $b\bmod q$, Parseval gives
+\[
+ \sum_{\m\equiv b\bmod q}|I_{p,q,pq}(\m)|^2
+   =\frac{p^3}{ABC}\int_{\R^3}|G_{q/S_p}|^2 .
+\]
+Indeed the Fourier samples have spacings $L_i/p$ in each coordinate
+after fixing the residue class. The dual periods $p/L_i$ exceed
+the widths of the support, so the periodized function has no
+overlaps. The initial frequency shift only multiplies the function
+by a phase of modulus one.
+Combining \eqref{qmean}, \eqref{pbound} and \eqref{Gbound} yields
+\[
+ \sum_{\m\in\Z^3}|U_{p,q}(\m)|^2
+ \ll_{n,\eps}\frac{p^4 q^{7+\eps}}{(pq)^6}
+       \frac{p^3 S_p}{ABC q}
+ \ll_{n,\eps}\frac{pS_p q^\eps}{ABC}.
+\]
+Sum over $q\le S_p$ and use $p S_p^2=Q^2$ to prove \eqref{diag}.
+
+\section{Deleting the coordinate planes}
+By \eqref{pbound} the plane $m_y=0$ vanishes exactly.
+Consider either of the other two planes, omitting the coordinate of
+degree $j=2$ or $4$. Denote the active variables by $y,v$ and put
+\[
+ (j,k,V)=(2,4,C)\quad\text{or}\quad (4,2,A),\qquad
+ D=y^3-v^k-n>0,\qquad H=BV .
+\]
+On the projected support $D\asymp Q^2$. Write
+\[
+ F_{q,j}(D)=q^{-1}\sum_{u\bmod q}c_q(D-u^j).
+\]
+These functions are multiplicative in $q$, and
+$F_{p,2}(D)=F_{p,4}(D)=(D/p)$, the Legendre symbol. Indeed at
+$p\equiv3\bmod4$ fourth powers have the same multiplicities as
+squares, and the normalized sum counts roots minus one.
+
+Let $Z_{p,q,j}$ denote the sum of $U_{p,q}$ over the entire plane
+of the omitted variable. Write $g_{j,t}$ for the integral of $G_t$
+in that variable. Then
+\begin{equation}\label{plane}
+ c(S_p)Z_{p,q,j}=
+ \frac1H\sum_{y,v\in\Z}g_{j,q/S_p}(y/B,v/V)
+       F_{q,j}(D)\left(\frac Dp\right).
+\end{equation}
+To verify this directly, sum out the omitted residue in $K_{pq}$.
+This contributes $pq\,F_{q,j}(D)(D/p)$ at each active residue pair.
+Inverting Poisson summation in the other two variables gives
+\eqref{plane}. The signed cancellation we require is in this
+two-variable character sum.
+
+\begin{lemma}\label{character}
+Uniformly in the fixed data, put $\sigma_2=1,\ \sigma_4=3/2$.
+For each of the two planes,
+\[
+ \left\|\sum_{q\le S_p}|Z_{p,q,j}|\right\|_2
+ \ll_{n,\eps} Q^\eps\,S^{(1+\sigma_j)/2}
+      \left(V^{-1/2}+\frac{S}{\sqrt{BV}}\right).
+\]
+\end{lemma}
+\begin{proof}
+We give the arithmetic estimates first. The Ramanujan sum formula
+yields
+\[
+ F_{q,j}(D)=\sum_{d\mid q}\mu(q/d)
+               \#\{u\bmod d:u^j\equiv D\bmod d\}.
+\]
+The number of roots modulo $d$ is $O_\eps(d^\eps(d,D)^{1-1/j})$.
+For a prime power dividing $D$ this follows from the required valuation
+of $u$. Otherwise at a prime power $l^h$ with $l^b\parallel D$, $b<h$,
+one needs $j\mid b$, and the bounded number of unit roots at level
+$h-b$ gives at most $O_j(l^{b-b/j})$ lifts, including at two.
+Consequently for $1\le D\ll Q^2$,
+\begin{equation}\label{F}
+ \sum_{q\le S}|F_{q,j}(D)|^2\ll_\eps Q^\eps S^{\sigma_j}.
+\end{equation}
+Indeed the sum of $(q,D)^{2-2/j}$ is bounded by
+$S\sum_{d\mid D,\ d\le S}d^{1-2/j}$.
+
+Let $r(D)$ be the number of positive integer pairs in a fixed
+rectangular neighborhood of the projected support giving $D$,
+with sides $O(B)$ and $O(V)$. Take this rectangle small enough
+that $D\asymp Q^2$. Two bounds will be used:
+\begin{equation}\label{energy}
+ \sum_D r(D)^2\ll_\eps H Q^\eps,\qquad
+ \max_{b\ge1}\sum_{a\ge1} r(a^2 b)\ll_\eps B Q^\eps
+ \quad (b\text{ squarefree}).
+\end{equation}
+For the first, when $V=C$ choose any two distinct $v$'s first.
+For a nonzero integer $d=O(Q^2)$ the number of positive solutions
+to $u^l-u'^l=d$ is $O_\eps(Q^\eps)$ for $l=2,3$ since
+$u-u'\mid d$ and the difference for a fixed increment is monotone.
+This gives $O_\eps(C^2 Q^\eps)$ off the diagonal, which suffices.
+When $V=A$ choose the two distinct $y$'s first and argue similarly.
+
+For the second bound, for each fixed $y$ we count
+\[
+ (v^{k/2})^2+b a^2=y^3-n.
+\]
+Each solution supplies an algebraic integer of norm $y^3-n$ in
+$\Q(\sqrt{-b})$. The number of ideals of any given positive norm
+$m$ in an imaginary quadratic field is at most the divisor function
+of $m$, by splitting each rational prime. Each principal ideal has at
+most six generators and the map from the positive solutions to the
+algebraic integers is injective. This proves the bound uniformly in $b$.
+
+We now apply Heath-Brown's quadratic large sieve in the form
+\cite[Theorem 2.4]{SY}. For coefficients supported on squarefree
+$b\le T$ it gives
+\begin{equation}\label{HB}
+ \sum_{p\in\mathcal P}\left|\sum_{b\le T}^{*}
+          u_b\left(\frac bp\right)\right|^2
+ \ll_\eps(PT)^\eps(P+T)\sum_{b\le T}^{*}|u_b|^2 .
+\end{equation}
+Here the stars on $b$ denote squarefree integers. If necessary
+split off the factor two on even $b$, since the symbol of two has
+modulus one for odd primes.
+
+First replace the function $g_{j,q/S_p}$ in \eqref{plane} by a
+fixed bounded function $g$ on the same rectangle, independent of
+$p$. For each $q$ write the unnormalized sum as
+\[
+ T_{p,q}(g)=\sum_D R_g(D)F_{q,j}(D)\left(\frac Dp\right),\qquad
+ R_g(D)=\sum_{y^3-v^k-n=D} g(y/B,v/V).
+\]
+The definition uses only the chosen positive pairs. Decompose
+$D=a^2 b$ uniquely with $b$ squarefree, and split $a$ into dyadic
+blocks $U\le a<2U$. As $p>Q^{4/3}$ and $a=O(Q)$, the square
+$a^2$ disappears from the symbol. On a block put
+\[
+ u_b=\sum_{U\le a<2U}R_g(a^2b)F_{q,j}(a^2b),\qquad T\ll Q^2/U^2 .
+\]
+Assuming $|g|\le1$, two applications of Cauchy--Schwarz give
+\begin{align*}
+ \sum_b^*|u_b|^2
+ &\ll_\eps B Q^\eps\sum_D r(D)|F_{q,j}(D)|^2,\\
+ \sum_b^*|u_b|^2
+ &\ll U\sum_D r(D)^2|F_{q,j}(D)|^2 .
+\end{align*}
+The first bound counts the underlying pairs of a given square class
+using \eqref{energy}. The second counts at most $U$ possible values
+of $a$ before using $|R_g|\le r$.
+Use the first for the $P$ term and the second for the $T$ term
+in \eqref{HB}. Summing in $q$ with \eqref{F}, applying
+\eqref{energy} and absorbing dyadic logarithms proves
+\begin{equation}\label{combined}
+ \sum_{q\le S}\sum_{p\in\mathcal P}|T_{p,q}(g)|^2
+ \ll_{n,\eps} Q^\eps S^{\sigma_j}(P B+Q^2)H .
+\end{equation}
+
+The same estimate applies to $g=g_{j,q/S_p}$ with $q\le S_p$.
+Indeed write this weight as its value at zero plus the integral of
+its $t$-derivative from zero to $q/S_p$. Bound the square by twice
+the square of the initial sum plus twice the integral from zero to
+one of the squared sums with differentiated weight. All these fixed
+weights are uniformly bounded by the smooth bounds above. This justifies
+using \eqref{combined} despite the prime dependence. Finally
+Cauchy--Schwarz in $q$ gives a factor at most $S$ in the second moment.
+Divide by $|\mathcal P|H^2$ using \eqref{plane} and $c(S_p)\asymp1$.
+Since $Q^2/P=S^2$, this proves Lemma~\ref{character}.
+\end{proof}
+
+For $j=2$ the bound is
+$O_{n,\eps}(Q^\eps(S Q^{-1/4}+S^2Q^{-7/12}))$.
+For $j=4$ it is
+$O_{n,\eps}(Q^\eps(S^{5/4} Q^{-1/2}+S^{9/4}Q^{-5/6}))$.
+Both are $O_{n,\eps}(Q^\eps S Q^{-1/4})$.
+The two planes intersect on the $m_y$-axis. Its absolute contribution
+for each prime is, using \eqref{Gbound}, \eqref{qmean} and \eqref{pbound},
+\[
+ \ll_{n,\eps}\sum_{q\le S_p}
+   \frac{p^2 q^{3+\eps}}{(pq)^3}\frac{pS_p}{B}
+ \ll_{n,\eps} Q^\eps S^2/B .
+\]
+This is absorbed by the same error. Inclusion-exclusion of the two planes
+and \eqref{poisson} prove \eqref{result}--\eqref{error}.
+
+\section{A longer range using cancellation between the short moduli}
+
+We can lower the size of the selected prime by summing the signed
+contributions on the plane $m_z=0$ before taking absolute values.
+The additional input is a second moment in the cube variable.
+
+\begin{theorem}\label{long}
+For $0<\alpha<1/3$ and $0<\eta<1/2-\alpha$, equations
+\eqref{result} and \eqref{diag} hold with
+\begin{equation}\label{longerr}
+ \|E\|_2\ll_{n,\eps} Q^\eps
+ \left(S^{-1/6}+\frac{S^2}{Q^{2/3}}\right).
+\end{equation}
+In particular $S=Q^{4/13}$ gives $P=Q^{18/13}$ and
+$\|E\|_2\ll_{n,\eps} Q^{-2/39+\eps}$.
+\end{theorem}
+
+All preceding arguments through Lemma~\ref{character}
+apply in this range, with $p>Q^{4/3}$ and $C/S>Q^{1/6}$.
+The estimate from that lemma for $j=4$ remains sufficient.
+For $j=2$ we work directly in \eqref{plane}. Write
+$D=y^3-x^4-n$ and $H=BC$ in this section.
+
+\begin{lemma}\label{ymean}
+For $x\asymp C$ a positive integer, let $h_q(u)$ be arbitrary
+smooth functions supported in the fixed interval for $y/B$ with
+all fixed derivatives bounded uniformly in $q,x$. Then
+\[
+ \sum_{y\in\Z}\left|\sum_{q\le S}
+  h_q(y/B) F_{q,2}(y^3-x^4-n)\right|^2
+     \ll_{n,\eps} B S Q^\eps .
+\]
+\end{lemma}
+\begin{proof}
+Set $T=x^4+n$. Expand the square. For a pair $q,r$ the periodic
+part has period $l=[q,r]\le S^2$. By Poisson summation in $y$,
+its contribution equals
+\[
+ B\int h_q(u)\overline{h_r(u)}\,\dd u\,
+ \frac{1}{l}\sum_{y\bmod l} F_{q,2}(y^3-T) F_{r,2}(y^3-T)
+     +O_N(Q^{-N}).
+\]
+Indeed $B/l$ exceeds a fixed power of $Q$, the weights have
+uniformly bounded derivatives, and the periodic factors grow at
+most polynomially. The absolute value of the periodic mean is
+multiplicative in the pair $(q,r)$ by CRT.
+
+Let $E_{a,b}$ denote the absolute value of the local mean at
+an odd prime $\lambda\nmid 3T$ with exponents $a\ge b\ge0$.
+At $(1,0)$ this is at most $2/\sqrt{\lambda}$ by the quadratic
+character Weil bound for the squarefree cubic $y^3-T$. At
+$(1,1)$ it is at most one. For $a\ge2$, the root-count
+difference $F_{\lambda^a,2}(D)$ vanishes unless
+$\lambda^{a-1}\mid D$. Indeed below that valuation, either the
+valuation is odd, or the roots of the resulting unit square
+congruence lift with unchanged multiplicity. Thus
+\[
+ E_{a,b}\ll\lambda^{(a+b)/2-(a-1)} \qquad(a\ge2),
+\]
+since $y^3\equiv T$ has at most three roots at that level
+and $|F_{\lambda^a,2}|\ll\lambda^{a/2}$.
+The same estimates with $a,b$ exchanged hold by symmetry.
+
+For the primes dividing $6T$, the bound
+$E_{a,b}\ll\lambda^{(a+b)/2}$ suffices.
+With $\beta=1/2+\eps$, the resulting Euler product gives
+\[
+ \sum_{q,r\le S}\left|
+ \frac{1}{[q,r]}\sum_{y\bmod [q,r]} F_{q,2}(y^3-T) F_{r,2}(y^3-T)
+ \right|
+ \ll_\eps S^{2\beta}
+ \prod_{\lambda\nmid 6T}(1+O_\eps(\lambda^{-1-\eps}))
+ \prod_{\lambda\mid 6T} O_\eps(1).
+\]
+Here each local factor is bounded by summing
+$\lambda^{-\beta(a+b)}E_{a,b}$ over both exponents.
+The last product is $O_{\eps,\delta}(Q^\delta)$ for any $\delta>0$
+since $0<T\ll Q^2$, by separating the finitely many small primes.
+Decreasing $\eps,\delta$ gives the asserted result.
+\end{proof}
+
+To apply this lemma, set $\lambda_p=\sqrt{p/P}$ so that
+$q/S_p=\lambda_p q/S$. Extend $g_{2,t}$ by zero for $t>1$,
+as the original integral already vanishes there.
+For fixed $1\le\lambda\le\sqrt{2}$ put
+\[
+ H_\lambda(y,x)=\sum_{q\le S}
+ g_{2,\lambda q/S}(y/B,x/C)F_{q,2}(D),\qquad
+ A_\lambda(D)=\sum_{y^3-x^4-n=D} H_\lambda(y,x).
+\]
+By the same change of coordinate to $f$ used for \eqref{Gbound},
+the weights and their first $\lambda$-derivatives have uniformly
+bounded derivatives of every fixed order in the scaled $y$ variable:
+after integration in $z$ those derivatives fall only on the
+smooth weight and the Jacobian. Thus Lemma~\ref{ymean} applies
+to both. We obtain
+\begin{align}
+ \sum_{y,x}|H_\lambda(y,x)|^2&\ll_{n,\eps} S H Q^\eps,\label{hfirst}\\
+ \sum_D |A_\lambda(D)|^2 &\ll_{n,\eps}
+         (SH+S^2 C^2)Q^\eps .\label{hsecond}
+\end{align}
+For the second bound expand the square. The diagonal is
+\eqref{hfirst}. There are $O_\eps(C^2Q^\eps)$ pairs off the
+diagonal by the divisor argument in \eqref{energy}. Each individual
+$H_\lambda$ is $O_\eps(SQ^\eps)$ by \eqref{F} and Cauchy--Schwarz.
+The same bounds hold for the differentiated functions.
+
+Use \eqref{HB} on the dyadic blocks $D=a^2 b$, $U\le a<2U$,
+with $u_b=\sum_{U\le a<2U} A_\lambda(a^2 b)$.
+The two bounds for $\sum_b^*|u_b|^2$ are now
+\[
+ \ll_{n,\eps} BSH Q^\eps,\qquad
+ \ll_{n,\eps} U(SH+S^2 C^2)Q^\eps .
+\]
+The first follows by applying Cauchy--Schwarz to the underlying
+pairs within one square class and using \eqref{energy} and
+\eqref{hfirst}. The second follows by \eqref{hsecond}.
+As before, use them for the $P$ and $T$ terms in the large sieve,
+respectively. Integrating the differentiated estimate in $\lambda$
+justifies substituting $\lambda_p$ in the resulting sums.
+By \eqref{plane} this proves
+\[
+ \left\|\sum_{q\le S_p}Z_{p,q,2}\right\|_2^2
+ \ll_{n,\eps} Q^\eps
+    \frac{P BSH+Q^2(SH+S^2 C^2)}{P H^2}
+ = Q^\eps O_{n,\eps}\left(\frac{S}{C}
+                   +\frac{S^3}{BC}+\frac{S^4}{B^2}\right).
+\]
+With $S<Q^{1/3}$, the first two terms are at most $S^{-1/3}$.
+The $j=4$ estimate in Lemma~\ref{character} is
+$O_{n,\eps}(Q^\eps S^{-1/6})$ in this range, and the intersection
+of the two planes costs $O_{n,\eps}(Q^\eps S^2/B)$ as before.
+This proves Theorem~\ref{long}.
+
+\section{What remains at the prescribed target}
+Consider
+\[
+ \mathcal C_n(Q)=
+ \frac{1}{|\mathcal P|}
+ \sum_{p\in\mathcal P}
+ \sum_{\substack{i,j\in\mathcal D_p\\i\ne j}}
+          \operatorname{Re}(U_{p,i}\overline{U_{p,j}}),
+ \qquad U_{p,(q,\m)}=U_{p,q}(\m).
+\]
+If along an unbounded sequence $\limsup\mathcal C_n(Q)<c_n^2$,
+then $R_n(Q)\gg_n Q^{1/6}$ there. Indeed \eqref{diag} and
+\eqref{error} bound the root-mean-square of the nonconstant
+part in \eqref{result} strictly below $c_n$. Conversely if there
+are only finitely many positive representations, then $R_n(Q)=0$
+for all large $Q$ and $\mathcal C_n(Q)\to c_n^2$.
+We have no bound of the required strength on these correlations.
+The averaging over auxiliary primes in this paper does not average
+over the target $n$.
+
+\begin{thebibliography}{9}
+\bibitem{DL} J. Denef and F. Loeser,
+\href{https://webusers.imj-prg.fr/~francois.loeser/inv91.pdf}
+{Weights of exponential sums, intersection cohomology, and Newton polyhedra},
+Invent. Math. 106 (1991), 275--294.
+\bibitem{SY} K. Soundararajan and M. P. Young,
+\href{https://ems.press/content/serial-article-files/31734?nt=1}{The second moment of quadratic twists of modular $L$-functions},
+Theorem 2.4, quoting D. R. Heath-Brown's quadratic large sieve.
+\bibitem{Pointwise} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Pointwise.tex}
+{The singular series at a fixed integer}, research draft.
+\bibitem{Fixed} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/2fc6659cfc203ee127245f8daa039c5f4d6f7b24/scratch/oeis-a266004/fixed-target/FixedDelta.tex}
+{A correlation at one prescribed integer}, research draft.
+\end{thebibliography}
+\end{document}

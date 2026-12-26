@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Prime squares in every progression},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Prime squares in every progression\\[3pt]
+\large A bounded test for a prescribed positive integer}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a specified $n$ we seek $y^3=x^4d^2+z^2+n$ with $d$ the
+square of a prime and $x$ fixed. A finite test succeeds on
+$\gg X^{3/4}$ distinct inputs in every fixed progression between
+$X$ and $2X$. Taking $x=1$ gives positive pairwise coprime
+coordinates with a prime fourth-power base. We also give a
+shorter interval version. This test alone misses infinitely
+many positive integers.
+\end{abstract}
+
+\section{Fixing the input}
+Given $n,x>0$, try primes $p$ and positive odd integers $b$ in
+\begin{equation}\label{size}
+ n/2\le (xp)^4\le16n,\qquad b^{16}\le n .
+\end{equation}
+Test whether
+\[
+ \frac{n+(xp)^4-b^3}{3b^2}=u^2
+\]
+for some positive integer $u$ coprime to $b$. Put
+\[
+ y=4u^2+b,\quad z=8u^3+3bu,\quad d=p^2,
+\]
+and also require $p\nmid nyz$. This is the test implemented by
+\texttt{prime\_square.py}. Its correctness in the positive case
+follows from
+\begin{equation}\label{id}
+ (4u^2+b)^3-(8u^3+3bu)^2=b^3+3(bu)^2=n+x^4(p^2)^2 .
+\end{equation}
+Moreover $z=3uy-4u^3$ and $\gcd(y,4u)=1$, so $\gcd(y,z)=1$.
+The polynomial identity, its application to a prescribed $n$, and
+the coprimality conclusion are checked in
+\texttt{A266004PrimeSquare.lean}.
+At $n=104156309$ and $x=1$ one obtains $p=101$, $b=3$, $u=2777$:
+\[
+ 30846919^3=101^4+171323796457^2+104156309.
+\]
+
+\begin{theorem}\label{main}
+Fix $m,x\ge1$, $a\in\Z$, $\gcd(x,21)=1$ and $0<\eps\le1/4$.
+Uniformly for $X^{3/4+\eps}\le H\le X$ and sufficiently large $X$,
+at least
+\[
+ \gg_{m,x,\eps} H X^{-1/4}
+\]
+distinct integers $n\in[X,X+H]$ congruent to $a\bmod m$ pass
+the test. In particular at $x=1$ the three coordinates $p,y,z$
+are pairwise coprime. The theorem concerns distinct inputs,
+not multiple solutions for one input.
+\end{theorem}
+
+\section{Choice of residue classes}
+Enlarge $m$ to $\operatorname{lcm}(m,42)$, keeping the same
+representative $a$. We claim that there are fixed classes
+$b_0,u_0,p_0$ modulo this new $m$ such that
+\begin{equation}\label{crt}
+ b_0^3+3b_0^2u_0^2-(xp_0)^4\equiv a\bmod m,\quad
+ \gcd(p_0,m)=\gcd(b_0,u_0,m)=1,\quad b_0\text{ odd}.
+\end{equation}
+We need only choose them at each prime $\ell\mid m$. At two
+take $p_0=b_0=1$ modulo two and adjust $u_0$ by parity. At three
+take $p_0=u_0=1$ and $b_0\equiv a+1$ modulo three. The derivatives
+in $b_0$ at two and $p_0$ at three are units, so lifting works.
+
+At $\ell\ge5$ write $N=a+(xp_0)^4$. We need
+$N=b^3+3v^2$ with $b\ne0$, and take $u_0=v/b$. The attainable
+sets for $\ell=5,7$ by direct enumeration are the entire field and
+the field minus $3$, respectively. At seven $p_0=1,2$ give
+different fourth powers after multiplication by $x$, so one works.
+At every other $\ell\ge5$ take $p_0=1$. If $N=0$, take
+$b=-3,v=3$. If $\ell\ge11$ and $N\ne0$, the smooth projective
+cubic $3v^2=N-b^3$ has at least $\ell+1-2\sqrt\ell>3$ points
+by Hasse's bound \cite{hasse}. At most three are at infinity
+or have $b=0$. At each solution with $b\ne0$, the derivatives
+$3b(b+2u_0^2)$ and $6b^2u_0$ cannot both vanish.
+Lift and combine by the Chinese remainder theorem.
+
+\section{Counting witnesses and collisions}
+Let $\delta=\eps/4$ and $B=X^\delta$. Consider
+\[
+ X^{1/4}\le xp\le 2X^{1/4},\qquad 1\le b\le B,\qquad
+ p\equiv p_0,\quad b\equiv b_0\bmod m .
+\]
+There are $\gg_{m,x}X^{1/4}/\log X$ choices of the prime by
+the prime number theorem for fixed progressions \cite{pnt}.
+For each pair take $u\equiv u_0\bmod m$ in the interval
+\[
+ \frac{\sqrt{X+(xp)^4-b^3}}{\sqrt3\,b}
+ \ \le u\le\
+ \frac{\sqrt{X+H+(xp)^4-b^3}}{\sqrt3\,b}.
+\]
+This gives the required interval for $n$ and implies \eqref{size}.
+Its length $J$ is comparable to $H/(b\sqrt X)$ uniformly.
+
+For primes dividing both $b$ and $m$, \eqref{crt} ensures they do
+not divide $u$. Inclusion-exclusion over the other prime factors
+of $b$ gives at least
+\[
+ \frac{J}{m}\frac{\varphi(b)}b-O(\tau(b))
+\]
+values coprime to $b$, where $\tau$ is the divisor function.
+Since $p>b$ for large $X$, the condition $p\mid nyz$ removes
+at most $O(J/p+1)$ values. Indeed, the three polynomials
+$b^2(b+3u^2),\,4u^2+b,\,u(8u^2+3b)$ give at most seven roots
+in total modulo $p$.
+The main term dominates these errors uniformly by
+$\varphi(b)/b\ge1/\tau(b)$, the divisor bound, and
+$J\gg X^{1/4+\eps-\delta}$.
+
+For clarity, the harmonic sum that cancels the prime-counting
+logarithm satisfies
+\[
+ \sum_{\substack{b\le B\\b\equiv b_0\bmod m}}
+             \frac{\varphi(b)}{b^2}\gg_m\log B.
+\]
+In fact the sum of $\varphi(b)/b$ in this progression up to $Y$
+is $cY+O_m(\log(2Y))$. Expand $\varphi(b)/b=\sum_{d\mid b}\mu(d)/d$
+and count multiples of $d$ in the progression. The constant is
+\[
+ c=\frac1m \prod_{\ell\mid (b_0,m)}(1-1/\ell)
+             \prod_{\ell\nmid m}(1-1/\ell^2)>0,
+\]
+with both products over primes. Partial summation proves the claim.
+Thus the number of triples is $\gg_{m,x,\eps} H X^{-1/4}$.
+
+The offsets $b^3-(xp)^4$ are distinct for distinct pairs $(b,p)$.
+A change of $p$ changes the fourth power by $\gg_x X^{3/4}$,
+more than the range of $b^3$. For two different pairs, equality
+of the resulting targets implies
+\[
+ 3(bu-b'u')(bu+b'u')=
+ (b')^3-(xp')^4-b^3+(xp)^4\ne0 .
+\]
+There are $O_\eta(X^\eta)$ choices of $(u,u')$ for any $\eta>0$
+by factoring the right side. With the same pair $u$ is unique.
+All collisions therefore cost $O_\eta(X^{1/2+2\delta+\eta})$,
+which is $o(H X^{-1/4})$ for $\eta=\eps/4$.
+This proves Theorem~\ref{main}.
+
+\paragraph{The gap to universality.}
+Even without primality or coprimality, for $n\in[X,2X]$
+there are $O_x(X^{1/4})$ choices for $p$ in \eqref{size} and
+$O(\sqrt X/b)$ for $u$ at each $b$. Thus the full test reaches at
+most $O_x(X^{3/4}\log X)$ inputs in this interval. With primality
+the logarithm disappears. The dyadic lower bound has the right
+order within this test, which has density zero. A missed input
+need not fail the original equation.
+
+\begin{thebibliography}{9}
+\bibitem{hasse} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf}
+{MIT 18.783, Lecture 8}, Hasse's bound.
+\bibitem{pnt} Z. Rudnick,
+\href{https://www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed\%20progressions.pdf}
+{Primes in arithmetic progressions with fixed modulus}, lecture notes.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\m}{\nu}
+\newcommand{\s}{\xi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries A prime square for almost every input\\[3pt]
+\large A fourth-power base with a prime in a prescribed progression}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any fixed positive $x$, almost every positive integer $n$
+has $y^3=x^4d^2+z^2+n$ with $d=p^2$ the square of a prime in
+any fixed reduced residue class. We use logarithmic major arcs
+and a mean square estimate on the complement. This does not
+rule out a single prescribed exception. The argument is a research
+draft and has not been formalized in Lean.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Fix positive integers $x,m$ and a residue $r$ coprime to $m$.
+For every $K>0$, except for $O_{x,m,K}(N/(\log N)^K)$ integers
+$n\in[N,2N]$, there is a solution
+\[
+ y^3=z^2+(xp)^4+n,\qquad p\equiv r\bmod m,\qquad
+ p\ \mathrm{prime},\qquad p\nmid nyz
+\]
+with $y,z,xp$ in $(B/2,2B),(A/2,2A),(C/2,2C)$ respectively,
+where $A=N^{1/2}, B=N^{1/3}, C=N^{1/4}$.
+\end{theorem}
+In particular choose $r=1$ to get $d\equiv1\bmod m$, or $x=1$
+to make the fourth-power base itself prime. This result drops
+the restrictions on $y,z$ in the finite test of \emph{Prime squares
+in every progression}. Its lower bound on the number of successful
+inputs is consequently much stronger. The exceptional estimate
+allows infinitely many omitted inputs.
+
+\section{The weighted count}
+Take $w$ smooth, nonnegative, supported in $(1/2,2)$ and one on
+$[3/4,7/4]$. Use $\e(t)=\exp(2\pi i t)$ and put
+\begin{align*}
+ f_j(\alpha)&=\sum_{v\ge1}w(v/N^{1/j})\e(\alpha v^j)
+                       \quad (j=2,3),\\
+ g(\alpha)&=x\varphi(m)\sum_{p\equiv r\bmod m}
+                 (\log p)w(xp/C)\e(\alpha (xp)^4),\\
+ F(\alpha)&=f_3(\alpha)f_2(-\alpha)g(-\alpha).
+\end{align*}
+Here $p$ always denotes a prime. The $n$-th Fourier coefficient
+of $F$ counts solutions with nonnegative weights. Implied constants
+may depend on fixed data, including $K$. Put $L=(\log N)^D$, with
+$D=16K+200$. The major arcs on $\R/\Z$ are
+\[
+ \alpha=a/q+\beta,\qquad (a,q)=1,\quad q\le L,\quad
+ |\beta|\le L^2/(qN).
+\]
+They are disjoint for large $N$. We prove a mean square bound on
+their complement $\mathfrak m$.
+
+\section{Pruning with the prime restriction}
+Write $E_H$ for the set admitting a reduced approximation with
+$H\le q(1+N|\beta|)<2H$. Dirichlet approximation at denominator
+bound $\lfloor A\rfloor$ covers $\mathfrak m$ by dyadic sets of
+this type with $L\le H\le3A$. We use the following estimates from
+the completion and pruning arguments in \cite[Sections 1--2]{prior}:
+\begin{align}
+ |f_2|&\ll A H^{-1/2},&
+ |f_3|&\ll_\eps N^\eps(BH^{-1/3}+\sqrt H),\label{comp}\\
+ \int_{E_H}|g|^2&\ll_\eps N^\eps H(HC+C^2)/N,&
+ \int_{E_H}|g|^4&\ll_\eps H N^\eps,\qquad
+ \int_0^1 |f_3|^4\ll_\eps B^2N^\eps. \label{mom}
+\end{align}
+The completion bounds are unchanged, since the square and cube
+variables are unrestricted. For $H\le N^{1/10}$ one may replace the
+cubic bound by $O_\eps(BH^{-1/3+\eps})$. Indeed in the Poisson
+formula the nonzero frequencies have derivative of magnitude
+$\gg |j|B/q$ at frequency $j\ne0$ and give a negligible error by
+repeated integration by parts. The zero frequency is at most
+$O_\eps(Bq^{-1/3+\eps}(1+N|\beta|)^{-1/2})$ by the complete
+monomial bound and the oscillatory integral estimate.
+
+For clarity we check the weighted moments. Enlarge to $q\le2H$,
+$|\beta|\le 2H/(qN)$ and sum over reduced numerators. In the
+expansion of the square or fourth power, a nonzero difference
+$h$ of fourth powers or of two sums of fourth powers costs
+\[
+ \ll (H/N)\sum_{q\le2H}(q,h)/q\ll_\eps (H/N)N^\eps
+\]
+by the Ramanujan sum bound and the divisor bound. Zero differences
+cost $O(H^2/N)$ each. The diagonal counts are $O(C)$ and
+$O_\eps(C^2N^\eps)$, respectively. In the latter case fix one
+difference of fourth powers. If nonzero, each possible difference
+of the other two bases divides it and fixes those bases by
+strict monotonicity. The same argument works for the cubic
+fourth moment. Prime restrictions only reduce these counts and
+the logarithmic weights are absorbed in $N^\eps$. Since $H\ll C^2$,
+this proves \eqref{mom}.
+
+For $L\le H\le N^{1/10}$ we need an estimate with no $N^\eps$ loss:
+\begin{equation}\label{small}
+ \int_{E_H}|g|^2\ll (H/N)C^2(\log N)^7 .
+\end{equation}
+Indeed, for all primes appearing here, $p>2H$. In the second
+moment expansion bound
+$(q,x^4(p^4-p'^4))\le x^4\sum_{d\mid q,\ d\mid p^4-p'^4}d$.
+For each $p$ and $d\le 2H$ there are at most $2\cdot4^{\omega(d)}$
+unit residues for $p'$ modulo $d$ satisfying the congruence.
+Here $\omega(d)$ counts distinct prime divisors. At odd primes
+there are at most four roots by lifting, and at two the unit group
+has type $C_2\times C_{2^{j-2}}$ for $j\ge3$, so at most eight.
+Thus the number of ordered pairs is $\ll C^2 4^{\omega(d)}/d$,
+including equality. Summation over $q$ divisible by $d$, including
+the prime weights, costs at most a factor
+\[
+ \ll(\log N)^3\sum_{d\le2H}4^{\omega(d)}/d
+ \ll(\log N)^7
+\]
+by comparison with the fourfold divisor function. This proves
+\eqref{small}.
+
+For $H\le N^{1/10}$ these estimates give
+$\int_{E_H}|F|^2\ll N^{7/6}H^{-1/2}(\log N)^7$ by taking
+$\eps=1/12$ in the small cubic bound. For
+$N^{1/10}<H\le N^{13/30}$ use \eqref{comp} and \eqref{mom}:
+\[
+ \int_{E_H}|F|^2\ll_\eps
+ N^\eps(B^2 H^{-2/3}+H)(HC+C^2)
+ \ll_\eps N^{7/6-1/20+\eps}.
+\]
+For larger $H$ use Cauchy--Schwarz and the fourth moments to get
+$O_\eps(N^{1+\eps}B/\sqrt H)$, at most the same bound.
+Summing gives
+\begin{equation}\label{minor}
+ \int_{\mathfrak m}|F|^2\ll_K N^{7/6}(\log N)^{-K-10}.
+\end{equation}
+
+\section{The major arcs and the local probabilities}
+For reduced $a/q$, use the normalized sums
+\[
+ S_j(q,a)=q^{-1}\sum_{v\bmod q}\e(av^j/q),\qquad
+ U(q,a)=\mathbb E_v\,\e(a(xv)^4/q).
+\]
+Here $v$ in $U$ is uniform among units modulo $q$ agreeing with
+$r$ modulo $(m,q)$. Use the convention one for all sums at $q=1$.
+Put
+\begin{align*}
+ W_j(t)&=\int_{\R} w(s)\e(ts^j)\,\dd s,\\
+ J(v)&=\int_\R W_3(t)W_2(-t)W_4(-t)\e(-vt)\,\dd t,\\
+ c(q,a)&=S_3(q,a)S_2(q,-a)U(q,-a),\\
+ A_q(n)&=\sum_{a\bmod q}^{*}c(q,a)\e(-an/q),\qquad
+ b(q)=\sum_{a\bmod q}^{*}|c(q,a)|^2 .
+\end{align*}
+The stars denote reduced residues. Integration by parts gives
+rapid decay for each $W_j$. Fourier inversion shows $J(v)\gg1$
+uniformly for $1\le v\le2$. Indeed keep the square and fourth-power
+variables close to one. The resulting positive cube root lies in
+$(3/4,7/4)$ and the Jacobian is bounded above and away from zero.
+
+At a major arc the normalized sums $f_j(\alpha)/N^{1/j}$ for $j=2,3$
+are $S_j(q,a)W_j(N\beta)$ up to $O(q(1+N|\beta|)/N^{1/j})$ by
+partial summation on residue classes. For every fixed $T>0$,
+\[
+ g(\alpha)/C=U(q,a)W_4(N\beta)+O_T((\log N)^{-T}).
+\]
+To see this apply Siegel--Walfisz \cite{sw} on each compatible
+unit class modulo $[q,m]\le mL$. All primes in the support are
+larger than the modulus. These classes are in bijection with the
+residues of $U$ and their number is $\varphi([q,m])/\varphi(m)$.
+Partial summation with $\log p$ and the smooth phase costs a
+fixed logarithmic power since $1+N|\beta|\le 1+L^2$.
+The change of variable $s=xp/C$ gives the factor $1/x$ canceled
+by the weight. The theorem permits an arbitrarily large starting
+logarithmic saving.
+
+The arcs have total length $O(L^3/N)$. Extending the real
+integrals to the entire line costs arbitrarily little since their
+cutoffs in $N\beta$ are at least $L$. Hence for any fixed $T$
+the major contribution at $n$ equals
+\begin{equation}\label{major}
+ N^{1/12}\left(J(n/N)\sum_{q\le L}A_q(n)
+            +O_T((\log N)^{-T})\right).
+\end{equation}
+
+Both $A_q(n)$ and $b(q)$ are multiplicative in $q$, by the Chinese
+remainder theorem, including the compatible unit restriction.
+They are real by pairing conjugates. For a prime $\ell\nmid 6xm$,
+$U(\ell^h,a)=0$ when $h\ge2$ by shifts of the unit variable by
+$\ell^{h-1}$. For other primes it still vanishes for sufficiently
+large $h$. In detail put $v=v_\ell(4x^4)$ and take
+$h\ge\max(2v+2, v+1+ \max(1,v_\ell(m)))$.
+Shifts by $j\ell^{h-v-1}$ preserve the domain, all quadratic
+and higher terms vanish modulo $\ell^h$, and the linear phase
+cancels when averaged over $j\bmod\ell$.
+
+At a good prime the ordinary multiplicative character expansion
+gives
+\begin{equation}\label{bound}
+ b(\ell)\ll \ell^{-2},\qquad |A_\ell(n)|\ll 1/\ell
+ \quad\text{uniformly in }n.
+\end{equation}
+Indeed $S_2$ is a multiple of the quadratic character of $a$,
+$S_3$ a sum over the nontrivial characters of order three, and
+$U$ a sum over characters of orders dividing four, including
+the trivial character. All coefficients are $O(\ell^{-1/2})$
+by the Gauss sum formula, with the trivial term of $U$ equal
+to $-1/(\ell-1)$. This proves the first bound. Every character
+in the product is nontrivial since the order-three part cannot
+cancel. Summation over $a$ against the additive phase gives zero
+when $\ell\mid n$ and otherwise a Gauss sum of magnitude $\sqrt\ell$.
+This proves the second bound.
+
+Every full local factor $\mathcal L_\ell(n)=\sum_{h\ge0}A_{\ell^h}(n)$
+is bounded below by a positive constant depending on $\ell,x,m$.
+For a sufficiently high level $k$ the factor equals $\ell^k$
+times the probability that $y^3-z^2-(xv)^4\equiv n\bmod\ell^k$
+for independent uniform $y,z$ and compatible unit $v$, by
+orthogonality and projection to lower levels.
+For every $v$ there is a nonsingular pair $(y,z)$ modulo $\ell$.
+At two take $y$ odd and adjust $z$, and at three take $z=1$
+and adjust $y$. For $\ell\ge5$ a zero right-hand side in
+$y^3-z^2=n+(xv)^4$ permits $(1,1)$. Otherwise the smooth
+elliptic curve has an affine point by Hasse's bound \cite{hasse}.
+Each such pair has $\ell^{k-1}$ lifts for this fixed right side,
+giving the lower bound $1/\ell$. In combination with \eqref{bound}
+and Mertens' estimate this shows that any product over a subset
+of primes up to $P$, for $P$ large, satisfies
+\begin{equation}\label{local}
+ (\log P)^{-c}\ll\prod_\ell\mathcal L_\ell(n)\ll(\log P)^c
+\end{equation}
+for a fixed $c$. Also $\sum_q q^{1/2}b(q)<\infty$ by multiplicativity.
+
+\section{Truncation in mean square}
+Take $P=L^{1/2}$ and use counting measure on the integers
+$N\le n\le2N$. For any set $\mathcal D$ of denominators up to $LP$,
+\[
+ \left\|\sum_{q\in\mathcal D}A_q\right\|_2^2
+ \ll N\sum_{q\in\mathcal D}b(q).
+\]
+Indeed, the reduced fractions are spaced by at least $(LP)^{-2}$
+on the circle. Expanding the square and bounding geometric sums
+gives a maximal absolute row sum $O(N+(LP)^2\log(2LP))=O(N)$
+in the Gram matrix.
+
+Multiply the factors $\mathcal L_\ell$ in increasing prime order
+up to $P$, discarding after each multiplication all denominators
+above $L$. For $N$ large all nonzero prime-power terms have
+$\ell^h\le P$, since higher powers occur only at fixed exceptional
+primes and to bounded levels. At stage $\ell$ the discarded
+terms $D_\ell$ have distinct denominators $q\in(L,LP]$ with
+largest prime factor $\ell$. Thus
+\[
+ \|D_\ell\|_2^2
+ \ll N L^{-1/2}
+ \left(\sum_{h\ge1}\ell^{h/2}b(\ell^h)\right)
+ \sum_{s\ge1}s^{1/2}b(s)
+ \ll N L^{-1/2}\ell^{-3/2}.
+\]
+Each discarded sum enters the difference from the full product
+multiplied by all subsequent factors. Using \eqref{local}, their
+combined norm is
+$O(N^{1/2}L^{-1/4}P^{1/4}(\log P)^c)$.
+The retained terms include every denominator up to $P$.
+The remaining difference from the sum through $L$ has squared
+norm $O(N P^{-1/2})$ by the same Gram bound. Hence
+\[
+ \left\|\sum_{q\le L}A_q-\prod_{\ell\le P}\mathcal L_\ell\right\|_2^2
+ \ll N L^{-1/4}(\log P)^{2c}.
+\]
+Chebyshev's inequality and \eqref{local} show that the sum is
+$\gg(\log P)^{-c}$ outside $O_K(N/(\log N)^K)$ inputs.
+Here $\log P$ has order $\log\log N$. By Bessel's inequality
+and \eqref{minor}, the number of inputs where the minor contribution
+exceeds $N^{1/12}/\log N$ in magnitude is $O_K(N/(\log N)^K)$
+as well. Equation \eqref{major} gives positivity for the others.
+
+Finally, the number of triples in our box with $p\mid nyz$ is
+$O_x(AB)$, sufficient since $AB=N^{5/6}$. In fact for each prime
+$p\asymp_x C$ the conditions modulo $p$ are $p\mid y$, $p\mid z$
+or $y^3=z^2\bmod p$. These give $O(p)$ residue pairs, each
+contributing $O_x(AB/p^2)$ choices, and $\sum_{p\asymp_x C}1/p\ll_x1$.
+Discard even the inputs having any such triple.
+This proves Theorem~\ref{main}.
+
+\paragraph{What is missing.}
+The mean square arguments average over $n$. An individual
+exception could have an error large enough to cancel the entire
+positive contribution in \eqref{major}. Taking $K$ arbitrarily
+large does not fix this, since the constants and the threshold
+depend on $K$.
+
+\begin{thebibliography}{9}
+\bibitem{prior} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/d2e8ee4ae1cac54c9c7e70eac2e14b7a482efee5/scratch/oeis-a266004/A266004AlmostAll.tex}
+{Earlier signed circle method estimate}, Sections 1--2, research draft.
+\bibitem{sw} H. Montgomery and R. Vaughan, \emph{Multiplicative Number
+Theory I}, Corollary 11.21. See also
+\href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{Siegel--Walfisz theorem}.
+\bibitem{hasse} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf}
+{MIT 18.783, Lecture 8}, Hasse's bound.
+\end{thebibliography}
+\end{document}

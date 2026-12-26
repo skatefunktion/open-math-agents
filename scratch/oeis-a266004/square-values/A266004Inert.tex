@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={The least fourth-power base for three times a square},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries The least fourth-power base for three times a square}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent In the equation $y^3=x^4+z^2+n$ with nonnegative integers $x,y,z$,
+let $m(n)$ denote the least attainable $x$, whenever a representation exists.
+The case $n=3u^2$ admits a uniform representation
+\[
+ (4u^2+1)^3=1+(8u^3+3u)^2+3u^2.
+\]
+Thus the only smaller possibility is $x=0$. We exclude that possibility
+for the following infinite family.
+\begin{theorem}
+Suppose $u=a^3 b$ is positive and coprime to $6$, and every prime dividing
+$b$ is $2$ modulo $3$. Then $m(3u^2)=1$.
+\end{theorem}
+Equivalently, among odd $u$ coprime to $3$, a representation with $x=0$
+requires at least one prime $1$ modulo $3$ in $u$ whose exponent is not a
+multiple of three. For example $u=5$ gives $101^3=1+1015^2+75$ and
+$m(75)=1$. In contrast, $u=7$ gives $7^3=14^2+3\cdot7^2$.
+
+\begin{lemma}
+Let $y$ be a positive odd integer. If $y\mid r^2+3$, then there are
+integers $a,b$ with $a\equiv rb\pmod y$ and $a^2+3b^2=y$.
+\end{lemma}
+\begin{proof}
+Consider the lattice of vectors $(yk+rb,b)$, with $k,b\in\Z$. The form
+$N(a,b)=a^2+3b^2$ is a multiple of $y$ on this lattice. Choose a nonzero
+vector $v=(a,b)$ minimizing $N$, and put $M=N(v)$. The coordinates $k,b$
+are relatively prime by minimality. B\'ezout's identity gives a second
+lattice vector $w=(c,d)$ with $ad-bc=y$. Subtracting a suitable multiple
+of $v$ from $w$ ensures $|ac+3bd|\le M/2$, with determinant unchanged.
+Consequently
+\[
+ M^2\le M N(w)=(ac+3bd)^2+3y^2\le M^2/4+3y^2.
+\]
+This gives $M\le 2y$. The form $N$ never takes the residue $2$ modulo $4$,
+so $M\ne 2y$ and $M=y$.
+\end{proof}
+
+\begin{lemma}
+If $y$ is positive and odd, $\gcd(u,y)=1$ and $y^3=z^2+3u^2$, then $3\mid u$.
+\end{lemma}
+\begin{proof}
+Choose $r$ with $ru\equiv z\pmod y$, so $y\mid r^2+3$. The previous lemma
+gives $a^2+3b^2=y$ and $y\mid au-bz$. Set
+$S=a^3-9ab^2$ and $T=3b(a^2-b^2)$. Then $S^2+3T^2=y^3$, and
+\[
+ u^2(Su-Tz)=(au-bz)^3+y^3(b^3z-3ab^2u).
+\]
+Coprimality implies $y^3\mid Su-Tz$. But
+$(Sz+3Tu)^2+3(Su-Tz)^2=y^6$, so $Su=Tz$ and $Sz+3Tu=\pm y^3$.
+Now $u y^3=T(Sz+3Tu)$, giving $u=\pm T$, as required.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose $y^3=z^2+3u^2$ holds for a least positive $u$ satisfying the
+hypotheses. Then $y$ is positive and odd since $3u^2\equiv3\pmod8$ and
+squares are $0,1,4$ modulo $8$. By the second lemma a prime $p$ divides
+both $u$ and $y$. Necessarily $p\mid z$. Write
+$y=pY$, $z=pZ$, $u=pU$. Then
+\[
+                 pY^3=Z^2+3U^2.
+\]
+If $p\mid a$, we already have $p^3\mid u$. Otherwise $p\mid b$ and
+$p\equiv 2\pmod3$. For such an odd prime, $p\mid s^2+3t^2$ implies
+$p\mid s,t$. Indeed $(s-t)^3-(2t)^3=(s-3t)(s^2+3t^2)$ and cubing is
+injective modulo $p$ since $\gcd(3,p-1)=1$. Hence $s\equiv3t$ and
+$12t^2\equiv0\pmod p$.
+
+In either case $p\mid U$ and $p\mid Z$, so write $U=pU_1$ and $Z=pZ_1$.
+It follows that $Y^3=p(Z_1^2+3U_1^2)$, thus $Y=pY_1$.
+Now $p^2Y_1^3=Z_1^2+3U_1^2$. Repeating the same argument yields
+$p\mid U_1$ and $p\mid Z_1$. Therefore
+\[
+              (y/p^2)^3=(z/p^3)^2+3(u/p^3)^2.
+\]
+If $p\mid a$, replace $a$ by $a/p$. Otherwise $p^3\mid b$ and we replace
+$b$ by $b/p^3$. The new $u/p^3$ still satisfies the hypotheses, a contradiction
+to minimality. The initial identity completes the proof.
+\end{proof}
+\begin{proposition}
+The same conclusion holds if each prime $p\mid b$ either is $2$ modulo $3$
+or has the form $p=A^2+27B^2$ with integers $A,B$.
+\end{proposition}
+\begin{proof}
+Suppose again $y^3=z^2+3u^2$. Set $g=\gcd(z,u)$, $z=gZ$, $u=gU$,
+$D=Z^2+3U^2$. We have $y^3=g^2D$, with $D$ odd and $3\nmid U$.
+Write $D=d k^3$ with $d$ cubefree. Every prime $p\mid d$ occurs in $D$
+to an exponent not divisible by three. Hence its exponent in $g$ is also
+not divisible by three. Since $\gcd(Z,U)=1$ we have $p\nmid U$. Thus
+$p$ has this same exponent in $u$, and $p\mid b$. The argument with cubing
+in the preceding proof rules out $p\equiv2\pmod3$.
+
+For each prime factor $p$ of $d$, counted with multiplicity, divide the
+primitive norm $D$ by $p$ as follows. Put $p=A^2+3C^2$ with $3\mid C$.
+Modulo $p$ we have $(AU)^2\equiv(CZ)^2$, so a choice of sign for $C$
+gives $p\mid AU-CZ$. As $p\nmid A$, it follows that $p\mid AZ+3CU$.
+Then
+\[
+ Z'=(AZ+3CU)/p,\qquad U'=(AU-CZ)/p
+\]
+are integers satisfying
+$Z'^2+3U'^2=D/p$ and $3\nmid U'$. They remain coprime, since
+$Z=AZ'-3CU'$ and $U=CZ'+AU'$.
+Iteration leaves a primitive representation $k^3=R^2+3S^2$ with
+$k$ odd and $3\nmid S$. Any prime dividing $S,k$ also divides $R$,
+so Lemma~2 gives a contradiction.
+\end{proof}
+
+For instance $31=2^2+27$, so the proposition includes $u=31^j$ for
+every $j\ge0$. The accompanying Lean file formalizes Theorem~1
+and its two lemmas. This last extension is a separate paper proof.
+\end{document}

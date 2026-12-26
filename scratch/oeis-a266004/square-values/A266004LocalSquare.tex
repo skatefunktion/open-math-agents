@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={When a locally square coefficient cannot be a square},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries When a locally square coefficient\\cannot be a square\\[4pt]
+\large A fixed polynomial at every prescribed target}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each positive integer $n$ we construct a single integer polynomial
+coefficient $d(T)$ in an exact integral identity
+$Y^3=n+Z^2+x^4d^2$. It is a square unit at a suitable argument
+over every $\Z_p$, yet is never a square up to sign at an integer
+argument. Even restricting to almost-prime values of $d$ retains
+every finite list of local square conditions. A second construction
+rules out rational squares as well. Real quadratic fields of controlled
+discriminant and splitting give integral solutions over their integer rings. An explicit example at $n=1$
+illustrates which choice of parameter discards a genuine solution.
+The existence of a solution to the original equation for every $n$
+remains open here.
+\end{abstract}
+
+\section{Fixing the polynomial before the local tests}
+A positive square $d=s^2$ would give $x^4d^2=(xs)^4$. A negative
+square works equally well. We test the strategy of using
+congruences to force either event on one polynomial family.
+
+\begin{theorem}\label{main}
+Prescribe positive integers $n,x,M$, with $v_2(x)=1$ if
+$n\equiv8\pmod {16}$ and $v_2(x)=0$ otherwise.
+There are $Y,Z,d\in\Z[T]$ of degrees $6,9,8$ such that
+\begin{equation}\label{id}
+ Y^3=n+Z^2+x^4d^2.
+\end{equation}
+The coefficient $d$ is irreducible, has positive leading coefficient,
+and $d(t)\equiv1\pmod M$ for every integer $t$. It satisfies:
+\begin{enumerate}
+\item For every prime $p$ there is $t_p\in\Z_p$ such that
+$d(t_p)$ is a square unit. There are also real points with $d>0$.
+\item For every positive integer $m$ and bound $B>0$,
+there are infinitely many positive integers $t$ with $Y(t),|Z(t)|,d(t)>B$
+for which $d(t)$ is a square unit modulo $m$, $\Omega(d(t))\le9$,
+and no prime $\le B$ or dividing $nx$ divides $d(t)$.
+\item For every $t\in\Z$, neither $d(t)$ nor $-d(t)$ is a square.
+\end{enumerate}
+Here $\Omega$ counts prime factors with multiplicity.
+\end{theorem}
+\begin{theorem}\label{rat}
+For the same inputs the conclusions hold with degrees $12,18,16$,
+bound $\Omega(d(t))\le17$, and no rational $t$ giving either square
+in $\Q$. In this case $d$ is positive everywhere on $\RR$ and the
+smooth projective curve $s^2=d(t)$ has points over every completion
+of $\Q$ but no point over $\Q$.
+\end{theorem}
+The statements concern particular families, not the integer points of
+the whole surface. In particular they are not counterexamples to
+A266004. The general constructions use a finiteness theorem and
+do not supply an effective height cutoff.
+
+\section{An explicit gap between squares}
+At $n=x=1$ put
+\begin{align*}
+ P(t)&=186624t^8-373248t^7+429840t^6-316872t^5+160488t^4\\
+     &\quad-55512t^3+12834t^2-1800t+121,\\
+ Y(t)&=5184t^6-7776t^5+7380t^4-4104t^3+1452t^2-288t+27,\\
+ Z(t)&=-373248t^9+839808t^8-1065312t^7+880632t^6-511272t^5\\
+     &\quad+210708t^4-61020t^3+11808t^2-1368t+71 .
+\end{align*}
+These are the final example in [S] with shear parameter $6t$.
+Direct expansion gives $Y^3=1+Z^2+P^2$.
+At zero one gets the genuine solution $27^3=11^4+71^2+1$.
+This is the only integer parameter at which $P$ is a square.
+
+Indeed, put $A=1728t^4-1728t^3+1126t^2-341t+35$.
+For $|t|\ge3$ one has $A>0$ and
+\[
+ A^2<16P<(A+1)^2 .
+\]
+To check this, substitute $t=\pm(j+3)$ into $A$, $16P-A^2$ and
+$(A+1)^2-16P$. All coefficients are positive in each case.
+At $t=-2,-1,1,2$ use the same two strict inequalities with
+$A$ replaced respectively by $46693,4959,824,17682$.
+Thus $P(t)$ is positive and nonsquare whenever $t$ is a nonzero
+integer.
+
+Now restrict $t=1+11u$ and write $d(u)=P(1+11u)$. For every
+$p\ne11$, take $u=-1/11$ in $\Z_p$ to obtain the square unit
+$121$. At $p=11$, take $u=0$. Then $d(0)=42475\equiv4\pmod{11}$,
+a square unit by lifting. In particular for every $m>0$ there
+are integers $u,s,i$ with $d(u)\equiv s^2$ and $si\equiv1\pmod m$,
+even though $d(u)$ is never a square in $\Z$.
+The file \texttt{A266004LocalSquare.lean} proves the polynomial
+identity, the integer gap, and this simultaneous congruence.
+The following arguments are on paper.
+
+\section{A reduction test uniform in the last shear}
+We cite the earlier constructions
+\href{https://github.com/skatefunktion/open-math-agents/blob/2fc6659cfc203ee127245f8daa039c5f4d6f7b24/scratch/oeis-a266004/fixed-target/A266004Gaussian.tex}{[G] An almost-prime coefficient at a prescribed target}
+and
+\href{https://github.com/skatefunktion/open-math-agents/blob/2fc6659cfc203ee127245f8daa039c5f4d6f7b24/scratch/oeis-a266004/fixed-target/A266004Shear.tex}{[S] No square identity along a row shear}.
+We recall the notation. For rows $(a+tc,b+te),(c,e)$ of
+determinant $D=ae-bc\ne0$, denote the columns by $v,w'$.
+For $h>0$ solve
+\[
+ 2u\cdot v=-h^2-n|w'|^2,\qquad 2u\cdot w'=-|v|^2
+\]
+and identify pairs with Gaussian numbers. Then
+\[
+ Y=(|u|^2+2n v\cdot w')/h^2,\quad
+ P+iZ=(u^3+nv^3+n^2(w')^3-3nuvw')/h^3
+\]
+satisfy $Y^3=n+P^2+Z^2$ by [G]. Write $F=h^3P$.
+
+\begin{lemma}\label{finite}
+For fixed positive integers $n,h$, all but finitely many positive
+integers $D$ have this property. Outside a finite set of primes
+depending only on $n,h,D$, the polynomial $F$ for \emph{any}
+matrix of determinant $D$ modulo $p$ has at least one root of
+odd multiplicity over $\overline{\F}_p$.
+\end{lemma}
+\begin{proof}
+Exclude primes up to $1024$ or dividing $nhD$.
+If $c^3=ne^3$, the degree calculation in [S] gives degree five.
+Otherwise set $L=(c^3-ne^3)/(2D)$. Then $-F/(3L^3)$ is monic
+of degree eight. To have only even root multiplicities it must
+be a polynomial square. Successive comparison at infinity gives
+a unique monic quartic whose square leaves a remainder of degree
+at most three. All coefficients $R_i$ of this remainder must vanish.
+
+For $e=0$ the normalization of [S] gives $R_2=-8/27$.
+For $c=0$ rescale to $(a,t),(0,1)$, writing $H$ for the
+transformed $h^2$. Here
+\[
+ R_2=-\frac{(3H+4n)^3}{216n^3},\qquad
+ R_3=-\frac{a^3(3H-28n)}{3n^2}.
+\]
+Simultaneous vanishing is impossible since $a\ne0$.
+
+In the other cases the variables of [S] are
+\[
+ q=\frac{ne^3}{c^3},\quad r=\frac{D}{ce(q-1)},\quad
+ w=qr^2,\quad \ell=\frac{h^2e}{c^3-ne^3}.
+\]
+All are nonzero. A constraint from the fixed determinant is
+\begin{equation}\label{constraint}
+ q w^3 h^{12}=n^4D^6\ell^6 ,
+\end{equation}
+since $w/\ell^2=ncD^2/(eh^4)$.
+The normalized remainder formulas of [S] are identities over
+the rationals, hence remain valid after reduction with these
+nonzero denominators away from finitely many primes. The
+degree-two remainder coefficient forces
+\[
+ (3\ell+15w-4)((3\ell+3w-4)^2+480w)=0.
+\]
+On the second branch, with $j=\ell+w-4/3$,
+one has $w=-3j^2/160$, so $j\ne0$. The degree-three coefficient
+then forces $3j(3j+32)q=128(3j+5)$, so $3j+32\ne0$.
+The constant and linear coefficients require a common root of
+the polynomials $A(j),B(j)$ in the second branch of [S].
+Their resultant is a nonzero integer and we exclude its
+prime divisors.
+
+On the first branch the degree-three and constant coefficients
+force
+\[
+ \ell=4/3-5w,\qquad (3w-8)q=12w+4,\qquad J(w)=0,
+\]
+\[
+ J(w)=486w^5+81w^4-15012w^3-6624w^2-6720w+128 .
+\]
+In particular $3w-8\ne0$. Substitution into \eqref{constraint}
+requires a common root with
+\[
+ K_D(w)=3^6(12w+4)w^3 h^{12}
+             -(3w-8)n^4D^6(4-15w)^6.
+\]
+Over $\C$, for each root of $J$ this is a nonzero polynomial
+in $D$: the two coefficients have disjoint zero sets in $w$.
+Thus only finitely many positive integers $D$ make
+$\operatorname{Res}_w(J,K_D)$ zero. Excluding those $D$ and,
+for the chosen $D$, the primes dividing the resultant completes
+the proof.
+\end{proof}
+
+\begin{lemma}\label{bound}
+Suppose $p>1024$ and $f\in\F_p[T]$ has degree $m\le16$
+and at least one geometric root of odd multiplicity.
+Then at least $(p+1-14\sqrt p-2-2m)/2$ residues $t$
+give nonzero square values of $f(t)$.
+\end{lemma}
+\begin{proof}
+Write $f=g^2h$ with $h$ nonconstant squarefree, including a
+possible scalar. The smooth completion of $s^2=h(t)$ is geometrically
+integral, of genus $\lfloor(\deg h-1)/2\rfloor\le7$.
+By the Hasse--Weil bound \cite[Corollary 7.2.1]{poonen}
+it has at least $p+1-14\sqrt p$ points over $\F_p$.
+Remove at most two points at infinity and at most $2m$ lying above
+roots of $f$. Each remaining argument has exactly two points.
+\end{proof}
+
+\section{An everywhere locally soluble specialization}
+Start with the proof in [G], with the set $S$ of primes
+containing those dividing $6nMx$ and every prime up to $1024$.
+At each prescribe $P/x^2\equiv1$ to precision at least
+$\max(1,v_p(M))$, increased to at least three at two.
+Thus all these quotients are square units, using the odd-prime
+square test and the criterion modulo eight at two. The freedom
+to approximate the finitely many local determinants in [G]
+lets us choose $D>0$ avoiding the finite exceptional set
+of Lemma~\ref{finite}, after fixing $h$ supported at two and three.
+
+At any new prime $p\mid D$ outside $S$, [G] produces integral
+$u,v,w'$ with the correct determinant and $P$ modulo $p$ a cubic
+of nonzero leading coefficient in a free parameter. Specifically,
+one takes $w'$ of norm $h^2/(\tau^3-n)$ with
+$\operatorname{Im}((w')^3)$ a unit, and
+$v=\tau w'+D(-J_0w'/|w'|^2+\gamma w')$, with
+$J_0(a,b)=(-b,a)$ and $\tau,\tau^3-n$ units.
+The cubic in $\gamma$ has odd degree. By Lemma~\ref{bound}
+we may choose a nonzero square value modulo $p$ rather than
+merely avoiding zero. Here $p\nmid x$, so $P/x^2$ is a square
+unit as well.
+
+Set $S'=S\cup\{p:p\mid D\}$. Apply the determinant-preserving
+global approximation of [G] and form row shears
+\[
+ R_1=R_0+NA S_0,\qquad S_1=S_0+NE R_1,\qquad
+ R_* =R_1+NT S_1,
+\]
+where $R_0,S_0$ are integral rows with determinant $D$ and
+$N$ is sufficiently divisible, supported on $S'$.
+The same division argument yields
+\[
+ Y,Z,\ f=P/x^2 \in\Z[A,E,T],\qquad
+ Y^3=n+Z^2+x^4 f^2 .
+\]
+For every integral specialization $f\equiv1\pmod M$, and it
+is a square unit over $\Z_p$ for $p\in S'$.
+
+There may be finitely many primes outside $S'$ excluded by
+Lemma~\ref{finite}. At each, force $S_1=(c,0)$ with $c\ne0$
+modulo $p$. Indeed if the second entry of $S_0$ vanishes take
+$E=0$. Otherwise choose $A$ making the second entry of $R_1$
+nonzero and then solve for $E$.
+In this axis case the argument $R_2=-8/27$ for the remainder
+coefficient of [S] applies. Here and below the last shear
+parameter may be multiplied by $N$, a unit outside $S'$.
+Consequently at \emph{every} prime outside $S'$, the polynomial
+in $T$ has an odd-multiplicity geometric root, so admits a square
+unit specialization by Lemma~\ref{bound} and lifting.
+
+We impose one more condition. Arrange that the degree-eight
+leading coefficient is a nonsquare modulo one fresh prime $p_*$
+outside $S'$ at which the second entry of $S_0$ is nonzero.
+If necessary normalize the starting rows first by an integral
+lower shear preserving the local approximations, so that the second
+entry of $S_0$ is nonzero over $\Z$. Any desired row $(c,0)$
+with $c\ne0$ modulo $p_*$ can now be realized as $S_1$: its
+coefficient of $R_0$ in the basis $R_0,S_0$ is nonzero, and the
+two coefficients $NE,1+N^2AE$ can then be prescribed.
+The leading coefficient in $T$ is
+\[
+ -3 N^8 (c^3/(2D))^3/(h^3 x^2).
+\]
+It has both possible square classes as $c$ varies through the units.
+
+Combine all imposed congruences on $A,E$ by CRT with modulus
+$m_0>0$. To ensure positivity as in [G], choose $A_0,E_0$ in
+the required classes and signs $\sigma,\tau$ so that
+$c-\sqrt[3]{n}\,e<0$ for $S_1=(c,e)$ on the full half-lines
+$A=A_0+\sigma m_0 u$, $E=E_0+\tau m_0 v$ for $u,v\ge0$.
+This follows by first fixing the sign of the linear form on $R_1$
+with absolute value bounded below, then making its contribution to
+$S_1$ sufficiently negative. Substitute
+$u=U_1^2+U_2^2$, $v=V_1^2+V_2^2$.
+The absolute irreducibility argument of [G] is unchanged:
+after converting these two quadratic forms to products over $\C$
+and inverting one variable of each product, the ring becomes a
+Laurent extension of $\C[A,E,T]$. The inverted variables are not
+factors since the polynomial remains nonzero at $A=A_0$ or $E=E_0$.
+By [G] it was irreducible in $\C[A,E,T]$.
+For any specialization of the four parameters $f$ has a unit
+value at every prime. Thus the polynomial is primitive with no
+fixed prime dividing all its coefficients in $T$ for all such
+specializations. Apply integral Hilbert irreducibility
+\cite[Theorem 1.1]{hilbert} as in [G] to get an irreducible
+$f(T)\in\Z[T]$ of degree eight with the required properties.
+The degrees of $Y,Z$ are six and nine by the leading terms
+in [G].
+
+\section{Keeping each local solution while excluding global squares}
+The smooth projective curves $s^2=\pm f(T)$ have genus three.
+By Faltings's theorem \cite[Theorem 2.6.8]{poonen}, the set
+\[
+ \mathcal R=\{t\in\Q: f(t)\in\Q^2\ \text{or}\ -f(t)\in\Q^2\}
+\]
+is finite, where $\Q^2$ here denotes the rational squares.
+Take a sufficiently large fresh prime $p$. Lemma~\ref{bound}
+gives more than $\#\mathcal R$ residues with $f$ a square unit.
+Choose one, $a$, avoiding the residues of $\mathcal R\cap\Z$.
+Replace $T$ by $a+pT$ in all three polynomials.
+At $p$ every value of $d(T)=f(a+pT)$ is a square unit locally.
+At any other prime this substitution is bijective on the
+local integers. Irreducibility over $\Q$ is preserved and
+$d$ has no fixed prime divisor, hence is primitive.
+By design no integer input gives a square up to sign.
+This proves the local and global assertions of Theorem~\ref{main}.
+
+For Theorem~\ref{rat} return to $f$ and substitute $T=K+V^2$.
+Require $K$ so large that $f$ is positive on $[K,\infty)$ and
+that this interval misses $\mathcal R$. At the finitely many
+primes up to $1024$ or dividing the leading coefficient or
+discriminant of $f$, impose by CRT a class for $K$ giving a
+square unit at $V=0$. This uses only the precision modulo each
+odd prime and modulo eight at two. For all other primes
+$f$ has eight distinct geometric roots. At most one has
+$T=K$, so $f(K+V^2)$ has a geometric root of odd multiplicity
+and Lemma~\ref{bound} applies.
+
+We may additionally take $f(K+V^2)$ irreducible over $\Q$.
+Write $K=K_0+m_1(U_1^2+U_2^2)$ for a sufficiently large
+$K_0$ satisfying the congruences and $m_1$ their positive
+common modulus. Over $\overline{\Q}$ each factor
+\[
+ V^2+m_1(U_1^2+U_2^2)+K_0-\rho
+\]
+for a root $\rho$ of $f$ is irreducible, since its degree-two part
+has rank three. These factors are distinct and the Galois group
+permutes them transitively, proving irreducibility over $\Q$.
+Again there is no fixed prime divisor after any specialization
+of $U_1,U_2$, so the same Hilbert theorem applies.
+The affine curve $s^2=d(V)=f(K+V^2)$ has no rational point
+by the choice of $K$. Its smooth completion has no rational
+point at infinity either, because its degree is sixteen and
+the leading coefficient was made a nonsquare at $p_*$.
+This proves the stated local and global claims.
+
+\paragraph{The remaining sieve assertion.}
+For either polynomial $d$ and any given $m,B$, choose one
+arithmetic progression of arguments preserving a square unit
+modulo $m$ and a unit at every prime dividing $nx$ or at most $B$.
+Its step can be taken supported on just those primes and the
+prime divisors of $m$, so it introduces no fixed prime divisor.
+Its positive step preserves positivity of the leading coefficient,
+and affine substitution preserves irreducibility over $\Q$.
+Richert's theorem for integer arguments as quoted in
+\cite[p.~1]{richert} gives infinitely many positive values with
+at most the degree plus one prime factors with multiplicity.
+Along these arguments the magnitudes of $Z$ and $d$, and the
+value of $Y$, go to infinity. This proves both theorems.
+
+\begin{proposition}\label{fields}
+For every fixed $n,x$ as in Theorem~\ref{main} and any finite set
+$S$ of rational primes, there are infinitely many real quadratic
+fields $K$ with pairwise coprime discriminants, each with at most
+nine distinct prime factors, such that every prime in $S$ splits
+in $K$ and
+\[
+ X^4+Z^2+n=Y^3,\qquad X\in\mathcal O_K,\quad Y,Z\in\Z
+\]
+has solutions with all three coordinates arbitrarily large in
+a chosen real embedding as $K$ varies. Here $X/x$ is the square
+root of a positive rational integer. Moreover one may specify
+which primes in any additional finite set of sufficiently large
+primes are to split and which are to be inert.
+\end{proposition}
+\begin{proof}
+Use the single polynomial in Theorem~\ref{main} with $M=8$.
+Outside a fixed finite set of primes its reduction has degree eight
+and is squarefree. At any such sufficiently large prime both
+nonzero square and nonsquare residues occur as values: apply
+Lemma~\ref{bound} to $d$ and to a nonsquare scalar times $d$.
+Thus we may require the indicated split or inert behavior by
+congruences in the last sieve step. Take the additional primes
+disjoint from $S$.
+
+Require $d(t)$ to be a square unit at all primes of $S$, increasing
+the precision at two to modulo eight. Take $d(t)>0$ and write
+$d(t)=D b^2$ with $D$ squarefree and $b>0$. Then $D>1$ by the
+global obstruction and $D\equiv1\pmod8$, so $K=\Q(\sqrt D)$
+has discriminant $D$. Its splitting at all specified primes is as
+required by the quadratic splitting criterion. We have
+$\Omega(D)\le9$. Now take $X=xb\sqrt D$, $Y=Y(t)$ and $Z=|Z(t)|$.
+The norm of $X/x$ is $-d(t)$ and its square is $d(t)$, so this
+is an exact integral solution over $\mathcal O_K$. Repeating
+with $B$ exceeding all previous discriminants in the sieve step
+gives pairwise coprimality and simultaneous growth.
+\end{proof}
+
+In particular one can choose one such field $K_n$ for each $n\ge1$
+recursively, with pairwise coprime discriminants, requiring all
+primes $\le n$ to split in $K_n$. Their compositum then contains
+integral solutions for all targets, each provided by a single
+quadratic subfield. These points have an irrational fourth-power
+base, so they do not settle the rational integer question.
+
+\paragraph{Scope.}
+The polynomial is fixed before specifying $m,B$.
+The argument producing the local squares may vary with the prime.
+The impossibility of a global square on these particular subfamilies
+does not imply impossibility on other choices of the Gaussian matrix.
+The example at $n=1$ exhibits exactly this distinction.
+
+\begin{thebibliography}{9}
+\bibitem{poonen}
+B. Poonen,
+\href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}
+{Rational points on varieties}, Theorem 2.6.8 and Corollary 7.2.1.
+\bibitem{hilbert}
+A. Bodin, P. Dèbes, J. König and S. Najib,
+\href{https://arxiv.org/abs/2009.07254}{arXiv:2009.07254},
+Theorem 1.1.
+\bibitem{richert}
+H.-E. Richert, Theorem 6 (1969), as quoted by A. J. Irving,
+\href{https://arxiv.org/abs/1410.3333}{arXiv:1410.3333}, p.~1.
+\end{thebibliography}
+\end{document}
