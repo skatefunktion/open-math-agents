@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pa}{\partial}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries Cancellation across rational arcs\\[4pt]
+\large Differencing the cubic variable and averaging over the denominator}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $n>0$ in $y^3-z^2-x^4=n$ and let $z$ have order $Q$.
+We estimate the nonzero quadratic Poisson modes on smooth arcs of
+width $H/(qQ)$ centered on all reduced fractions of denominator $q\le L$.
+With $H$ fixed this permits $L$ up to $Q^{13/48-\epsilon}$.
+The saving beyond $Q^{1/4}$ uses a joint oscillatory estimate in the
+denominator and a shift in $y$. After the numerator and spatial
+sums within each block, all correlations between these blocks are
+negligible in this range. The complement of these arcs is still
+needed for an integral representation.
+\end{abstract}
+
+\section{A signed arc estimate at a fixed input}
+Write $\e(t)=\exp(2\pi i t)$, $\e_q(t)=\e(t/q)$ and
+$f(x,y,z)=y^3-z^2-x^4$. Put
+\[
+ C=Q^{1/2},\quad B=2^{1/3}Q^{2/3},\quad
+ X=x/C,\qquad Y=y/B,\qquad Z=z/Q,\qquad \xi=(X,Y).
+\]
+Fix a smooth nonnegative weight $w(\xi,Z)$ supported in a sufficiently
+small neighborhood of $(1,1,1)$, positive there. Define
+\[
+ F(\alpha)=\sum_{x,y,z\in\Z}w(\xi,Z)\e(\alpha(f(x,y,z)-n)).
+\]
+Let $\chi$ be a smooth even bump, one near zero, supported in
+$(-1,1)$, with $\chi(1/2)>0$. For $L,H\ge1$ put
+\[
+ \mathcal A=\sum_{q\le L}\sum_{a\bmod q}^*
+ \int_{\R}\chi(\beta qQ/H)F(a/q+\beta)\,\dd\beta,
+ \qquad
+ R_n=\int_0^1F(\alpha)\,\dd\alpha.
+\]
+The star restricts to reduced residues. These arcs are disjoint on
+the circle when $2LH<Q$. Here $n$ is held fixed from the start.
+Let $\mathfrak S(n)>0$ be the singular series in \cite{Pointwise}.
+Write $\zeta_0=(2Y^3-X^4)^{1/2}$ and
+\[
+ c_n=\mathfrak S(n)\int_{\R^2}\frac{w(\xi,\zeta_0)}{2\zeta_0}\,\dd\xi>0.
+\]
+\begin{theorem}\label{main}
+Uniformly for $1\le L\le Q^{13/48}$ and $1\le H\le Q^{3/16}$,
+\[
+ \frac Q{BC}\mathcal A=c_n+O_{n,\eps}\big(
+       L^{-1/6}+Q^\eps E(L,H)\big),
+\]
+where
+\[
+ E(L,H)=\min\left\{
+  L Q^{-1/4}H^{4/3},\
+  L Q^{-13/48} H^{67/48} + L^{7/8} Q^{-1/4} H^{17/12}
+ \right\}.
+\]
+Here $\eps$ denotes an arbitrarily small positive constant.
+The constants may depend on the weights.
+\end{theorem}
+For example $L=Q^{4/15}$ and $H=Q^{1/500}$ give
+$E(L,H)\ll Q^{-11/8000}$, allowing a power saving in both the zero
+and nonzero modes. These widths include nonzero Poisson frequencies
+in the longest variable. If $n$ has only finitely many positive
+representations then $R_n=0$ for all large $Q$, so the remaining
+signed integral $Q(R_n-\mathcal A)/(BC)$ must tend to $-c_n$ for
+these choices. Excluding this conclusion would suffice for infinitely
+many positive solutions. We do not estimate that remaining integral.
+
+
+\section{Reduction to periodic weights}
+On a slightly larger support put $D=y^3-x^4-n$,
+$\zeta=\sqrt D/Q=(2Y^3-X^4-n/Q^2)^{1/2}$.
+For integer $j$ define
+\[
+ P_{q,j}(x,y)=\frac1q\sum_{a\bmod q}^*\sum_{r\bmod q}
+     \e_q\big(a(D-r^2)+jr\big).
+\]
+These weights are periodic modulo $q$ in both integer arguments.
+First we verify
+\begin{equation}\label{mean}
+ q^{-2}\sum_{x,y\bmod q}|P_{q,j}(x,y)|^2\ll_{n,\eps}q^\eps.
+\end{equation}
+Expanding the Ramanujan sum gives
+\[
+ P_{q,j}=\sum_{\substack{d\mid q\\q/d\mid j}}\mu(q/d)
+      \sum_{\substack{r\bmod d\\r^2\equiv D\bmod d}}
+       \e_d\big((jd/q)r\big).
+\]
+The number of roots in the inner sum is
+$O_\eps(d^\eps\gcd(D,d)^{1/2})$. This follows by checking prime
+powers, removing the largest square dividing the right side up to
+the modulus and using at most four roots for each unit square.
+For $k\mid q$ the number of pairs modulo $k$ with $k\mid D$
+is $O_{n,\eps}(k^{1+\eps})$. At $p\nmid6n$ at most $3p$ pairs
+modulo $p$ occur, all nonsingular. For a fixed exceptional $p$,
+at powers $p^i$ with $i>v_p(n)$ either $v_p(y)\le v_p(n)/3$ or
+$v_p(x)\le v_p(n)/4$. Fix the other variable and remove the
+bounded power of $p$ to solve a unit cube or fourth-power equation
+with $O_n(1)$ choices, by the unit group structure. This proves
+the claimed count by lifting and multiplicativity. Thus the mean
+of $\gcd(D,q)$ is $O_{n,\eps}(q^\eps)$ by summing over $k\mid q$,
+giving \eqref{mean} after decreasing $\eps$.
+
+Use the Fourier transform with kernel $\e(-t\xi)$. After integrating
+in $\beta$ and applying Poisson summation in $z$ in each residue
+class, the term for $q,j,x,y$ in $\mathcal A$ is
+\[
+ P_{q,j}(x,y)\frac{H}{qQ}
+ \int_\R \widehat\chi\left(\frac{H(z^2-D)}{qQ}\right)
+     w(\xi,z/Q)\e(-jz/q)\,\dd z .
+\]
+Setting $t=H(z^2-D)/(qQ)$ on the positive support, the factor
+multiplying $P_{q,j}$ becomes
+\begin{equation}\label{poisson}
+ \frac1Q\e(-jQ\zeta/q)\left(
+   W_j(\xi)+ O_A\left(\frac q{HQ}(1+|j|/H)^{-A}\right)\right),
+ \qquad W_j=\frac{w(\xi,\zeta)}{2\zeta}\chi\left(\frac j{2H\zeta}\right).
+\end{equation}
+Indeed, writing $d=q/(HQ)$ and $s=(\zeta^2+dt)^{1/2}$, the integral
+inside the parentheses before approximation is
+\[
+ \int_\R\widehat\chi(t)\frac{w(\xi,s)}{2s}
+     \e\left(-\frac jH\frac{t}{s+\zeta}\right)\,\dd t .
+\]
+We extend the integrand by zero away from the positive support.
+At $d=0$ this equals $W_j$. Its $d$ derivative has the asserted
+rapid decay uniformly because the derivative of $t/(s+\zeta)$ in $t$
+is $1/(2s)$, bounded away from zero on the support, and the
+differentiated amplitudes have at most polynomial factors in $t$
+and $j/H$ before repeated integration by parts.
+
+By \eqref{mean} and covering the box by full periods, the total
+normalized cost of the errors in \eqref{poisson} is
+$O_{n,\eps}(Q^{-1+\eps}L^2)$, absorbed in Theorem~\ref{main}.
+The term $j=0$ has mean
+\[
+ A_q(n)=q^{-3}\sum_{a\bmod q}^*\sum_{x,y,z\bmod q}
+                      \e_q\big(a(f(x,y,z)-n)\big)
+\]
+over the $x,y$ residues. As $q\le L$ is smaller than $C$ by a power,
+the zero mode after summing in $x,y$ and dividing by $BC$ equals
+$A_q(n)\int W_0+O_{n,A}(Q^{-A})$ for every $A>0$, by Poisson
+summation on each progression. As
+$\sum_{q\le L}A_q(n)=\mathfrak S(n)+O_n(L^{-1/6})$ by
+\cite[Theorem 1]{Pointwise}, the zero term gives the stated main
+term and error, using $\zeta=\zeta_0+O_n(Q^{-2})$.
+
+We prove the following stronger form for all the remaining terms.
+\begin{theorem}\label{blocks}
+Put
+\[
+ U_{q,j}=\frac1{BC}\sum_{x,y}P_{q,j}(x,y)W_j(\xi)\e(-jQ\zeta/q).
+\]
+In the range of Theorem~\ref{main},
+\[
+ \sum_{q\le L}\sum_{j\ne0}|U_{q,j}|\ll_{n,\eps}Q^\eps E(L,H).
+\]
+One may replace $P_{q,j}$ by any periodic weights satisfying
+\eqref{mean}, and $W_j$ by uniformly smooth weights supported in the
+same small box, vanishing unless $|j|\le3H$ and independent of $q$.
+\end{theorem}
+Consequently any collection of correlations
+$\sum c_{ij}\, U_i\overline{U_j}$ between these blocks, with
+$|c_{ij}|\le1$, is $O_{n,\eps}(Q^\eps E(L,H)^2)$.
+There is no restriction on the distances between their denominators
+or their mode numbers inside this range. Products are taken after
+the summation in the numerator and spatial variables of each block.
+The range restriction on denominators and modes is essential.
+
+
+\section{Differencing on the full grid}
+We record the real-variable estimate from the proof of Lemma 1
+in the companion draft \cite{Long}. If $g$ is a divided symmetric
+difference of $\zeta$ of sufficiently small length in any unit
+direction, and $a$ is uniformly smooth on our small support, then
+on every translate of the grid of spacings $1/C,1/B$ one has
+\begin{equation}\label{fold}
+ \frac1{BC}\left|\sum_\xi a(\xi)\e(Tg(\xi))\right|
+ \ll (1+T/B)(C^{-1}+T^{-5/6})\qquad(T\ge1).
+\end{equation}
+This estimate includes two directions where the Hessian degenerates.
+For clarity we recall the reason for its uniformity. At the center
+with $n/Q^2$ set to zero, writing $g=a_1(\zeta_0)_Y+a_2(\zeta_0)_X$
+and $D_g=\det g''$ gives
+\[
+ D_g=18(a_1^2-6a_1a_2+6a_2^2),\quad g_{YY}=33a_1-42a_2 .
+\]
+At either zero direction $a_1/a_2=3\pm\sqrt3$, we have
+$g_{YY}\ne0$ and
+\[
+ g_{YY}(D_g)_X-g_{YX}(D_g)_Y=6264 a_1a_2^2-7992a_2^3\ne0 .
+\]
+Poisson summation gives dual frequencies $(mC,lB)$ of size $O(T)$,
+with larger frequencies negligible by integration by parts.
+Ordinary two-dimensional stationary phase gives $O(T^{-1})$ per
+frequency away from the indicated directions. Near those directions
+first use stationary phase in $Y$, producing $O(T^{-1/2})$
+times an integral with phase $TG(X)-mCX$ and a uniformly smooth
+amplitude, with error $O(T^{-3/2})$. Here
+$G=g(X,Y(X))-lBY(X)/T$ with $g_Y=lB/T$.
+This construction is on an enlarged box, the frequencies outside the
+corresponding gradient neighborhood being nonstationary.
+The formulas above imply $G''=D_g/g_{YY}$ has a simple zero
+at the central configuration. By the implicit function theorem
+it has a unique simple zero $X_0$ nearby on the enlarged interval
+for the perturbed data. All assertions are stable for small
+$n/Q^2$ and small difference lengths.
+For $v=|mC/T-G'(X_0)|$ the resulting bound, including the $Y$ factor, is
+$O(\min(T^{-5/6},T^{-1}v^{-1/4}))$ with the first bound at zero.
+Use the third derivative test throughout. For $v\ge T^{-2/3}$
+one can instead use the first derivative on the two halves of
+$|X-X_0|\le c\sqrt v$ with $c$ sufficiently small, followed by
+the second derivative on its complement. Summing in $m$ gives
+$O(T^{-5/6}+C^{-1})$ by the spacing of $mC/T$ and integrability
+of the fourth-root singularity. There are $O(1+T/B)$ choices
+of $l$, proving \eqref{fold}.
+
+Fix a nonzero $j$ and a dyadic range $M\le q<2M$ with $M\le L$.
+By conjugation we may work with phase $+p\zeta/q$ where
+$p=|j|Q$ is a real number. Put
+\[
+ u_0=p^{-1/3},\quad T_0=p^{2/3},\qquad
+ K=\max\{1,\min(Q^{1/6}|j|^{-1/2},M|j|^{-2/3})\}.
+\]
+We will use both $R=1$ and $R=K^{1/4}$. In either case
+$M u_0 R\ll Q^{-1/48}$, $C u_0\gg Q^{5/48}$ and $T_0\gg B$.
+Let $g_q(\xi)$ denote the smooth weighted exponential
+$W_j(\xi)\e(p\zeta(\xi)/q)$, conjugating the weight if needed.
+Average its translates by $q(d_x/C,d_y/B)$ with
+$d=(d_x,d_y)\in\Z^2$, using nonnegative product weights $\theta_d$
+of total mass one. Take their factors proportional to fixed smooth
+bumps of the variables $d_x/(C u_0)$ and $d_y/(B u_0 R)$,
+supported in $(-1,1)$ and positive near zero. Periodicity permits
+this replacement without changing the sum against $P_{q,j}$.
+
+Let $\omega$ be a smooth nonnegative majorant of $\mathbf1_{[1,2]}$
+supported in $(1/2,3)$. By \eqref{mean} and Cauchy--Schwarz over
+$q,x,y$ on the enlarged support,
+\begin{align}
+ \left(\frac1M\sum_{M\le q<2M}|U_{q,j}|\right)^2
+ &\ll_{n,\eps} Q^\eps \mathcal V,\label{cs}\\
+ \mathcal V
+ &=\frac1{MBC}\sum_{q,x,y}\omega(q/M)
+ \left|\sum_d\theta_d g_q(\xi+q(d_x/C,d_y/B))\right|^2 .\notag
+\end{align}
+In particular no arithmetic weight remains on the right.
+Writing $r=d-d'$ and $\delta=(r_x/C,r_y/B)$, translate the grid to
+the midpoint of the two arguments. Thus
+\begin{align}
+ \mathcal V&=\sum_{r\in\Z^2} c_r\,\frac1M\sum_q\omega(q/M)D_{q,r},
+   \qquad c_r=\sum_d\theta_d\theta_{d-r},\label{expand}\\
+ D_{q,r}&=\frac1{BC}
+ \sum_{\xi\in (C^{-1}\Z\times B^{-1}\Z)+q\delta/2}
+ g_q(\xi+q\delta/2)\overline{g_q(\xi-q\delta/2)} .\notag
+\end{align}
+Here $c_r$ is $O((BCu_0^2R)^{-1})$ times a uniformly smooth function
+of $r_x/(Cu_0)$ and $r_y/(Bu_0R)$, supported in $[-2,2]^2$.
+This follows by differentiating the second weight in the convolution.
+
+We aim to prove
+\begin{equation}\label{target}
+ \mathcal V\ll\frac{T_0}{BC R}.
+\end{equation}
+The zero shift already satisfies this estimate. Fix a sufficiently
+large absolute constant $A$. Shifts with $|r_y|\le A B u_0$
+also satisfy it. For nonzero shifts in this strip use \eqref{fold}
+at $T=p|\delta|\ll_A T_0$. There are $O_A(BCu_0^2)$ shifts,
+and the fraction on this scale with $T\le tT_0$, for $0<t\le1$,
+is $O_A(t)$ by counting integer pairs and omitting the origin.
+Consequently the average of $T^{-5/6}$ is $O_A(T_0^{-5/6})$.
+The bound follows since $T_0^{-5/6}\ll C^{-1}$ and $T_0\gg B$.
+In particular this proves \eqref{target} for $R=1$.
+
+
+\section{The critical value in two varying parameters}
+The remaining shifts have a predominant $y$ component.
+Insert a smooth partition of unity in $r_y/(Bu_0)$ to separate the
+strip just treated from dyadic intervals with $r_y\asymp B u$,
+$A u_0/4\le u\ll u_0 R$. Negative $r_y$ follow by conjugation
+and $r\mapsto-r$. Write
+\[
+ \rho=\frac{r_y}{B u},\quad \theta=\frac{r_x}{C u},\quad
+ s=q u,\quad T=p u,\qquad d=(\theta,\rho).
+\]
+Here $1/2<\rho<2$, $\theta$ is as small as desired by increasing $A$,
+and $s=o(1)$. The phase in \eqref{expand} is $T P(\xi;\rho,s)$ with
+\[
+ P(\xi;\rho,s)=\frac{\zeta(\xi+s d/2)-\zeta(\xi-s d/2)}s
+\]
+extended smoothly at $s=0$. After Poisson summation in $\xi$, each
+$m=(m_x,m_y)\in\Z^2$ contributes the character
+$\e(q(m_x r_x+m_y r_y)/2)$ times an integral of phase
+\[
+ T\big(P(\xi;\rho,s)-\nu\cdot\xi\big),\qquad
+ \nu=(C m_x,B m_y)/T .
+\]
+In particular $\nu$ is constant as $q$ and $r_y$ vary on this box.
+
+At $\xi=(1,1)$, $\rho=1$, $\theta=s=n/Q^2=0$ the Hessian
+of $P$ is the positive definite matrix
+\[
+ M_0=\begin{pmatrix}54&-42\\-42&33\end{pmatrix}.
+\]
+We may split $1/2\le\rho\le2$ into a bounded number of sufficiently
+short overlapping intervals with smooth cutoffs. On each, for
+$\nu$ in a fixed small neighborhood of the central gradient, there
+is a unique smooth stationary point $\xi_*$ on an enlarged box by
+the implicit function theorem. Use support sufficiently small
+so frequencies outside that neighborhood are nonstationary.
+Define $V(\rho,s)=P(\xi_*;\rho,s)-\nu\cdot\xi_*$.
+Uniform stationary phase in two variables now gives
+\begin{equation}\label{critical}
+ D_{q,r}= T^{-1}
+ \sum_{m}\e\left(\frac{q(m_xr_x+m_y r_y)}2+T V(\rho,s)\right)
+ a(\rho,s;\theta,\nu)+O((BC)^{-1})
+\end{equation}
+on each interval, where $a$ is uniformly smooth.
+Indeed $T\gg B\ge C$ so there are $O(T^2/(BC))$ relevant
+frequencies and the error is $O(T^{-2})$ per frequency.
+The nonstationary integrals, including all large $\nu$, are
+$O_N(T^{-N}(1+|\nu|)^{-N})$ by integration by parts. The leading
+amplitude is supported where the stationary point meets the initial
+support, so all cutoffs can be taken smooth.
+
+Two derivatives of $V$ at fixed $\nu$ satisfy
+\begin{equation}\label{derivs}
+ |V_{\rho\rho\rho}|\asymp1,\qquad |V_{\rho ss}|\asymp1.
+\end{equation}
+At the central configuration put $g=(\zeta_0)_Y$ and
+$\nu=\nabla g=(6,-3)^t$.
+For $s=\theta=n/Q^2=0$ the critical equation is
+$\rho\nabla g(\xi_*)=\nu$. Hence $\pa_\rho\xi_*$
+at $\rho=1$ equals $b=-M_0^{-1}\nu=(-4,-5)^t$.
+Using stationarity to differentiate the value gives
+\[
+ V_{\rho\rho\rho}=3 b^t M_0 b+D^3g[b,b,b]=27-45=-18 .
+\]
+For the mixed derivative, the coefficient of $s^2$ in $P$
+is $\rho^3(\zeta_0)_{YYY}/24$ at $\theta=n/Q^2=0$.
+The stationary value has the same coefficient evaluated at the
+unperturbed stationary point. Thus centrally
+\[
+ V_{\rho ss}=\frac{3(\zeta_0)_{YYY}+
+                   b^t\nabla(\zeta_0)_{YYY}}{12}
+ =\frac{3\cdot33+(-4,-5)\cdot(498,-423)}{12}
+ =\frac{37}{2}.
+\]
+For an arbitrary central $\rho_0$ in $[1/2,2]$ take
+$\nu=\rho_0\nabla g(1,1)$. The two values scale by $\rho_0^{-2}$
+and $\rho_0^2$ respectively, by setting $\rho=\rho_0 r$
+and factoring out $\rho_0$. This proves \eqref{derivs} by continuity
+on the required neighborhoods, shrinking all fixed supports if needed.
+Also $V$ is even in $s$ since $P$ is even.
+
+\section{Averaging the denominator and the shift together}
+Put $J=B u$ and $\lambda=M u$. For each fixed $r_x,m$ and dyadic
+interval above, we show that
+\begin{equation}\label{mixed}
+ \frac{1}{MJ}\left|\sum_{q,r_y} b_0(q/M,r_y/J)
+ \e\left(T V(r_y/J,q u)+\frac{q(m_xr_x+m_y r_y)}2\right)\right|
+ \ll K^{-1/2}.
+\end{equation}
+Here $b_0$ is any uniformly smooth weight compactly supported on
+the indicated product of intervals. All smoothness statements use
+the displayed normalized variables. In particular the bound can
+absorb the smooth cutoffs and the normalized factors of $c_r$ and $a$.
+For bounded $K$ the estimate is immediate.
+
+We use ordinary Weyl differencing in $r_y$, keeping the sum over
+$q$ inside each correlation. In detail, average over the first
+$\lfloor K\rfloor$ integer translates in $r_y$, apply Cauchy--Schwarz
+on the joint box of $q,r_y$, and expand. This bounds the square of
+the left side of \eqref{mixed} by
+\[
+ O(K^{-1})+
+ O\left(K^{-1}\sum_{1\le k\le K} |S_k|\right),
+\]
+where $S_k$ is the normalized sum over $q,r_y$ of the product of
+the summand shifted by $k$ and its unshifted conjugate. The support
+enlargement is harmless since $K/J=o(1)$.
+With $v=q/M$ the phase of $S_k$ is
+\[
+ \frac{q m_y k}{2}
+ +D_1 G(v,\rho),\qquad
+ D_1=\frac{kT}{J}=\frac{kp}{B},\qquad
+ G(v,\rho)=\int_0^1 V_\rho(\rho+t k/J,\lambda v)\,\dd t.
+\]
+The first term is linear. By \eqref{derivs}, evenness in $s$
+and the smallness of $\lambda$,
+\begin{equation}\label{scales}
+ |G_{\rho\rho}|\asymp1,\qquad
+ |G_{vv}|\asymp\lambda^2,\qquad
+ G_{v\rho}=O(\lambda^2).
+\end{equation}
+All derivatives of fixed order are bounded, and those involving
+at least one $v$ derivative are $O(\lambda^2)$.
+
+
+Poisson summation in both grid variables gives
+\begin{equation}\label{dual}
+ |S_k|\ll\frac{(1+D_1\lambda^2/M)(1+D_1/J)}{D_1\lambda}.
+\end{equation}
+Here are details for the unequal derivative scales. In the integrals
+of phase $D_1G-\ell_1 v-\ell_2\rho$ the dual frequencies have
+spacings $M,J$, with an arbitrary translation in the first coordinate.
+First suppose $D_1\lambda^2\ge1$. In the box
+$|\ell_1|\ll D_1\lambda^2$, $|\ell_2|\ll D_1$,
+one-dimensional stationary phase in $\rho$ costs $O(D_1^{-1/2})$
+and leaves a uniformly smooth amplitude in $v$, with error
+$O(D_1^{-3/2})$. As in the grid estimate, enlarge the support
+neighborhoods before using the implicit function theorem, partitioning
+into finitely many small boxes. Frequencies outside the relevant
+derivative ranges are nonstationary. On eliminating $\rho$ the
+second derivative of the remaining phase is
+\[
+ D_1\left(G_{vv}-\frac{G_{v\rho}^2}{G_{\rho\rho}}\right)
+ \asymp D_1\lambda^2
+\]
+in absolute value. The second derivative integral test gives the
+additional factor $O((D_1\lambda^2)^{-1/2})$. This proves the
+required integral bound on that box.
+
+For $|\ell_1|$ beyond a sufficiently large multiple of
+$D_1\lambda^2$, integrate by parts in $v$ first. The new amplitude
+and any fixed number of its $\rho$ derivatives are
+$O_N(|\ell_1|^{-N})$ because every derivative of $G_v$ is
+$O(\lambda^2)$. The $\rho$ integral still saves $D_1^{-1/2}$
+by the second derivative estimate, or $O_N(|\ell_2|^{-N})$ when
+$|\ell_2|$ exceeds a sufficiently large multiple of $D_1$.
+With only $|\ell_2|$ large, integration by parts there suffices.
+Summation of these tails is admissible in \eqref{dual}. If
+$D_1\lambda^2<1$ we use Poisson only in $\rho$ and the second
+derivative estimate there, bounding the result by
+$O((1+D_1/J)D_1^{-1/2})$, which also implies \eqref{dual}.
+
+Expanding the right side of \eqref{dual} yields
+\[
+ |S_k|\ll
+ \frac{B}{kp M u}+\frac{kp}{B^2}+u+\frac1{B M u^2}
+ \ll \frac1{kM} + k|j|Q^{-1/3}+u+\frac{|j|^{2/3}}M .
+\]
+Here $u\gg u_0=p^{-1/3}$. Every term is $O(K^{-1})$ for
+$k\le K$ with $K>1$, since $K\le M |j|^{-2/3}$,
+$K^2|j|\le Q^{1/3}$ and $u\ll u_0 K^{1/4}$.
+This proves \eqref{mixed}.
+
+\section{Completion of the estimates}
+For the part of \eqref{expand} in one dyadic $u$ range, there
+are $O(Cu_0)$ choices for $r_x$ and $O(T^2/(BC))$ frequencies
+in \eqref{critical}. Use \eqref{mixed} after the two-dimensional
+stationary phase step. This bounds that part by
+\[
+ \ll\frac{Cu_0\cdot B u}{BCu_0^2 R}
+       \left(\frac{T}{BC\sqrt K}+\frac1{BC}\right).
+\]
+The first term in parentheses is the main oscillatory bound and
+the second accounts for the stationary phase errors. Sum these
+geometrically over $u\ll u_0 R$. With $R=K^{1/4}$ we get
+\[
+ \mathcal V\ll\frac{T_0}{BC R}
+ +\frac{T_0 R}{BC\sqrt K}+\frac1{BC}\ll\frac{T_0}{BC R}.
+\]
+This proves \eqref{target} and, by \eqref{cs},
+\[
+ \sum_{M\le q<2M}|U_{q,j}|
+ \ll_{n,\eps} Q^\eps M Q^{-1/4}|j|^{1/3} K^{-1/8}.
+\]
+We have
+\[
+ K^{-1/8}\le \min\big\{1,\ Q^{-1/48}|j|^{1/16}
+                                  + M^{-1/8}|j|^{1/12}\big\}.
+\]
+Sum over $0<|j|\le3H$ and dyadically over $M\le L$, using the
+positive powers of $M$ in both terms. This proves
+Theorem~\ref{blocks} and hence Theorem~\ref{main}.
+
+\paragraph{Scope.}
+This argument controls a collection of rational arcs whose total length
+is $O(LH/Q)$. Its small measure does not account for the asymptotic:
+the sum there already gives the full leading constant from the real
+and local densities. The missing step is to exclude a cancellation of
+that constant by the complementary signed integral. Neither the bound
+on correlations within these arcs nor the positivity of the counting
+function supplies such an exclusion.
+\begin{thebibliography}{9}
+\bibitem{Pointwise} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Pointwise.tex}
+{The singular series at a fixed integer}, Theorem 1. Research draft.
+\bibitem{Long} skatefunktion, companion draft
+\texttt{LongShifts.tex}, real-variable estimate in the proof of Lemma 1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Norm}{\mathrm N}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries Nonconstant Fourier modes of the shift\\[4pt]
+\large A wider range of pointwise cancellation and a mean estimate at larger denominators}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Keep $n$ fixed. We bound the nonconstant rational Fourier modes of
+the difference of two moduli in a signed correlation of modular
+square roots. The bound is uniform up to denominators $Q^{9/32}$
+coprime to $6n$ and holds on average over reduced fractions in every
+larger dyadic range. Both estimates allow arbitrary sharp intervals
+of shifts. We combine the density calculation in \emph{Long shifts of
+modular square roots} with a periodic differencing argument,
+quadratic completion and a large sieve estimate for both factors. The
+zero mode remains uncontrolled by this method.
+\end{abstract}
+
+\section{Results}
+
+Use the notation of \cite{Long}. Thus $n$ is a fixed positive integer,
+$Q$ is a large integer, $B=Q^{2/3}$, $C=Q^{1/2}$,
+$\xi=(Y,X)=(y/B,x/C)$, $\zeta_u=(Y^3-X^4-u)^{1/2}$ and
+$D=y^3-x^4-n$. The weight $w(\xi)$ is smooth, nonnegative,
+positive at $(2^{1/3},1)$ and supported in a sufficiently small fixed
+neighborhood of that point. Write $\e(t)=\exp(2\pi i t)$,
+$\e_m(t)=\e(t/m)$. For $Q\le q<2Q$, define
+\begin{align*}
+ R&=Q^{-1/6}\sum_{y,x} w(\xi)\mathbf1_{D\text{ a square}},\\
+ U(q,h)&=\frac{\phi(h/H-\beta)}{HBC}
+ \sum_{y,x}w(\xi)\sum_{\substack{r\bmod q\\r^2\equiv D\bmod q}}
+     \e_q\big(h(r-\sqrt D)\big),\qquad
+ A(q)=Q\sum_h U(q,h).
+\end{align*}
+Here $2\le|\beta|\le4$, $\phi$ is an even nonnegative smooth bump
+supported in $(-1,1)$ with integral one, and throughout
+\[
+ T=Q^{1/256},\qquad H=Q/T.
+\]
+We allow independent choices of $\phi,\beta$ in the two factors.
+For example the two frequencies can be separated by a fixed
+positive multiple of $H$. For any interval $J\subset[-1,1]$ put
+\[
+ \mathcal C(\theta,J)=\frac1{Q^2}
+ \sum_{\substack{Q\le q,q'<2Q\\ (q-q')/Q\in J}}
+  \e\big(\theta(q-q')\big)A_1(q)\overline{A_2(q')}.
+\]
+Equivalently this is the sum of the products
+$U_1(q,h)\overline{U_2(q',h')}$ times the given factor,
+with the frequencies summed independently. There is no
+restriction on the position or length of $J$.
+
+\begin{theorem}\label{main}
+For every $\eps>0$, uniformly in reduced fractions $a/d$ with
+$1<d\le Q^{9/32}$ and $(d,6n)=1$,
+\[
+ \sup_J |\mathcal C(a/d,J)|
+ \ll_{n,\eps} Q^\eps\big(Q^{-1/19968}+(1+R)Q^{-1/256}\big).
+\]
+For every $L\ge Q^{9/32}$ one has
+\[
+ \frac1{L^2}\sum_{L<d\le2L}\sum_{a\bmod d}^*
+       \sup_J|\mathcal C(a/d,J)|
+ \ll_{n,\eps} (1+R)^2 Q^{-7/128+\eps}.
+\]
+The second estimate has no coprimality restriction on $d$.
+\end{theorem}
+
+In particular if $n$ has only finitely many positive representations
+then $R$ is eventually zero. Every nonzero reduced mode in the first
+range obeys a power saving. In every larger dyadic range the proportion
+of reduced modes for which the supremum exceeds $Q^{-1/128}$ is then
+$O_{n,\eps}(Q^{-3/64+\eps})$, by the elementary asymptotic for the
+summatory totient. These statements concern a fixed target, including
+a hypothetical exceptional one.
+
+The method also strengthens the residue-class result of \cite{Long}.
+Let $\mathcal D_{d,r}(J)$ denote $\mathcal C(0,J)$ with the additional
+restriction $q-q'\equiv r\bmod d$ in the sum. Write
+$P(J)=\int_J(1-|t|)\,\dd t$ and let $c_n>0$ be the constant of
+\cite{Long}.
+
+\begin{theorem}\label{classes}
+For $1\le d\le Q^{11/64}$ coprime to $6n$,
+\[
+ d\mathcal D_{d,r}(J)=P(J)(R-c_n)^2+
+ O_{n,\eps}\left((1+R)Q^\eps
+        \big(P(J)T^{-1/78}+Q^{-3/16}dT^2\big)\right).
+\]
+The exponent $1/78$ can be replaced by $1/13$ for squarefree $d$,
+and by $1/6$ for $d=1$.
+\end{theorem}
+
+The conclusions leave room for a common component
+$P(J)(R-c_n)^2$. They cannot force $R>0$.
+
+\section{A bound for periodic coefficients}
+
+We use the real-variable estimate from the proof of
+\cite[Lemma 1]{Long}. If $g$ is a divided first difference of
+$\zeta_u$ in any unit direction with sufficiently small step and
+$|u|$ sufficiently small, then for $\lambda\ge1$,
+\begin{equation}\label{fold}
+ \frac1{BC}\left|\sum_{y,x} W(\xi)\e(\lambda g(\xi))\right|
+ \ll (1+\lambda/B)\left(C^{-1}+\lambda^{-5/6}\right)
+\end{equation}
+for uniformly smooth amplitudes supported in the small box. This
+bound uses stationary phase and a count of dual grid points near
+the two folds. As in \cite{Arcs}, one can take differences along
+multiples of a period while the final sum runs along the full grid.
+
+\begin{lemma}\label{period}
+Let $P(y,x)$ have period $m$ in both arguments, with
+$\mathcal N(P)^2=m^{-2}\sum_{y,x\bmod m}|P(y,x)|^2$. For
+$m\le Q^{3/10}$ and $1\le |j|\le Q^{1/3}$,
+\[
+ \frac1{BC}\left|\sum_{y,x}P(y,x) W(\xi)
+                  \e(-jQ\zeta_u/m)\right|
+ \ll\mathcal N(P)\, Q^{-1/4}|j|^{1/3}.
+\]
+\end{lemma}
+\begin{proof}
+Set $\Delta=(|j|Q)^{-1/3}$, $V_1=\lfloor B\Delta\rfloor$,
+$V_2=\lfloor C\Delta\rfloor$. Both tend to infinity.
+Average the translated amplitudes and phases over shifts
+$(m h_1,m h_2)$ with $1\le h_l\le V_l$. Periodicity keeps $P$ fixed.
+The normalized coordinates move by $O(m\Delta)=o(1)$.
+Cauchy--Schwarz separates the coefficient at cost $O(\mathcal N(P))$
+by covering the enlarged box by full periods. After squaring, the
+other factor is bounded by a constant times $1/(V_1V_2)$ plus
+the sum of the normalized absolute difference sums divided by
+$V_1V_2$. For a nonzero difference $(h_1,h_2)$ the oscillation
+parameter in \eqref{fold} is
+\[
+ \lambda=|j|Q\sqrt{(h_1/B)^2+(h_2/C)^2}
+ \ll M_0=(|j|Q)^{2/3}.
+\]
+The cancellation of $m$ here is essential. Also $\lambda\ge Q^{1/3}$
+and there are $O(tV_1V_2)$ nonzero differences with
+$\lambda\le tM_0$ for $0<t\le1$. The average of \eqref{fold}
+is therefore $O(M_0/(BC)+1/C+M_0^{-5/6}+M_0^{1/6}/B)$.
+Including the zero difference costs $O(Q^{-1/2}|j|^{2/3})$
+in total. Take square roots.
+\end{proof}
+
+\section{Two types of periodic coefficient}
+
+For $k\ne0$ let $s=|k|$, $m=sd$. The divisor relation
+$D-z^2=kq$ plus $q\equiv r\bmod d$ is equivalent to
+$D-z^2\equiv kr\bmod m$ with $q=(D-z^2)/k$.
+Define
+\begin{align}
+ P^{(r)}_{m,j}(y,x)
+   &=\sum_{\substack{v\bmod m\\v^2\equiv D-kr\bmod m}}\e_m(jv),
+       \label{classP}\\
+ P^{[a]}_{m,j}(y,x)
+   &=\frac1d\sum_{\substack{v\bmod m\\v^2\equiv D\bmod s}}
+         \e_m\big(jv+\operatorname{sgn}(k)a(D-v^2)\big).
+       \label{twistP}
+\end{align}
+The second equals $d^{-1}\sum_{r\bmod d}\e_d(ar)P^{(r)}_{m,j}$.
+Both coefficients have period $m$ in both variables.
+
+\begin{lemma}\label{coeff}
+For $j\ne0$ and $(a,d)=1$,
+\[
+ \mathcal N(P^{(r)}_{m,j})\ll_\eps m^\eps(m,j),
+ \qquad
+ \mathcal N(P^{[a]}_{m,j})\ll_{n,\eps} m^\eps
+                          \left(\frac{(s,d)}d\right)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+For \eqref{classP} work prime by prime. Modulo $p^b$ the roots
+of a square congruence are a union of at most four cosets,
+each of size $p^t$ for some $0\le t\le b/2$.
+For a zero right-hand side this is immediate with $t=\lfloor b/2\rfloor$.
+Otherwise remove the even valuation $2t$ and use the bound of four
+for unit roots. Each coset sums to zero unless $p^t\mid j$.
+The bound follows pointwise by multiplication.
+
+For \eqref{twistP} put $v=v_0+s l$ for a root class $v_0\bmod s$.
+Apart from a phase of modulus one, the sum over $l\bmod d$
+is a quadratic sum with quadratic coefficient $-\operatorname{sgn}(k)a s$.
+Its magnitude is at most $\sqrt{2d(s,d)}$ by differencing and
+orthogonality. The number of root classes modulo $s$ is
+$O_\eps(s^\eps(D,s)^{1/2})$ by the same local count as before.
+The mean of $(D,s)$ over $y,x\bmod s$ is $O_{n,\eps}(s^\eps)$:
+for each $b\mid s$ there are $O_{n,\eps}(b^{1+\eps})$ pairs
+modulo $b$ with $b\mid D$. Indeed at primes $p\nmid6n$ there
+are at most $3p$ pairs modulo $p$ and all are nonsingular.
+At each bad prime $p$, once the exponent exceeds $v_p(n)$,
+either $3v_p(y)\le v_p(n)$ or $4v_p(x)\le v_p(n)$.
+Fix the other coordinate and remove the bounded valuation,
+leaving a unit cube or fourth-power congruence with boundedly
+many lifts by the structure of the unit group. Smaller exponents
+are absorbed into the constant. Multiplying these counts and
+using $(D,s)\le\sum_{b\mid s,\ b\mid D}b$ proves the mean bound.
+The factor $1/d$ in \eqref{twistP} now gives the assertion.
+\end{proof}
+
+\section{Sharp intervals for the modulus}
+
+We recall the arithmetic quantity of \cite{Long}. Let
+$\rho_v(b)=b^{-2}\#\{(y,x,z)\bmod b:y^3-x^4-z^2\equiv v\bmod b\}$
+and let $\Phi$ be the inverse Fourier transform of $\phi$ with
+kernel $\e(t\xi)$. Write $\Psi(t)=\Phi(t)\e(\beta t)$ and
+\[
+ \B_r(d)=\sum_{k\ne0} \rho_{n+kr}(|k|d)
+   \int \frac{w(\xi)}{2\zeta_0}
+        \Psi\left(-\frac{k}{2T\zeta_0}\right)\dd\xi,\qquad
+ \B^{[a]}(d)=\frac1d\sum_{r\bmod d}\e_d(ar)\B_r(d).
+\]
+By \cite[Lemma 3]{Long}, for $(d,6n)=1$,
+\begin{equation}\label{filter}
+ \B_r(d)=\B+O_{n,\eps}\big((dT)^\eps T^{-1/156}\big),
+ \quad \frac1d\sum_r\B_r(d)=\B=-c_n+O_n(T^{-1/6}).
+\end{equation}
+The first exponent improves to $1/26$ for squarefree $d$.
+These estimates concern the short sum alone, so are independent
+of the parameter restrictions of the correlation theorem there.
+Complex conjugation handles the two signs of $\beta$.
+
+For an interval $I\subset[1,2]$ define
+\[
+ S_r(I)=\frac dQ\sum_{\substack{q/Q\in I\\ q\equiv r\bmod d}} A(q),
+ \qquad
+ S^{[a]}(I)=\frac1Q\sum_{q/Q\in I} \e_d(aq) A(q)
+\]
+with $Q\le q<2Q$ throughout.
+\begin{lemma}\label{sharp}
+For $(d,6n)=1$, uniformly in $I$,
+\begin{align}
+ S_r(I)&=|I|(R+\B_r(d))+
+    O_{n,\eps}(Q^{-3/16+\eps}dT), && d\le Q^{11/64},
+       \label{sharp1}\\
+ S^{[a]}(I)&=|I|\B^{[a]}(d)+
+    O_{n,\eps}(Q^{-3/16+\eps}d^{5/8}T),
+      &&1<d\le Q^{9/32},\quad(a,d)=1.
+       \label{sharp2}
+\end{align}
+\end{lemma}
+\begin{proof}
+For smoothing, extend $A(q)$ by its defining formula to $1/2\le q/Q\le5/2$.
+Use a smooth modulus weight $\omega(q/Q)$ supported in $[1/2,5/2]$
+in place of the restriction to $I\cap[1,2)$, with
+$\|\omega\|_\infty\ll1$ and $\|\omega^{(i)}\|_1\ll_i J_0^{i-1}$
+for $i\ge1$, choosing
+\[
+ J_0=Q^{3/16}/d\quad\text{for classes},\qquad
+ J_0=Q^{3/16}/d^{5/8}\quad\text{for twists}.
+\]
+Both are at least one. As in \cite[Lemma 4]{Long}, Poisson summation
+in $h$ gives a sum over $z$ with $q\mid D-z^2$ and factor
+$\Psi(H(z-\sqrt D)/q)$. The term $z=\sqrt D$ contributes
+$R\int\omega$ in \eqref{sharp1} and zero in \eqref{sharp2},
+up to $O(dR/Q)$ in both cases. This error is admissible since
+$R\ll_\eps Q^{1/2+\eps}$ by the divisor bound on representations
+of each $y^3-n$ as a sum of two squares. It also holds with the
+original sharp endpoints, with $|I|$ in place of $\int\omega$.
+
+When $D$ is a square the term $z=-\sqrt D$ is negligible by Schwartz
+decay, since $2H\sqrt D/q\asymp H$. For the remaining terms put
+$k=(D-z^2)/q$, so $k\ne0$. Restrict
+smoothly to $z/Q$ near the range of $\sqrt D/Q$ and
+$|k|\le T Q^\eta$ with negligible error by Schwartz decay, where
+$0<\eta<1/200$ is fixed. Split $z$ into residue classes modulo
+$m=|k|d$, apply Poisson summation in $z$ and put $v=q/Q$ in
+the integrals. This yields for a mode $j$ and each $k$ the term
+\begin{equation}\label{term}
+ \frac1{BC}\int\omega(v)\sum_{y,x}P_{m,j}(y,x)
+   W_k(\xi,v)\e(-jQ Z_k/m)\,\dd v ,
+\end{equation}
+with $P$ respectively \eqref{classP} or \eqref{twistP}, and
+\[
+ Z_k=\zeta_{(n+kQv)/Q^2},\qquad
+ W_k=\frac{w(\xi)}{2Z_k}
+       \Psi\left(-\frac{k}{T(Z_k+\zeta_{n/Q^2})}\right).
+\]
+Indeed the absolute Jacobian is $|k|/(2Z_k)$ and the Poisson
+factor is $1/(|k|d)$. Derivatives of $W_k$ are bounded to every
+fixed order with arbitrary decay in $k/T$. The zero mode is
+$(\int\omega)\B_r(d)$ or $(\int\omega)\B^{[a]}(d)$ after summation
+in $k$, up to $O_{n,\eps}(Q^{-1+\eps}T^2)$, exactly as in
+\cite[Lemma 4]{Long}. This uses only $m/C$ small by a fixed power,
+$\rho_{n+kr}(m)\ll_{n,\eps}m^\eps$, and the replacement of $Z_k$
+by $\zeta_0$. In particular it holds in the larger ranges here.
+
+For $j\ne0$ the phase derivative in $v$ is
+$\operatorname{sgn}(k)j/(2dZ_k)$. Integrate by parts in $v$,
+before estimating the spatial sums. With the indicated smoothness
+costs this truncates $|j|$ at $dJ_0Q^\eta$ with negligible loss.
+Both $m\le Q^{3/10}$ and $|j|\le Q^{1/3}$ in the remaining ranges.
+Lemma~\ref{period} after zero, one or many integrations bounds
+\eqref{term} by
+\[
+ O_N\left(Q^{-1/4}|j|^{1/3}\mathcal N(P_{m,j})
+ (1+|k|/T)^{-N}\min(1,d/|j|)(1+|j|/(dJ_0))^{-N}\right).
+\]
+With \eqref{classP} use
+$\sum_{1\le j\le Y}(m,j)\ll_\eps m^\eps Y$ by divisor summation.
+With \eqref{twistP} use
+$\sum_{1\le k\le Y}(k,d)^{1/2}\ll_\eps d^\eps Y$.
+Thus Lemma~\ref{coeff} and dyadic summation give respectively
+\[
+ \ll_{n,\eps} Q^{-1/4+\eps}T J_0^{1/3}
+ \begin{cases}
+ d^{4/3},&\text{for classes},\\
+ d^{5/6},&\text{for twists} .
+ \end{cases}
+\]
+These bounds are $O_{n,\eps}(Q^\eps T/J_0)$ by the choice of $J_0$.
+
+Smooth the endpoints at scale $1/(10J_0)$. As in \cite{Long},
+the nonzero $k$ terms in the endpoint error are dominated by two
+smooth bumps of integral $O(1/J_0)$ with a nonnegative Schwartz
+majorant of $|\Psi|$. In \eqref{sharp1} use the same class argument
+for the majorant. Its zero mode costs $O_{n,\eps}(Q^\eps T/J_0)$
+by the density bound and its nonzero modes satisfy the estimates
+above. In \eqref{sharp2} take absolute values of the twists and
+use the argument with modulus filter $d=1$ and the current $J_0$
+in the majorant estimate. The nonzero modes then cost
+$O_{n,\eps}(Q^{-1/4+\eps}T J_0^{1/3})$, which suffices since
+$J_0\le Q^{3/16}$. This also handles the change in the integral
+of the smoothing weight. The exact square term was already handled
+separately. This proves the lemma.
+\end{proof}
+
+\section{Correlations and the large sieve}
+
+The same positive majorant as above gives
+\begin{equation}\label{mass}
+ Q^{-1}\sum_q |A(q)-R|\ll_{n,\eps} Q^\eps T .
+\end{equation}
+For \eqref{mass} use the full interval, $d=1$, and observe that
+the exact square contributes $R$ for each $q$.
+For $1<d\le Q^{9/32}$ in Theorem~\ref{main}, sum in $q$ first
+using \eqref{sharp2} with $I=[1,2]\cap(q'/Q+J)$. The accumulated
+error is $O_{n,\eps}(Q^{-3/16+\eps}d^{5/8}T(T+R))$
+by \eqref{mass}. The length $|I|$ has uniformly bounded variation
+as a function of $q'/Q$ and integral $P(J)$. Partial summation
+in $q'$ with \eqref{sharp2} therefore gives
+\[
+ \mathcal C(a/d,J)=P(J)\B^{[a]}_1(d)\overline{\B^{[a]}_2(d)}
+  +O_{n,\eps}(Q^{-3/16+\eps}d^{5/8}T(T+R)).
+\]
+The arithmetic factors are $O_{n,\eps}(Q^\eps T^{-1/156})$
+by \eqref{filter}. Now $T^{-1/78}=Q^{-1/19968}$ and
+$Q^{-3/16}d^{5/8}T^2\le Q^{-1/256}$.
+This proves the first bound of Theorem~\ref{main}.
+
+For Theorem~\ref{classes} use \eqref{sharp1} in both variables,
+first at the residue $q'+r$ and then on each residue class of $q'$.
+The same bounded-variation argument gives
+\[
+ d\mathcal D_{d,r}(J)=
+ \frac{P(J)}d\sum_{b\bmod d}
+ (R+\B_{b+r}^1(d))\overline{(R+\B_b^2(d))}
+ +O_{n,\eps}\big(Q^{-3/16+\eps}dT(T+R)\big),
+\]
+where superscripts distinguish windows. Expand around the exact
+class means in \eqref{filter}. The errors in the arithmetic factors
+enter as a product because their individual class means vanish.
+This proves the stated bound.
+
+For larger denominators set $b_q=A_1(q)/Q$.
+Subtract the term $z=\sqrt D$ and discard $z=-\sqrt D$ by the
+same Schwartz bound. For each $q$ the remaining summands have
+$y^3-x^4-z^2=n+kq$ with $k\ne0$.
+For each $y$ the count of $x,z$ is $O_\eps(Q^\eps)$ by the
+two-square divisor bound on the truncated support. Thus
+$|A_1(q)-R|\ll_{n,\eps}Q^{1/2+\eps}T$ by summing in $y$ and $k$,
+including the normalization $Q/(BC)$. Using \eqref{mass},
+\begin{equation}\label{sq}
+ \sum_q|b_q|^2\ll_{n,\eps}Q^{-1/2+\eps}T^2+R^2/Q .
+\end{equation}
+
+Write $b_q^{(i)}=A_i(q)/Q$, $F_i(t)=\sum_q b_q^{(i)}\e(tq)$.
+The reduced fractions $\theta$ in the dyadic range of Theorem~\ref{main}
+are separated on the circle by at least $1/(4L^2)$. Thus for every $t$,
+\begin{equation}\label{max}
+ \sum_\theta |F_i(t+\theta)|^2
+ \ll (L^2+Q)\sum_q|b_q^{(i)}|^2.
+\end{equation}
+Indeed take disjoint arcs of length $1/(8L^2)$ around the translated
+sample points. Bound the squared value at the center by the arc mean
+plus $2\int_{\rm arc}|F_i F_i'|$. Summing, using Cauchy--Schwarz and
+Parseval, gives \eqref{max}.
+
+For $K_J(t)=\sum_{|r|\le Q,\ r/Q\in J}\e(-rt)$, orthogonality gives
+\[
+ \mathcal C(\theta,J)=\int_{-1/2}^{1/2}K_J(t) F_1(t+\theta)
+                  \overline{F_2(t+\theta)}\,\dd t .
+\]
+The geometric series bound $|K_J(t)|\ll\min(Q,1/|t|)$ here
+is independent of $J$. We may take the supremum inside the integral
+and then sum over $\theta$. Applying Cauchy--Schwarz to both
+factors at each $t$ and using \eqref{sq} and \eqref{max}, we get
+\[
+ \frac1{L^2}\sum_\theta\sup_J|\mathcal C(\theta,J)|
+ \ll_{n,\eps} Q^\eps (1+Q/L^2)\big(Q^{-1/2}T^2+R^2/Q\big)
+ \ll_{n,\eps}(1+R)^2Q^{-7/128+\eps},
+\]
+since $L\ge Q^{9/32}$. This completes Theorem~\ref{main}.
+These estimates give no saving at $\theta=0$, the frequency
+appearing in the unmodulated signed count.
+
+\begin{thebibliography}{9}
+\bibitem{Long} skatefunktion, \emph{Long shifts of modular square roots},
+companion research draft, 2026.
+\bibitem{Arcs} skatefunktion, \emph{Cancellation across rational arcs},
+companion research draft, 2026.
+\end{thebibliography}
+\end{document}

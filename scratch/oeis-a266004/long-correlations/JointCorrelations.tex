@@ -1,0 +1,498 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Distant correlations at a single target},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{corollary}{Corollary}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sg}{\mathfrak S}
+\title{\color{ink}\bfseries Distant correlations at a single target\\[4pt]
+\large Simultaneous resolution of the modulus and frequency differences}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $n>0$. Take moduli of size $Q^{17/12}$ and frequencies of
+size $Q^{3/4}$ in the comparison between modular and real square
+roots of $y^3-x^4-n$. We estimate correlations after prescribing
+both differences in the pair of indices. The two smoothing lengths
+can be as short as $Q^{1+\epsilon}$ and $Q^{5/12+\epsilon}$,
+uniformly in the centers, including long shifts. The proof uses
+two distinct orthogonality estimates after switching divisors.
+There is a common term. If $n$ is exceptional it is positive on the
+overlap of the weights, even for separated ranges of frequencies
+and moduli. We do not prove that this alternative is impossible.
+\end{abstract}
+
+\section{The frequency rectangle}
+
+Fix real nonnegative smooth functions $\omega,\psi$ compactly
+supported in $(1,2)$ of integral one. Write $\e(t)=\exp(2\pi i t)$
+and use the Fourier transform with negative sign. Let $w(Y,X)$
+be smooth, nonnegative, positive at $(2^{1/3},1)$ and supported
+in a sufficiently small fixed neighborhood of this point. Put
+\[
+ B=Q^{2/3},\quad C=Q^{1/2},\quad S=Q^{17/12},\quad
+ T=Q^{1/4},\quad H=Q/T .
+\]
+On the scaled support, $D=y^3-x^4-n$ is positive and comparable
+with $Q^2$ for large $Q$. Define
+\begin{align*}
+ R&=\sum_{y,x} w(y/B,x/C)\,\mathbf1_{D\ {\rm square}},\\
+ \M_q(h)&=\frac1{BC}\sum_{y,x}w(y/B,x/C)
+       \sum_{r^2\equiv D\bmod q}\e\big(h(r-\sqrt D)/q\big).
+\end{align*}
+The inner sum is over residues. Each square supplies exactly one
+positive $z$ on this support. Let $i=(q,h)$, $p_i=(q/S,h/H)$,
+$W_0(s,t)=\omega(s)\psi(t)$ and
+\[
+ U_i=\frac Q{SH} W_0(p_i)\M_q(h),\qquad
+ \widehat\U(\xi,\lambda)=\sum_i U_i\,\e(-\xi q/S-\lambda h/H).
+\]
+All constants may depend on $n$ and on the fixed weights.
+For $\zeta=(Y^3-X^4)^{1/2}$ let
+\[
+ c_n=\Sg(n)\int\frac{w(Y,X)}{2\zeta}\,\dd Y\,\dd X,\qquad
+ E_Q=Q^{-1/6}R-c_n.
+\]
+Here $\Sg(n)>0$ is specified below.
+
+\begin{theorem}\label{spec}
+Fix $0<\epsilon<1/24$. On the rectangle
+\[
+ \mathcal B=\{|\xi|\le Q^{5/12-\epsilon},\
+               |\lambda|\le Q^{1/3-\epsilon}\}
+\]
+we have, for some $\eta=\eta(\epsilon)>0$,
+\[
+ \left\|\widehat\U-E_Q\widehat W_0\right\|_{L^2(\mathcal B)}
+      \ll Q^{-\eta}.
+\]
+The error bound is uniform without any hypothesis on $R$. The
+same estimate holds on any fixed multiple of this rectangle.
+\end{theorem}
+
+Here is a shift version. Choose a real nonnegative Schwartz function
+$J$ of integral one on $\RR^2$ with Fourier transform compactly
+supported in $[-1,1]^2$. Such a function can be obtained by squaring
+a real band-limited function and normalizing. For
+$r=Q^{-5/12+\epsilon}$ and $v=Q^{-1/3+\epsilon}$ put
+$J_{r,v}(a,b)=(rv)^{-1}J(a/r,b/v)$. Define
+\[
+ \mathcal C_Q(d)=\sum_{i,j} U_i\overline{U_j}
+       J_{r,v}\big(d-(p_i-p_j)\big),
+ \qquad
+ P(d)=\int W_0(s,t)W_0((s,t)-d)\,\dd s\,\dd t.
+\]
+\begin{corollary}\label{shift}
+Uniformly for every $d\in\RR^2$,
+\[
+ \mathcal C_Q(d)= E_Q^2 (J_{r,v}*P)(d)
+                    +O\big((1+|E_Q|)Q^{-\eta}\big).
+\]
+If there are only finitely many representations, then
+$\mathcal C_Q(d)=c_n^2 P(d)+O(Q^{-\eta'})$ for some $\eta'>0$.
+For any fixed shift with $P(d)>0$ and both components nonzero
+the latter main term is strictly positive and comes from distant pairs.
+\end{corollary}
+\begin{proof}
+Fourier inversion and Cauchy--Schwarz give this at once, since
+$\widehat P=|\widehat W_0|^2$ and $\widehat J_{r,v}$ is bounded by
+one and supported on $\mathcal B$.
+The convolution differs from $P$ by $O(r+v)$ by smoothness.
+For a fixed nonzero component, shifts smaller in absolute value
+than half of that component contribute a negligible amount by rapid
+decay and a polynomial bound for the total absolute mass.
+\end{proof}
+
+Thus if the normalized correlation for just one such shift has real
+part bounded above by $c_n^2P(d)-\delta$ for a fixed $\delta>0$ on
+an unbounded sequence, then $R\gg Q^{1/6}$ there. Indeed a sequence
+with $R=o(Q^{1/6})$ would give the excluded limit. The theorem
+estimates the entire error in a joint range of shifts but does not
+give this strict inequality. In particular, arguing that distant
+terms are negligible by independence would be circular.
+
+\section{Arithmetic inputs}
+
+We specify the dependence on earlier papers. Put
+$f(z,y,x)=y^3-z^2-x^4$. For $m=(m_z,m_y,m_x)$ define
+\[
+ K_d(m)=\sum_{a\bmod d}^{*}
+    \sum_{r\bmod d}
+    \e\big((a(f(r)-n)+m\cdot r)/d\big),
+ \quad A_d=d^{-3}K_d(0),\quad W(d)=d^{-2}\max_m|K_d(m)|.
+\]
+We use the following estimates from the two earlier research drafts
+\cite[Theorem 1]{point} and \cite[Lemma 1]{delta} respectively:
+\begin{equation}\label{inputs}
+ \sum_{d\le X}A_d=\Sg(n)+O_n(X^{-1/6}),\quad \Sg(n)>0,
+ \qquad \sum_{d\le X}W(d)^2\ll_{n,\eps} X^{1+\eps}.
+\end{equation}
+We use $\eps$ for an arbitrarily small loss independent of the fixed
+$\epsilon$. The analytic theorem is subject to these inputs.
+For $k\ge1$ write
+\[
+ P_k(a,b)=k^{-2}\sum_{r\bmod k,\ f(r)\equiv n}
+           \e((a r_y+b r_x)/k),\qquad \rho(k)=P_k(0,0).
+\]
+Grouping the additive characters by reduced denominator gives
+\begin{equation}\label{ar}
+ \rho(k)=\sum_{l\mid k}A_l,\qquad
+ |P_k(a,b)|\le\sum_{\substack{d\mid k\\d\mid a,\ d\mid b}}
+                 \frac{W(k/d)}{k/d}.
+\end{equation}
+Indeed for denominator $l=k/d$ the lifts of the three coordinates
+give $d^3$ times the reduced sum, with the two frequencies divided
+by $d$ if divisible, and zero otherwise.
+
+\section{Switching the divisors with two Fourier variables}
+
+Denote by negligible a term bounded by $O_N(Q^{-N})$ for every $N$.
+Poisson summation in $h$, as in \cite{roots}, yields
+\begin{equation}\label{switch}
+ \widehat\U=\frac{Q^{-1/6}}S\sum_q\omega(q/S)\e(-\xi q/S)
+ \sum_{y,x}w(y/B,x/C)
+ \sum_{\substack{z\in\Z\\q\mid D-z^2}}
+   \widehat\psi\left(\lambda+\frac{H(\sqrt D-z)}q\right).
+\end{equation}
+Use $K_*=Q^{7/12-\epsilon/2}$. Throughout $\mathcal B$, Schwartz
+decay allows us to keep only
+\[
+ |z-\sqrt D|\ll Q^{1-\epsilon/2},\qquad
+ k=(D-z^2)/q,\qquad |k|\le K_*
+\]
+up to a negligible error. Indeed $q/H\asymp Q^{2/3}$ and
+$|\lambda|\le Q^{1/3-\epsilon}$. Outside a large fixed multiple of
+the $Q$ range sum the Schwartz tails directly. Within that multiple
+one has $H|\sqrt D-z|/q\gg |k|/T$.
+Insert a smooth cutoff in $z/Q$ supported in the positive reals and
+equal to one on a fixed neighborhood of the limiting support.
+The term $k=0$ contributes $Q^{-1/6}R\,\widehat W_0$ up to a negligible
+error, by ordinary Poisson summation in $q$.
+
+For $0<|k|\le K_*$ we now have $q=(D-z^2)/k$ and the congruence
+$z^2\equiv D\bmod |k|$. Define
+\[
+ R_0=Y^3-X^4-n/Q^2,\quad Z_0=\sqrt{R_0},\quad
+ Z_k=\sqrt{R_0-skS/Q^2}.
+\]
+Both roots are bounded away from zero. Apply Poisson summation in
+$z$ on each residue class, and change variables to $s=q/S$.
+The Jacobian is $|k|S/(2Q Z_k)$, with the sign removed by orientation.
+The transformed argument of $\widehat\psi$ is
+$\lambda+k/(T(Z_0+Z_k))$. For any nonzero dual integer $j$, the
+derivative in $s$ of $-jQZ_k/|k|$ has size $\asymp |j|S/Q$ and
+higher derivatives are $O_i(|j|S/Q)$. The derivatives of order $i$
+of the other factors cost at most
+\[
+ O_i\big((1+|\xi|+K_*^2 S/(TQ^2))^i\big).
+\]
+The last term inside the parentheses has order $Q^{1/3-\epsilon}$
+and $S/Q=Q^{5/12}$. Thus integration by parts gives a negligible
+total from $j\ne0$, uniformly on the full rectangle. No upper bound
+for the number of exact solutions is used besides the trivial one.
+
+Apply Poisson summation in $y,x$ on residue classes modulo $|k|$.
+The prefactors cancel since $BC=Q^{7/6}$. The new expression for
+the $k\ne0$ part is the sum over $k$ and $a,b\in\Z$ of
+\begin{equation}\label{int}
+ P_{|k|}(a,b)
+ \int \omega(s)\e(-\xi s)\frac{w(Y,X)}{2Z_k}
+ \widehat\psi\left(\lambda+\frac{k}{T(Z_0+Z_k)}\right)
+ \e\left(-\frac{aBY+bCX}{|k|}\right)\,\dd Y\,\dd X\,\dd s.
+\end{equation}
+
+\section{Keeping the zero mode exact}
+
+For $v=k/T$ and $\gamma=TS/Q^2$ extend the integrand at $a=b=0$
+to real $v$, writing $Z(v)=\sqrt{R_0-\gamma s v}$. Use a smooth
+cutoff $\chi(\gamma v)$ equal to one near zero and supported in a
+small fixed neighborhood there. Write
+\[
+ g(v;s,\lambda)=\chi(\gamma v)\int\frac{w(Y,X)}{2Z(v)}
+ \widehat\psi\left(\lambda+\frac{v}{Z_0+Z(v)}\right)\,\dd Y\,\dd X.
+\]
+Uniformly in $1\le s\le2$ this is Schwartz jointly in $v,\lambda$,
+also after any fixed number of $s$ derivatives. To see the decay
+in $v$, write out the transform with variable $t\in(1,2)$.
+The $Y$ derivative of the phase is bounded below in absolute
+value by a constant times $|v|$, so integrate by parts in $Y$.
+When $|\lambda|\gg1+|v|$ with a sufficiently large constant,
+use Schwartz decay of $\widehat\psi$ directly. The same arguments
+absorb all polynomial factors from differentiation. This permits
+restoring the omitted $|k|>K_*$ in the zero mode, with negligible error.
+
+For $|\lambda|\le Q^{1/3-\epsilon}$, the $v$ integral of $g$ is negligible.
+Indeed set $u=v/(Z_0+Z(v))$. Then
+\[
+ v=2Z_0u-\gamma s u^2,\quad \dd v=2Z(v)\,\dd u .
+\]
+This cancels the entire denominator. On the new support $v,u$ are
+comparable, and the cutoff may be removed after extending to all
+real $u$, since $1/\gamma=Q^{1/3}$ and the omitted tails of
+$\widehat\psi(\lambda+u)$ are negligible. The full integral vanishes
+as $\psi(0)=0$. This cancellation avoids an estimate by absolute
+values for the variation of the Jacobian.
+
+Subtract a fixed smooth bump of integral one times this negligible
+integral to make the mean exactly zero. This changes all ensuing
+sums negligibly. For this corrected $g$, uniformly with rapid decay
+in $\lambda$, the function $P(t)=\sum_{j\in\Z\setminus\{0\}}g(jt)$
+equals $-g(0)+O_N(t^N)$ near zero by Poisson summation, and is rapidly
+decreasing at infinity. The derivatives of the remainders satisfy
+the corresponding bounds. By \eqref{ar}, \eqref{inputs} and partial
+summation,
+\[
+ \sum_{k\ne0}\rho(|k|)g(k/T)
+  =\sum_{d\ge1} A_d P(d/T)
+  =-\Sg(n)g(0)+O_N(T^{-1/6}(1+|\lambda|)^{-N}).
+\]
+Indeed the error is bounded using
+$\int_0^\infty t^{-1/6}|P'(t)|\,\dd t$.
+The value $g(0)$ is $\widehat\psi(\lambda)\int w/(2Z_0)$ up to a
+negligible correction, and $Z_0=\zeta+O_n(Q^{-2})$.
+Plancherel in $s$ now gives the term $-c_n\widehat W_0$ with
+$L^2(\mathcal B)$ error $O(Q^{-1/24})$.
+
+\section{The nonzero modes and their two phase coordinates}
+
+In the remaining terms of \eqref{int}, expand $\widehat\psi$
+using $t$. By two-dimensional Plancherel, the norm on $\mathcal B$
+is bounded by the $L^2(\dd s\,\dd t)$ norm of
+\begin{equation}\label{phys}
+ \omega(s)\psi(t)\sum_{0<|k|\le K_*}
+ \sum_{(a,b)\ne(0,0)} P_{|k|}(a,b)
+ \int \frac{w(Y,X)}{2Z_k}
+  \e\left(-\frac{tk}{T(Z_0+Z_k)}
+             -\frac{aBY+bCX}{|k|}\right)\,\dd Y\,\dd X .
+\end{equation}
+We may take this norm on the whole plane because the expression
+is defined by the truncated $k$ sum. We only used its agreement
+with the original transform inside $\mathcal B$.
+
+Split into dyadic blocks $K\le|k|<2K$ of one sign. Use the notation
+\[
+ F=K/T,\quad \nu=KS/Q^2,\quad \kappa=k/K,\quad
+ V=\frac{\kappa}{Z_0+Z_k},\quad
+ m=\left(\frac{aB}{|k|F},\frac{bC}{|k|F}\right).
+\]
+The phase is $F$ times
+$-tV-m\cdot(Y,X)$. Since $\nu\ll Q^{-\epsilon/2}$,
+all derivatives of $V$ on the fixed support are bounded.
+Both first derivatives in $Y,X$ are bounded away from zero.
+At $\nu=0$ and in the limit $n/Q^2=0$,
+$V=\kappa(Y^3-X^4)^{-1/2}/2$.
+Its Hessian at the center is invertible, and the $X$ component of
+$(\nabla^2 V)^{-1}\nabla V$ is nonzero. Indeed for $r=Y^3-X^4$
+and $g(r)=r^{-1/2}$ the determinant correction to
+$g'(r)\nabla^2 r$ is
+\[
+ 1+\frac{g''(r)}{g'(r)}
+    \nabla r^{\!T}(\nabla^2 r)^{-1}\nabla r
+ =1-\frac{3}{2r}(3Y^3/2-4X^4/3),
+\]
+equal to $-3/2$ at the center. The inverse applied to the gradient
+gives $(Y/2,X/3)$ divided by this correction. These properties
+persist on a sufficiently small neighborhood for all large $Q$.
+
+Blocks with $K<c\sqrt{BT}$ for a sufficiently small constant $c$
+are negligible. Indeed if $a\ne0$ the linear $Y$ frequency dominates
+$F$ and is $\gg B/K$. If $a=0$ and $F\ge Q^{1/20}$ the $Y$
+derivative alone is $\gg F$ in magnitude. For smaller $F$ the
+nonzero $X$ frequency dominates, since $C/K\gg Q^{1/5}$ up to
+an absolute constant in that range. As usual, tails in the larger
+linear frequency beyond a large multiple of $1+F$ can be summed
+by integrating repeatedly in its coordinate. For the remaining
+blocks $F\gg Q^{5/24}$, and the same argument allows us to retain
+only
+\begin{equation}\label{freq}
+ |a|\asymp M_y=K^2/(TB),\qquad |b|\asymp M_x=K^2/(TC)
+\end{equation}
+by nonstationarity in a coordinate whose frequency is too small
+or too large. In particular neither entry is zero.
+
+We describe stationary phase here to specify the uniformity needed for
+the correlations. In a slightly enlarged neighborhood the equation
+$t\nabla V(P)=-m$ has at most one solution $P=(Y_*,X_*)$. Smoothly
+localize $-m/t$ to the gradient image of this enlarged neighborhood,
+with cutoff one on a smaller neighborhood of the image of the support.
+The remainder is uniformly nonstationary. The inverse maps exist
+with bounded derivatives by the inverse function theorem and the
+uniform Hessian bounds, shrinking the neighborhoods if necessary.
+The images may also be chosen with nested convex frequency balls
+about the gradient at the center. Thus we can take the critical
+point throughout any segment joining two active frequencies at the
+same $s,t,k$. The stationary phase expansion gives the integral in
+\eqref{phys} in the form
+\begin{equation}\label{sp}
+ F^{-1} e_{k,a,b}(s,t)\,\e(Fp_{k,a,b}(s,t))+O_J(F^{-J}),
+ \qquad p=-tV(P)-m\cdot P .
+\end{equation}
+Here $e_{k,a,b}$ denotes a smooth amplitude, not an exponential.
+All its derivatives of any fixed order are $O(1)$.
+For example, use the parameter-dependent Morse coordinates at $P$,
+take a finite Taylor expansion of the transformed amplitude for the
+quadratic phase, and use integration by parts on the complement.
+All constants are uniform on the indicated compact sets of parameters.
+The error with $J$ sufficiently large is negligible to any
+prescribed power after summation. These applications require no
+differentiation of a sharp boundary in $k$.
+
+Write $v=V(P)$. With the location $P$ held fixed in the
+partial derivative, $V_s(P)=\nu v^2/(2Z_k(P))$.
+Differentiating the critical value and using
+$\kappa=2v Z_k(P)+\nu s v^2$ gives the two identities
+\begin{equation}\label{jet}
+ p_t=-v,\qquad p_s=-t\nu\,\frac{v^3}{\kappa-\nu s v^2}.
+\end{equation}
+All functions are evaluated only near the supports of their
+amplitudes. They have bounded derivatives of every fixed order and
+$|v|\asymp1$.
+
+\section{Two orthogonality estimates}
+
+\paragraph{Different fourth-power frequencies.}
+At fixed $k,a$, vary $b$ in \eqref{freq}. The derivative of $v$
+with respect to the second component of $m$ is
+\[
+ -t^{-1}\big((\nabla^2 V(P))^{-1}\nabla V(P)\big)_X,
+\]
+bounded away from zero. Thus the $t$ derivative of the difference
+of the full phases for $b,b'$ has absolute value
+$\gg C|b-b'|/K$, with higher derivatives bounded above by constants
+times that quantity, by smooth dependence on $m$.
+Integration by parts in $t$ gives a bound
+$O_J((1+C|b-b'|/K)^{-J})$ for the scalar product of the
+oscillating functions in \eqref{sp} with their smooth amplitudes
+and weights, before multiplying by $F^{-1}$. In a progression
+$d\mid b$ the absolute row sums are $O(1+K/(dC))$.
+
+\paragraph{Different switched divisors.}
+Let primed and unprimed quantities correspond to two triples
+$(k,a,b)$ and $(k',a',b')$ in a common signed block. Write
+$L_\kappa(v)=v^3/(\kappa-\nu s v^2)$. Define
+\[
+ D_*=\partial_s-t\nu
+     \left(\int_0^1 L_\kappa'\big(v'+r(v-v')\big)\,\dd r\right)
+     \partial_t ,
+\]
+where the prime on $L_\kappa$ means differentiation in its argument.
+The divided difference is smooth even if $v=v'$. From \eqref{jet},
+\begin{equation}\label{key}
+ D_*(p-p')=
+ \frac{t\nu(\kappa-\kappa')(v')^3}
+ {(\kappa-\nu s(v')^2)(\kappa'-\nu s(v')^2)} .
+\end{equation}
+In particular the derivative of the full phase difference has
+size comparable with $F\nu |k-k'|/K$. Its derivatives are bounded
+by constants times the same number. The coefficients of $D_*$
+and their derivatives are bounded, so repeated integration by
+parts, including the divergence term of the vector field, gives
+arbitrary power decay in this separation. This step is uniform
+in both frequency vectors. It does not assume separation of their
+$t$ derivatives.
+
+\section{Summing the blocks}
+
+Let $G_k$ be the contribution of a single $k$ to \eqref{phys}
+after the stationary phase truncation. For a fixed $a$ and a fixed
+divisor $d$ in the expansion \eqref{ar}, apply the first
+orthogonality estimate in $b$, using the actual reduced-denominator
+summands of $P_{|k|}$ as coefficients. The absolute row sum bound
+controls the quadratic form by that bound times the sum of squared
+coefficients. The triangle inequality over $a$ and $d$ gives
+\begin{align}
+ \|G_k\|_2
+ &\ll \frac{M_y\sqrt{M_x}}{FK}
+       (1+K/C)^{1/2}\,V_k,
+ & V_k&=\sum_{d\mid k} d^{-1/2} W(|k|/d).
+ \label{single}
+\end{align}
+Indeed there are $O(M_y/d)$ and $O(M_x/d)$ nonzero multiples
+of $d$ respectively, and a reduced coefficient costs at most
+$dW(|k|/d)/K$. By Cauchy--Schwarz, the elementary divisor bound and
+\eqref{inputs},
+\[
+ \sum_{|k|\asymp K}V_k^2
+ \ll_\eps K^\eps\sum_{d\le2K}d^{-1}
+        \sum_{l\le 2K/d} W(l)^2
+ \ll_\eps K^{1+2\eps}.
+\]
+
+Put $\mathcal D=F\nu=K^2S/(TQ^2)=K^2Q^{-5/6}$.
+In the surviving blocks $\mathcal D\gg Q^{1/12}$ and
+$\mathcal D\ll K$. Discard the scalar products for
+$|k-k'|>Q^\eps K/\mathcal D$ with negligible total error using
+\eqref{key} before summing any of their polynomially many terms.
+For the other pairs use Cauchy--Schwarz and
+$2uv\le u^2+v^2$. Consequently, up to a negligible error,
+\begin{align*}
+ \left\|\sum_{k\ {\rm in\ block}} G_k\right\|_2
+ &\ll_\eps
+ \left(\frac{Q^\eps K}{\mathcal D}\sum_k\|G_k\|_2^2\right)^{1/2}\\
+ &\ll_\eps Q^{2\eps}
+ \frac{K^2}{\sqrt{T}\,B\sqrt C\sqrt{\mathcal D}}
+ (1+K/C)^{1/2}\\
+ &=Q^{2\eps}\, O\left(\frac{K}{Q^{5/8}}
+                   (1+K/Q^{1/2})^{1/2}\right).
+\end{align*}
+The last bound is at most $O_\eps(Q^{2\eps-3\epsilon/4})$
+for $K\le K_*$. Choose $\eps$ sufficiently small relative to
+$\epsilon$ and sum the logarithmically many blocks. Together with
+the zero modes this proves Theorem~\ref{spec}. For instance
+$\eta=\epsilon/2$ is permissible.
+
+\section{What the correlation estimate leaves open}
+
+The term $Q^{-1/6}R$ comes from the exact equality $D=z^2$ before
+any analytic estimate. The term $-c_n$ comes from subtracting
+the zero index from the switched divisor sum. They multiply exactly
+the same function in Theorem~\ref{spec}. In particular any test
+annihilating that common function also annihilates the contribution
+of the representations. One needs an independent estimate on the
+remaining scalar.
+
+For example, take $\epsilon=1/60$. The resolution lengths in the
+original indices are $Q^{61/60}$ and $Q^{13/30}$, compared with
+the full lengths $Q^{17/12}$ and $Q^{3/4}$. The estimate allows
+rectangles of relative area $Q^{-43/60}$ in the shift plane.
+The weights are smooth. Neither a bound for each individual
+pair nor a proof of nonexistence of exceptional $n$ is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{point} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Pointwise.tex}
+{The singular series at a fixed integer}, Theorem 1.
+\bibitem{delta} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/2fc6659cfc203ee127245f8daa039c5f4d6f7b24/scratch/oeis-a266004/fixed-target/FixedDelta.tex}
+{A correlation at one prescribed integer}, Lemma 1.
+\bibitem{roots} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/34441df7adf853cf8ed8857956368fe8bb4ff1f3/scratch/oeis-a266004/fixed-lifts/ShiftedRoots.tex}
+{A bias of shifted modular square roots}, Sections 1--3.
+\end{thebibliography}
+\end{document}

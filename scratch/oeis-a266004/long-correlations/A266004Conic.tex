@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Quadratic conics and conjugate solutions},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Quadratic conics and conjugate solutions\\[3pt]
+\large A rigidity theorem at a fixed positive target}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+Fix a positive rational $n$. One can try to produce infinitely many solutions
+of $y^3=x^4+z^2+n$ by expressing $y,z$ as polynomials on a Pell conic over $x$.
+We show that in the lowest possible degrees the two points over a given $x$
+must give the same $y$ and opposite $z$.
+
+\begin{theorem}
+Let $W\in\Q[x]$ be quadratic with positive nonsquare leading coefficient.
+In the field $\Q(x,w)$ with $w^2=W(x)$ let
+\[
+ y=a+bw,\qquad z=c+dw,\qquad
+ \deg(a,b,c,d)\le (2,1,3,2)
+\]
+where the four degree bounds are componentwise and all coefficients are
+rational. If $y^3-z^2=x^4+n$, then $b=c=0$.
+\end{theorem}
+The conclusion permits the symmetric constructions in which
+$a^3-x^4-n=W d^2$. For example, $W=x^2/5-1$,
+$a=x^2/5+4$ and $d=x^2/5-6$ give $n=100$.
+It does not exclude other degrees or individual points.
+
+\paragraph{Polynomial triples.}
+There are no polynomials $Y,Z$ of degrees at most two and three satisfying
+$Y^3-Z^2=x^4+n$. Degrees force a quadratic and a cubic, and equality
+of their leading powers allows a rational affine change to
+$Y=t^2+C,\ Z=t^3+Dt+E$. Indeed, the quadratic coefficient of $Z$
+then vanishes by degree five. We would have
+\[
+ (3C-2D)t^4-2Et^3+(3C^2-D^2)t^2-2DEt+C^3-E^2
+ = A(t+h)^4+n
+\]
+with $A>0$. If $h=0$ then $3C^2=D^2$, forcing $C=D=0$.
+Otherwise $E=-2Ah$, $D=h^2$, and $C/h^2$ solves
+$3u^2-18u+11=0$, of nonsquare discriminant $192$.
+
+\paragraph{A third intersection.}
+If $b=0$ then $cd=0$, so the preceding argument forces $c=0$.
+Suppose $b\ne0$. If $m=d/b$ is a polynomial of degree at most one,
+put $l=c-ma$. Then the cubic $T^3-(mT+l)^2-x^4-n$ has distinct roots
+$a\pm bw$. Its third root $Y=m^2-2a$ gives a forbidden polynomial
+pair $Y,mY+l$. It remains to treat constant $b$ with quadratic $d$,
+and linear $b$ not dividing $d$.
+
+\newpage
+\section*{\color{ink}A constant coefficient of the radical}
+Absorb $b$ into $w$, so $y=a+w$. The equations are
+\[
+       2cd=3a^2+W,\qquad P=a^3+3aW-c^2-d^2W=x^4+n .
+\]
+Thus $\deg c\le2$, and degree six forces $a$ quadratic.
+Writing $a_2,d_2$ for leading coefficients, put $p=a_2/d_2$.
+Replace $(y,z,w)$ by $(y/p^2,z/p^3,w/p^2)$ and rename the coefficients.
+Then $a,d$ have equal leading terms, so $a=d+L$ with $\deg L\le1$.
+The first equation gives $c=3d/2+3L+s$ with constant $s$, and
+\[
+ W=2sd-3L^2,\qquad P=(x^4+n)/p^6.
+\]
+Since $\deg P=4$, the terms $d^2(d+3L-W)$ in $P$ have degree at most
+four. Thus $W=d+3L+h$ for constant $h$.
+
+If $L$ is constant then $s=1/2$.
+The coefficient of $d^2$ in $P$ is $3(L+1/2)^2$. This cannot give
+the nonzero square leading coefficient $1/p^6$ in $x$.
+Otherwise $2s\ne1$ and $d=(3L^2+3L+h)/(2s-1)$.
+Write $P=AL^4+BL^3+CL^2+DL+E$ and $\delta=8s-1-4h$.
+Then $A=9\delta/(4(2s-1)^2)\ne0$. As a shifted fourth power plus a
+constant, $P$ must satisfy
+\[
+ U=C-\frac{3B^2}{8A}=0,\qquad
+ V=D-\frac{BC}{2A}+\frac{B^3}{8A^2}=0 .
+\]
+Direct substitution gives
+\[
+        -72(2s-1)^2\delta U+\frac{81}{2}\delta^2 V=13(2s-1)^4,
+\]
+a contradiction.
+
+\section*{\color{ink}A linear coefficient of the radical}
+Translate $x$ to $t$ so that $b$ vanishes at zero. Absorb the leading
+coefficient of $b$ into $w$, giving $y=a+tw$. Write $D_2$ for the leading
+coefficient of $W$. At infinity the degree-six cancellation is
+\[
+       (a_2+\sqrt{D_2})^3=(c_3+d_2\sqrt{D_2})^2 .
+\]
+Taking the quotient of the two bases gives a square root
+$p+q_0\sqrt{D_2}$ of $a_2+\sqrt{D_2}$ whose cube is
+$c_3+d_2\sqrt{D_2}$. In particular $2p q_0=1$.
+Divide $y,z,w$ by $p^2,p^3,p^2$, respectively. The leading coefficient
+of the new $W$ is $4r$, where $r=D_2/(4p^4)$ is nonsquare.
+
+\newpage
+The equation $2cd=t(3a^2+t^2W)$ and $d(0)\ne0$ force $c=tC$.
+Consequently $W=(2Cd-3a^2)/t^2$ and
+\[
+ P=a^3+3at^2W-t^2C^2-d^2W=(x^4+n)/p^6.
+\]
+Write $W=4rt^2+4st+\cdots$ and $h=d(0)\ne0$.
+The leading terms just determined give
+\begin{align*}
+ a&=(1+r)t^2+jt+k,\\
+ C&=(1+3r)t^2+\tfrac32(j+s)t+mk,\\
+ d&=\tfrac{3+r}{2}t^2+\tfrac{3j-s}{4}t+h,\qquad
+ m=\frac{3k}{2h}.
+\end{align*}
+Indeed the constant term of $2Cd-3a^2$ fixes $C(0)$.
+The equations for $[t^3](2Cd-3a^2)=4s$ and $[t^5]P=0$
+fix the indicated linear terms of $C,d$, with determinant $4(1-r)^3$.
+Vanishing of $[t](2Cd-3a^2)$ gives
+\[
+           (m-3)\big(3(m-1)j-(m+3)s\big)=0.
+\]
+When $m=3$ the leading coefficient of $P$ is
+$3(r-1)^2(s-j)^2/16$, again impossible.
+Otherwise put $L=3-m,\ H=hL,\ q=(r-1)/L$. Write
+$j=(3+m)v,\ s=3(m-1)v$ as allowed by the linear relation.
+
+In the coordinate $T=Lt$ write $P=AT^4+BT^3+CT^2+DT+E$,
+reusing $C$ as a coefficient. Expansion gives
+\begin{align*}
+ A&=q^2(9v^2-2Hq)/12,\\
+ B&=v((9q+8)v^2-2Hq(q+1)),\\
+ C&=(243v^4+9H(4-3q)v^2-2H^2(3q^2+6q+2))/9,\\
+ D&=2Hv(27v^2-6Hq-2H)/3 .
+\end{align*}
+A shifted fourth power plus a constant requires
+$F=8AC-3B^2=0$ and $G=16A^2D-B^3=0$.
+If $v=0$, then $C=0$ forces $3q^2+6q+2=0$, impossible over $\Q$.
+Otherwise the resultant in $H$ is
+\[
+ -\frac{32768}{531441}\,q^{12}v^{27}(3q^2-24q-16)(3q^2+72q+32)K(q),
+\]
+where $K(q)=19773q^4+37080q^3+26400q^2+8448q+1024$.
+Here $q\ne0$, the quadratics have nonsquare discriminants, and
+$K$ has no rational root since it has unit leading coefficient and no root
+modulo seven. This contradiction proves the theorem. The accompanying
+\texttt{check\_conic.py} checks the coefficient identities with SymPy.
+\end{document}

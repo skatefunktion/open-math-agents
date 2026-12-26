@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={A sharp cube bound for 7-smooth targets},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{\color{ink}\bfseries A sharp cube bound for 7-smooth targets\\[3pt]
+\large Integral witnesses for a prescribed target and its twelfth-power multiples}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+Write $a(n)$ for the least $y\ge0$ with $y^3=x^4+z^2+n$ in nonnegative
+integers, or $-1$ if no such $y$ exists. The entry
+\href{https://oeis.org/A266004}{OEIS A266004} asks about existence and
+records the proposed bound $a(n)\le n^2$ and the value $a(50)=1011$.
+We prove a uniform sharp bound on an infinite family.
+
+\begin{theorem}
+Fix any $n=2^a3^b5^c7^d t^{12}$ with $a,b,c,d\ge0$ and $t\ge1$ integers.
+Then
+\[
+       0<a(n)\le n^2,\qquad 50\,a(n)^3\le 1011^3n .
+\]
+A single witness satisfies both
+inequalities, with $x,y,z>0$ whenever $n>1$. The constant $1011^3/50$
+in the cube bound cannot be decreased, even if only 7-smooth $n$ are considered.
+\end{theorem}
+
+\begin{proof}
+The exact base certificates on the next page give positive triples
+$(X_i,Y_i,Z_i)$ for all $12^4=20736$ targets
+\[
+ N_i=2^A3^B5^C7^D,\qquad i=A+12B+144C+1728D,\qquad 0\le A,B,C,D<12,
+\]
+satisfying $Y_i^3=X_i^4+Z_i^2+N_i$ and $50Y_i^3\le1011^3N_i$.
+Divide $a,b,c,d$ by 12 with remainders $A,B,C,D$. Multiply $t$ by the product
+of the primes raised to their respective quotients to obtain $u$.
+Now $n=N_i u^{12}$, so one can read off
+\[
+                 (x,y,z)=(u^3X_i,u^4Y_i,u^6 Z_i).
+\]
+Every term of the equation and each side of the cube inequality is multiplied
+by $u^{12}$. When $n\ge30$, $1011^3\le50\cdot30^5\le50n^5$, giving
+$y^3\le n^6$. For $1\le n<30$ a separate list verifies both bounds
+simultaneously, starting with $(0,1,0)$ for $n=1$.
+At $n=50$ the triple $(78,1011,31565)$ works and the exclusion check on the next
+page proves minimality.
+\end{proof}
+
+\noindent
+For example, $n=50\cdot11^{12}=156921418836050$ gives
+$(103818,14802051,55919322965)$ by scaling. No minimality is asserted for
+scaled triples. The argument leaves open the general case where some prime
+larger than 7 occurs to an exponent not divisible by 12.
+\newpage
+\section*{\color{ink}Independent certificate checks}
+
+\paragraph{Upper bound.}
+The file \texttt{A266004Smooth.lean} stores 288 blocks of 72 words.
+The word for an index $i$ encodes
+\[
+               w_i=X_i+2^{25}Y_i+2^{60}Z_i,\qquad 0\le w_i<2^{112}.
+\]
+For the block starting at $r$ the hexadecimal integer is
+$\sum_{j=0}^{71}w_{r+j}2^{112j}$.
+Successive Euclidean divisions by $2^{112}$, $2^{25}$ and $2^{35}$
+recover the entries. The kernel checks positivity, the exact equation and
+the integer inequality at each index and joins the adjacent intervals.
+The theorems \texttt{supported} and \texttt{supported\_bounded} then apply the
+scaling and the small cases. All search choices are immaterial to verification.
+
+\paragraph{Sharpness.}
+From $y<1011$ we get $y^3\le1010^3<180^4$, so $x<180$.
+The check in \texttt{A266004Sharp.lean} visits rows $0\le y\le1010$.
+Within each row it increases $x$ from 0 and stops as soon as $x^4+50>y^3$.
+Monotonicity rules out the rest of the row. For each remaining pair it
+forms $d=y^3-x^4-50$ and certifies the two strict inequalities
+\[
+                     q^2<d<(q+1)^2.
+\]
+Four integer Newton steps suggest $q$. The proof uses only the checked
+inequalities, so it requires no convergence estimate. This gives the
+lower bound for all $x,z\ge0$, including zeros. The accompanying script
+\texttt{verify\_smooth.py} checks all 103984 eligible pairs independently
+with integer square roots, unpacks all 20736 triples, verifies the small
+targets, and can return a solution for a prescribed member of the family.
+
+\paragraph{Reproduction.}
+Use Lean 4.33.1 with its standard library. The two Lean modules are independent.
+\begin{verbatim}
+lean -o A266004Smooth.olean A266004Smooth.lean
+lean -o A266004Sharp.olean A266004Sharp.lean
+python3 verify_smooth.py 50 156921418836050
+\end{verbatim}
+
+\paragraph{Size of the family.}
+Writing $P=\{2,3,5,7\}$, the exact number of distinct targets in the stated
+family up to $H\ge1$ is
+\[
+ \sum_{i=0}^{20735}\left\lfloor (H/N_i)^{1/12}\right\rfloor
+ = H^{1/12}\prod_{p\in P}\frac{1-p^{-1}}{1-p^{-1/12}}+O(20736).
+\]
+Unique prime factorization determines $i$ and $u$ from $n=N_iu^{12}$.
+The main term follows by summing four geometric progressions, and the
+rounding loss is strictly less than 20736. Thus the family has density zero.
+\end{document}

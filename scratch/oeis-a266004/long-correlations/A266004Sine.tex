@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Counting squares from distant frequencies},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{corollary}{Corollary}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sg}{\mathfrak S}
+\title{\color{ink}\bfseries Counting squares from distant frequencies\\[4pt]
+\large Exact recovery, positive weights, and a sign criterion at one prescribed integer}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed positive $n$ take any finite list of $M$ eligible pairs
+$(x,y)$ with $0\le D=y^3-x^4-n<H^2$. We recover the number of
+solutions in the list by rounding a convex combination of cosine sums
+from \emph{any} interval of $1+(2H-1)r$ consecutive frequencies,
+where $2^r>2M$. A second construction gives exact recovery at the minimum
+span with strictly positive weights. A third gives a one-sided spectral criterion with
+arbitrarily separated indices. None of these results assumes
+equidistribution or averages over $n$.
+\end{abstract}
+\section{A uniform error bound for every starting point}
+Write $H\ge2$ for an integer, $\delta_d=\|\sqrt d\|$ for distance
+to the nearest integer and $\theta_d=2\pi\delta_d$. Put
+\[
+ G(i)=\sum_p\cos(i\theta_{D_p}),\qquad
+ N=\#\{p:D_p\text{ is a square}\},\qquad
+ (Ag)(b)=\frac1{2H}\sum_{j=0}^{2H-1}g(b+j).
+\]
+Here $p$ indexes the given pairs. Each square supplies exactly one
+nonnegative $z$. For integer $i$, folding the angle leaves
+$\cos(2\pi i\sqrt d)$ unchanged.
+\begin{theorem}\label{average}
+For any integers $b,r\ge0$,
+\[
+           |(A^rG)(b)-N|\le M\,2^{-r}.
+\]
+In particular, if $2^r>2M$, then $N$ is the nearest integer to
+$(A^rG)(b)$. The inequality $(A^rG)(b)>1/2$ is equivalent to
+existence of a solution in the list under this hypothesis.
+Only indices $b,\ldots,b+(2H-1)r$ enter the test.
+\end{theorem}
+\begin{proof}
+If $d$ is nonsquare, put $m=\lfloor\sqrt d\rfloor$. Both
+$d-m^2$ and $(m+1)^2-d$ are at least one. Factoring, the other
+factors $\sqrt d+m$ and $\sqrt d+m+1$ are strictly less than $2H$,
+so $\pi/H<\theta_d\le\pi$. At $t=\theta_d$ the multiplier of $A$
+on $\exp(ibt)$ has magnitude
+\[
+ \frac{|\sin(Ht)|}{2H\sin(t/2)}\le\frac12
+\]
+by $\sin(t/2)\ge t/\pi$. Each square contributes one unchanged.
+Taking real parts and summing proves the error bound. Each
+application increases the maximum index by $2H-1$.
+\end{proof}
+
+The bound is stable under perturbed input data. If each $G(i)$ has
+error at most $\rho$, then the final error is at most $M2^{-r}+\rho$,
+since all weights are nonnegative and sum to one. A numerical check
+requires this total to be strictly below $1/2$ for certified rounding.
+
+\paragraph{Two distant intervals.}
+Set $L=(2H-1)r$ and write $p_j$ for the weights in the power $A^r$.
+Taking the correlation of the two blocks at $b$ and $b'$ for
+each \emph{same} candidate gives
+\[
+ \left|\sum_{i,j=0}^L p_i p_j G(b'-b+i-j)-N\right|
+             \le M4^{-r}\quad (b'\ge b+L).
+\]
+Indeed the product of the two multipliers, one conjugated, has
+magnitude at most $4^{-r}$ on every nonsquare. For $b'-b>L$
+no diagonal term occurs. This is a linear combination of distant
+lags, with no restriction on how far apart the blocks lie.
+It differs from multiplying sums over independent candidate pairs.
+
+\paragraph{Prescribing the spacing.}
+Even sampling only multiples of an arbitrary positive integer $s$
+is possible. Apply the theorem to $s^2D_p$ with height $sH$.
+Squareness is unchanged by unique factorization and the resulting
+signal equals $G(si)$ by periodicity. The required number of
+samples grows linearly with $s$ in this version.
+
+
+\section{Two exact filters}
+Let $\mathcal D$ be the nonsquares from $0$ through $H^2-1$.
+The filter depends only on the height. With $E$ denoting forward shift,
+choose integers $j_d\ge1$ and put $c_d=\cos(j_d\theta_d)<1$,
+\[
+ B_d=\frac{E^{2j_d}-2c_d E^{j_d}+1}{2(1-c_d)},\qquad
+ B=\prod_{d\in\mathcal D}B_d .
+\]
+\begin{theorem}\label{exact}
+For every $b\ge0$, $(BG)(b)=N$. The choice $j_d=1$ requires
+$1+2H(H-1)$ consecutive frequencies. The choice
+$j_d=\lceil\pi/(2\theta_d)\rceil$ is a convex average and requires
+$O(H^2\log(2H))$ consecutive frequencies.
+\end{theorem}
+\begin{proof}
+On a single cosine of argument $it$ the factor acts by shifting
+$i$ to $i+j_d$ and multiplying by
+$(\cos(j_dt)-c_d)/(1-c_d)$. Thus every nonsquare is killed and
+the constant one is fixed. This proof also works with arbitrary
+real weights on the candidates. The first degree bound follows
+from $\#\mathcal D=H^2-H$. For the second choice,
+$\pi/2\le j_d\theta_d\le \pi$ since either $\theta_d\ge\pi/2$
+or the overshoot is less than $\pi/2$. Thus all coefficients are
+nonnegative and sum to one.
+For $m^2<d<(m+1)^2$ let $k$ be the distance from $d$ to the
+nearer endpoint of this integer interval. Then
+$\delta_d\ge k/(2m+2)$ by factoring both differences of squares.
+Each $k=1,\ldots,m$ occurs twice, so
+\[
+ \sum_{m^2<d<(m+1)^2} j_d
+ \le 2m+(m+1)\sum_{k=1}^m k^{-1}.
+\]
+Summing over $m<H$ proves the claim.
+\end{proof}
+
+In particular a missing target forces a nonpositive term
+in every such block of $G$, and a nonnegative term as well.
+In the presence of a solution in the list, every such block contains
+a term at least one. When the height is large, the shorter averaging
+test in Theorem~\ref{average} can be used with a rounding margin.
+For example, take all nonnegative $x,y<H$ with $0\le D<H^2$.
+Here $M\le H^2$, so $r=O(\log(2H))$ suffices.
+
+\section{Strict positivity at the minimum length}
+The longer convex filter above is unnecessary. The individual
+unit-step factors may have negative coefficients. Their product
+over the nonsquares has strictly positive coefficients.
+
+\begin{theorem}\label{optimal}
+Let $D_*=2H(H-1)$. There exist strictly positive real $p_0,\ldots,p_{D_*}$
+of sum one, depending only on $H$, such that
+\[
+ \sum_{j=0}^{D_*}p_j\cos((b+j)\theta_d)=\mathbf1_{d\ {\rm square}}
+ \qquad(0\le d<H^2,\ b=0,1,\ldots).
+\]
+The span $D_*$ is minimal among real linear formulas with fixed
+coefficients working for every $b,d$. At this span the coefficients
+are unique. They increase strictly up to the center and are symmetric.
+\end{theorem}
+
+First, if $P(z)=\sum p_j z^j$ works then $P(1)=1$ and
+$P(\exp(\pm\sqrt{-1}\,\theta_d))=0$ for each nonsquare.
+Indeed the real part vanishes at $b=0,1$ after multiplication
+by $\exp(b\sqrt{-1}\,\theta_d)$, and $\sin\theta_d\ne0$.
+These roots are distinct. An equality would yield
+$\sqrt d\pm\sqrt e\in\Z$, and a nonzero integer on the right
+would give rational square roots after squaring and isolating one
+radical. A zero difference implies $d=e$.
+This gives the degree bound and uniqueness by polynomial division.
+The polynomial from Theorem~\ref{exact} with unit shifts
+already achieves the bound. We now prove positivity.
+
+\begin{lemma}\label{shell}
+For $m\ge1$, let $L=2m$, $t_j=\sqrt{m^2+j}-m$ and
+\[
+ P_m(z)=\prod_{j=1}^{L}\left(1-2\cos(2\pi t_j)z+z^2\right).
+\]
+Every coefficient of $P_m$ is strictly positive. The coefficients
+increase strictly through index $L$ and are symmetric.
+\end{lemma}
+\begin{proof}
+For $1\le k\le L$ set $a_k=1+\sum_{j=1}^L\cos(2\pi kt_j)$.
+In the algebra of formal power series modulo $z^{L+1}$, factor
+each quadratic over $\mathbb C$ and expand to obtain
+\[
+ \log((1-z)^2P_m(z))=-2\sum_{k=1}^L a_k z^k/k .
+\]
+To estimate $a_k$, sample
+$f(x)=\cos(2\pi k(\sqrt{m^2+x}-m))$ at the integers $0,\ldots,L$
+and extend it periodically with period $L+1$. Values and first
+derivatives agree at the endpoints, so the Fourier series is
+absolutely convergent by two integrations by parts. Summing the
+series at the integers leaves the integrals of $f(x)\exp(2\pi
+\sqrt{-1}\,\ell x)$ over $[0,L+1]$ for $\ell\in\Z$.
+The term $\ell=0$ is zero by $x=Lt+t^2$. Pairing opposite
+indices and using the same substitution gives
+\[
+ \frac{a_k}{k}=\sum_{\ell\ge1}\frac{I(\ell L-k,\ell)-I(\ell L+k,\ell)}{\ell},
+ \qquad
+ I(h,\ell)=\int_0^1\cos(2\pi(ht+\ell t^2))\,\dd t .
+\]
+Indeed the Jacobian $L+2t$ equals the derivative of the phase
+in cycles divided by $\ell$, minus the signed $k/\ell$. The
+derivative part integrates to zero at integer endpoints.
+
+
+For integers $h\ge0$, $\ell\ge1$, two integrations by parts give
+\[
+ \frac{I(h,\ell)}{\ell}=\frac{3\ell}{\pi^2}
+  \int_0^1\frac{1-\cos(2\pi(ht+\ell t^2))}{(h+2\ell t)^4}\,\dd t>0 .
+\]
+First integrate the cosine using the derivative of the sine,
+then the sine using that of one minus the cosine. Even if $h=0$
+both boundary terms at zero are $O(t)$. For $h>0$ it follows that
+\[
+ 0< I(h,\ell)/\ell
+ \le\pi^{-2}\left(h^{-3}-(h+2\ell)^{-3}\right).
+\]
+For $(h,\ell)=(0,1)$ bound the numerator by $2\pi^2t^4$ up to
+$t=1/2$ and by $2$ thereafter. This gives
+\[
+ I(0,1)\le 3/16+7/(8\pi^2)<41/144 .
+\]
+
+Define polynomials $A_-,A_+$ of degree at most $L$ and zero
+constant term, with nonnegative coefficients
+\[
+ [z^k]A_\pm=2\sum_{\ell\ge1} I(\ell L\pm k,\ell)/\ell.
+\]
+As $k$ ranges from $1$ to $L$ and $\ell$ over the positive
+integers, the values $\ell L-k$ cover the nonnegative integers
+exactly once. Using $\sum_{h\ge1}h^{-3}\le1+1/8+\int_2^\infty
+x^{-3}\,\dd x=5/4$, we get
+\[
+ A_-(1)<2\left(41/144+5/(4\pi^2)\right)<61/72.
+\]
+We now have, through index $L$,
+\[
+ (1-z)P_m(z)=\exp(A_+)\frac{\exp(-A_-)}{1-z}.
+\]
+Each coefficient of the second factor through this index is at least
+$1-\sinh(A_-(1))$, by dropping all even powers except the constant
+and bounding the partial sums of the odd powers by their totals.
+This lower bound is positive since for $0\le x\le61/72$,
+$\sinh x\le x/(1-x^2/6)<1$ by $(2j+1)!\ge6^j$.
+The first factor has nonnegative coefficients and constant one.
+Hence all first differences through index $L$ are positive.
+The remaining coefficients follow by symmetry.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{optimal}]
+Multiply $P_m(z)/P_m(1)$ for $m=1,\ldots,H-1$. To check strict
+increase under multiplication, center each coefficient sequence at
+zero and express it as a positive linear combination of the
+indicators of integer intervals $[-j,j]$, from radius zero to
+the full radius. The convolution of two such indicators is
+nonincreasing with distance from zero by counting the overlap.
+At any radius $i$ up to the sum of the full radii, choose
+$j_1+j_2=i$ within the two ranges. Their convolution is one
+at $i$ and zero at $i+1$, making the decrease strict.
+\end{proof}
+\begin{corollary}
+For every list with at least one nonsquare, every block of $D_*+1$
+consecutive samples of $G$ has values both strictly above and strictly
+below $N$. In particular, if a nonempty list contains no square, every
+such block changes sign.
+\end{corollary}
+\begin{proof}
+The positive weighted mean is $N$. Constancy at $N$ throughout a
+block is impossible: $G-N$ is a sum of at most $D_*$ distinct
+unit complex exponentials with nonzero coefficients after collecting
+multiplicities. Consecutive zero values of that length would annihilate
+all the coefficients by the Vandermonde determinant.
+\end{proof}
+Thus for a missing target, a block of nonnegative values of this length
+for a nonempty list is impossible. The positivity of the weights
+does not establish the existence of such a block.
+
+
+\section{A sign test with prescribed frequencies}
+Put $a=\pi/H$ and define
+\[
+ K_H(t)=\frac4{\sin a}\sum_{j=0}^{H-1}\sin(ja)\cos(jt),\qquad
+ F_H(t)=K_H(t)+K_{2H}(t)+7/8.
+\]
+\begin{lemma}
+For $0\le d<H^2$ we have $F_H(\theta_d)>0$ exactly when $d$
+is a square. For nonsquares, $F_H(\theta_d)\le0$.
+\end{lemma}
+\begin{proof}
+The addition laws for sine and cosine give the telescoping identity
+\[
+ (\cos a-\cos t)K_H(t)=-2(1+\cos(Ht)).
+\]
+Indeed, twice the unnormalized sum through $j=m-1$ multiplied
+by $\cos t-\cos a$ equals
+$\sin a+\sin((m-1)a)\cos(mt)-\sin(ma)\cos((m-1)t)$.
+At zero the identity gives $K_H(0)>0$. At a nonsquare,
+$0<\cos a-\cos t\le2$ by the gap proved above. Thus
+$K_H(t)\le-(1+\cos(Ht))$, and similarly for $2H$.
+Now $2+\cos u+\cos(2u)=7/8+2(\cos u+1/4)^2$.
+\end{proof}
+
+Let $I$ be any finite set of nonnegative integers, $w_p\ge0$,
+and form the real symmetric matrix
+\[
+ T_{ij}=\sum_p w_p F_H(\theta_{D_p})\cos((i-j)\theta_{D_p}),
+ \qquad i,j\in I .
+\]
+\begin{proposition}
+If $T$ has a positive eigenvalue then the given target has a
+solution in the list. There is at most one positive eigenvalue.
+If at least one square has positive weight, then for every integer
+$L\ge1$, the set $I=\{0,L,\ldots,(J-1)L\}$ gives exactly one
+positive eigenvalue for all sufficiently large $J$.
+\end{proposition}
+\begin{proof}
+Each cosine matrix is positive semidefinite, its quadratic form
+being $|\sum_i a_i\exp(i\sqrt{-1}\,t)|^2$ where $i$ here is an
+integer index. The squares contribute a nonnegative multiple of
+the all-ones matrix, of rank at most one. Everything else is
+negative semidefinite. This proves both upper assertions by
+restricting to the subspace orthogonal to the all-ones vector.
+
+For the lower assertion take all coefficients one. Write
+$W$ for the total weight on squares and $V$ for the total
+weight on nonsquares. A square supplies $J^2$ before weighting.
+For a nonsquare, the geometric progression has magnitude at
+most $1/|\sin(L\theta_d/2)|\le LH$ by the gap for $L^2d$.
+Furthermore $|K_H|\le 2H^2$ by $\sin(\pi/H)\ge 2/H$.
+It therefore suffices that
+\[
+ J^2 W F_H(0)>10H^2(LH)^2 V,
+\]
+since $0\le-F_H(\theta_d)\le10H^2$ on nonsquares. This works
+for arbitrary prescribed spacing.
+\end{proof}
+
+\section{Scope}
+The Lean files \texttt{A266004Sine}, \texttt{A266004Window} and
+\texttt{A266004Average} check the sign and quadratic-form
+implication, exact unit-step filtering, and the uniform error and
+window bounds, respectively. The file \texttt{A266004Criterion} checks the
+half-threshold equivalence for boxes and the quantifiers over
+all starting points. The positivity lemma and the remaining
+variants are ordinary
+proofs. The numerical examples in \texttt{check\_sine.py} are
+independent diagnostics. For example, $n=50$, $H=9$, $y\le8$
+gives six eligible pairs and zero squares, even though
+$(78,1011,31565)$ is a solution outside that list.
+
+The infinite question has an exact finite test for each height:
+for the box above, choose $2^r>2M$ and test $(A^rG)(b)>1/2$.
+Existence at one height and one starting point implies existence
+at that height for every starting point. Conversely, any solution
+is included for $H>x+y+z+1$. What remains is an independent lower
+bound at some height for each fixed $n$. Sending $b$ to infinity,
+or removing short lags, does not supply this lower bound.
+\end{document}

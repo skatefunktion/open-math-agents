@@ -1,0 +1,732 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\Norm}{\mathrm N}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries Long shifts of modular square roots\\[4pt]
+\large Sharp intervals, periodic tests and separated frequencies}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For one fixed positive integer $n$, compare the real root of
+$y^3-x^4-n$ with its roots modulo $q$. We evaluate signed correlations
+of the resulting Fourier sums with the two moduli separated by an
+arbitrary interval of shifts, uniformly in a further residue class
+of the shift. The two frequency windows can themselves be separated by a power of the height times their width. A
+two-dimensional differencing argument handles the sharp endpoints.
+It uses the simple folds of a directional derivative, including at
+the two directions of vanishing Hessian determinant. For the arithmetic
+filter we combine additive and multiplicative Fourier analysis with
+lattice counting in two fixed number fields. All results are
+pointwise in $n$. They control the variation of distant correlations
+but leave a common term depending on the actual number of representations.
+\end{abstract}
+
+\section{Notation and conclusions}
+
+Let $Q$ be a large integer and set
+\[
+ B=Q^{2/3},\quad C=Q^{1/2},\quad
+ Y=y/B,\quad X=x/C,\quad \zeta_u=(Y^3-X^4-u)^{1/2}.
+\]
+Use $\e(t)=\exp(2\pi i t)$ and Fourier kernel $\e(-t\xi)$.
+Take a smooth nonnegative weight $w(Y,X)$ supported in a sufficiently
+small fixed neighborhood of $(2^{1/3},1)$, positive there. Write
+$D=y^3-x^4-n$, so $\sqrt D=Q\zeta_{n/Q^2}$ on this support.
+The normalized exact count and the Fourier sums are
+\begin{align*}
+ R&=Q^{-1/6}\sum_{y,x\in\Z} w(Y,X)\mathbf1_{D\text{ a square}},\\
+ \MM_q(h)&=\frac1{BC}\sum_{y,x\in\Z}w(Y,X)
+ \sum_{\substack{r\bmod q\\ r^2\equiv D\bmod q}}
+     \e\left(h\frac{r-\sqrt D}{q}\right).
+\end{align*}
+The restriction to a neighborhood of one point is intentional. A
+positive $R$ gives a solution of $y^3=x^4+z^2+n$ in positive integers.
+
+Take $T=Q^\tau$, $0<\tau<3/40$, $H=Q/T$, $2\le\beta\le4$,
+and $\phi$ an even, nonnegative smooth function supported in
+$(-1,1)$ with integral one. For $Q\le q<2Q$ put
+\[
+ U(q,h)=H^{-1}\phi(h/H-\beta)\MM_q(h),\qquad
+ A(q)=Q\sum_{h\in\Z}U(q,h).
+\]
+Superscripts $1,2$ allow independent choices of $\beta,\phi$.
+For a real interval $J$ write
+$P(J)=\int_{-1}^1\mathbf1_J(t)(1-|t|)\,\dd t$ and define
+\[
+ \D_{d,r}(J)=
+ \sum_{\substack{Q\le q,q'<2Q\\ (q-q')/Q\in J\\
+                  q-q'\equiv r\bmod d}}\;\sum_{h,h'\in\Z}
+ U^1(q,h)\overline{U^2(q',h')}.
+\]
+We use the singular series $\Sg(n)>0$ of \cite{Pointwise} and
+$c_n=\Sg(n)\int w/(2\zeta_0)$. Constants may depend on the fixed data
+and $n$. All $\eps>0$ in bounds can be arbitrarily small.
+
+\begin{theorem}\label{result}
+Suppose $(d,6n)=1$ and $d^{3/2}T^{5/2}\le Q^{3/16}$.
+Uniformly for all residues $r$ and all intervals $J$, including
+arbitrary endpoint conventions,
+\begin{align}
+ d\,\D_{d,r}(J)
+ &=P(J)(R-c_n)^2+
+ O_\eps\left(P(J)(1+R)Q^\eps T^{-1/78}\right)\notag\\
+ &\hspace{10mm}
+ +O_\eps\left((1+R)Q^{-3/16+\eps}d^{3/2}T^{5/2}\right).
+ \label{theorem-main}
+\end{align}
+In the first error term $1/78$ can be replaced by $1/13$ for
+squarefree $d$, and by $1/6$ for $d=1$.
+\end{theorem}
+
+In particular, if there are only finitely many positive solutions,
+then $R=0$ for large $Q$. With $\tau=1/100$ and $d=1$ the
+correlation on every interval with $P(J)\ge Q^{-3/20}$ is then
+asymptotic to $c_n^2P(J)$. In the interior of $(-1,1)$ this
+includes intervals of $Q^{17/20}$ consecutive shifts at distance
+comparable to $Q$ from zero. For $d\le Q^{1/12}$ the same asymptotic
+holds for $d\D_{d,r}$ on every interval of fixed positive $P(J)$.
+For any fixed $\eta>0$, choosing $\tau$ sufficiently small permits
+$d\le Q^{1/8-\eta}$.
+
+The previous estimate in \cite{Shifted} controls absolute
+products only for a small neighborhood of both diagonals, and smooth
+means for windows in $q$ longer than $Q$. Here $J$ may avoid the
+diagonal completely. We do not impose any restriction on $h-h'$,
+and can put the two windows at opposite ends of the permitted frequency
+range. For intervals where $P(J)$ is very small, the absolute
+error in \eqref{theorem-main} still gives a saving on the scale $1/d$
+when $R$ is bounded and the parameters are in the interior of the range.
+
+\section{Differencing a curved phase}
+
+\begin{lemma}\label{differ}
+Suppose $m\ge1$ is an integer, $j$ is a nonzero integer,
+$|j|m^2\le Q^{1/2}$, and $u$ is sufficiently small.
+Let $a$ be a smooth amplitude supported as $w$ with bounded derivatives.
+On any two residue classes,
+\begin{equation}\label{diff}
+ \frac{m^2}{BC}
+ \left|\sum_{\substack{y\equiv y_0\bmod m\\x\equiv x_0\bmod m}}
+ a(Y,X)\e\left(\frac{jQ}{m}\zeta_u+\ell(Y,X)\right)\right|
+ \ll Q^{-1/4}(|j|m^2)^{1/3},
+\end{equation}
+uniformly in the real linear form $\ell$.
+\end{lemma}
+
+\begin{proof}
+We first give the auxiliary bound for a smooth phase $g$ which
+is a directional derivative of $\zeta_u$ in any unit direction,
+or a divided first difference along that direction of sufficiently
+small length. A translation of its argument by a sufficiently small
+vector is also allowed. For any shifted product grid $\Lambda$ with
+spacings $1/B',1/C'$, at frequency $\lambda\ge1$, we claim
+\begin{equation}\label{fold}
+ \frac1{B'C'}\left|
+   \sum_{\Lambda} a(Y,X)\e(\lambda g(Y,X)+\ell(Y,X))
+  \right|
+ \ll (1+\lambda/B')\big((C')^{-1}+\lambda^{-5/6}\big).
+\end{equation}
+Here we take $B',C'\ge1$. We give details for the two potentially
+degenerate directions.
+
+Temporarily change $Y$ to $2^{1/3}Y$, with the corresponding fixed
+rescaling of $B'$. For $F=(2Y^3-X^4)^{1/2}$ and
+$g=a_1 F_Y+a_2 F_X$, put $D_g=\det g''$. At $(1,1)$,
+\[
+ g''=
+ \begin{pmatrix}
+ 33a_1-42a_2&-42a_1+54a_2\\
+ -42a_1+54a_2&54a_1-72a_2
+ \end{pmatrix},\qquad
+ D_g=18(a_1^2-6a_1a_2+6a_2^2).
+\]
+At either zero direction $a_1/a_2=3\pm\sqrt3$,
+$g_{YY}\ne0$. At the same point
+\[
+ g_{YY}(D_g)_X-g_{YX}(D_g)_Y
+   =6264 a_1a_2^2-7992a_2^3\ne0
+ \qquad (D_g=0).
+\]
+These identities follow by differentiation. The vectors
+$(a_1,a_2)$ after rescaling range over a compact set separated from
+the origin. On neighborhoods of the zero directions the indicated
+two nonvanishing quantities are uniformly separated from zero.
+On the remaining directions $D_g$ is separated from zero. By smooth
+dependence the same bounds hold for $|u|$ and the differencing length
+sufficiently small on a slightly larger box.
+
+Apply Poisson summation on the grid, absorbing the original linear twist
+into a translation of the dual grid. We have to sum the absolute
+values of integrals with phase
+$\lambda g-\xi Y-\eta X$, for $\xi,\eta$ on shifted grids of
+spacings $B',C'$. For $|\xi|+|\eta|>C_0\lambda$ with $C_0$ large,
+integration by parts gives $O_N((\lambda+|\xi|+|\eta|)^{-N})$
+for any $N$. In the remaining box ordinary nondegenerate stationary
+phase gives $O(\lambda^{-1})$ if $|D_g|$ is bounded below. This
+suffices after counting the grid points. The stationary phase estimates
+used below and here are local, with uniform constants on compact families
+of smooth phases with the required derivative bounds.
+
+Near a zero direction hold $\xi$ fixed. We may assume
+$g_Y(Y,X)=\xi/\lambda$ has a smooth solution $Y=Y(X)$ on the enlarged
+$X$ interval. Indeed if $\xi/\lambda$ is outside a small neighborhood
+of the center derivative there is no stationary point on the support
+and we can integrate by parts. Within that neighborhood use the implicit
+function theorem in a larger $Y$ interval, shrinking the support and
+$X$ interval first. One-dimensional stationary phase in $Y$ gives
+$\lambda^{-1/2}$ times an integral with uniformly smooth amplitude
+and phase $\lambda G(X)-\eta X$, with an error $O(\lambda^{-3/2})$,
+where $G(X)=g(Y(X),X)-(\xi/\lambda)Y(X)$.
+Then
+\[
+ G''=\frac{D_g}{g_{YY}},\qquad
+ G'''=\frac{g_{YY}(D_g)_X-g_{YX}(D_g)_Y}{g_{YY}^2}
+       \quad\text{when }D_g=0.
+\]
+At each of the two central configurations $G''$ has a simple zero.
+Thus, after shrinking the neighborhoods and enlarging the domain of
+the phase beyond the support if needed, $G'''$ is bounded away from
+zero and $G''$ vanishes at a unique $X_0$ in the enlarged interval,
+by the implicit function theorem once more. The intermediate
+directions outside these neighborhoods have nonzero determinant
+and were already covered.
+
+Write $v=|\eta/\lambda-G'(X_0)|$.
+The third derivative integral bound gives $O(\lambda^{-1/3})$
+for the $X$ integral. For $v\ge\lambda^{-2/3}$ we have the improved
+bound $O(\lambda^{-1/2}v^{-1/4})$. In fact for
+$|X-X_0|\le c\sqrt v$, $c$ sufficiently small, the first derivative
+has size at least $\lambda v/2$ and is monotone on either side of $X_0$.
+The cost $O((\lambda v)^{-1})$ there is admissible.
+On the other two intervals $|G''|\gg\sqrt v$, giving the claim by
+the second derivative estimate. Thus, after restoring the
+$Y$ factor, the bound is
+$O(\min(\lambda^{-5/6},\lambda^{-1}v^{-1/4}))$
+with the first alternative at $v=0$. Summing on the $\eta$ grid
+costs $O(\lambda^{-5/6}+(C')^{-1})$: use the uniform estimate at
+the closest one or two points and sum the integrable fourth-root
+singularity at the rest. Summing in $\xi$ proves \eqref{fold}.
+
+For \eqref{diff} set
+\[
+ B'=B/m,\quad C'=C/m,\qquad
+ \Delta=(m/(|j|Q))^{1/3},\quad
+ U=\lfloor B'\Delta\rfloor,\quad V=\lfloor C'\Delta\rfloor .
+\]
+Here $U\ge V\ge1$ by the hypothesis on $j,m$, and
+$\Delta$ tends to zero uniformly. Average the sum over translates
+by the grid points in $[1,U]\times[1,V]$ in integer grid coordinates.
+By Cauchy--Schwarz on the enlarged support, the square of the
+left side of \eqref{diff} is bounded by a constant times
+$1/(UV)$ plus the sum of the absolute normalized difference sums
+over nonzero shifts $|a_1|<U, |a_2|<V$, divided by $UV$.
+The linear twist drops out in absolute value. For a nonzero shift apply
+\eqref{fold} at
+\[
+ \lambda=\frac{|j|Q}{m}
+ \sqrt{(a_1/B')^2+(a_2/C')^2},\qquad
+ \Lambda_0=(|j|Q/m)^{2/3}.
+\]
+The smallest $\lambda$ is at least $Q^{1/3}$ and the largest is
+$O(\Lambda_0)$. There are $O(tUV)$ nonzero shifts with
+$\lambda\le t\Lambda_0$ for $0<t\le1$, by counting integer pairs
+and removing the origin. Hence the average of $\lambda^{-5/6}$
+is $O(\Lambda_0^{-5/6})$. Altogether the squared bound is
+\[
+ \ll \frac1{UV}+\frac1{C'}+\frac{\Lambda_0}{B'C'}
+       +\Lambda_0^{-5/6}+\frac{\Lambda_0^{1/6}}{B'}
+ \ll Q^{-1/2}(|j|m^2)^{2/3}.
+\]
+Taking square roots proves the lemma.
+\end{proof}
+
+\section{A short weighted sum of densities}
+
+For integers $v$ and $l\ge1$ write
+\[
+ f(z,y,x)=y^3-z^2-x^4,\quad
+ \rho_v(l)=l^{-2}\#\{\xi\bmod l:f(\xi)=v\bmod l\},
+\]
+where $\xi$ runs over triples, and put
+\[
+ A_l(v)=l^{-3}\sum_{\alpha\bmod l}^*\sum_{\xi\bmod l}
+ \e_l\big(\alpha(f(\xi)-v)\big),\qquad \e_l(t)=\e(t/l).
+\]
+A subscript on $A_l(v)$ distinguishes these arithmetic coefficients
+from $A(q)$. Then $\rho_v(l)=\sum_{b\mid l}A_b(v)$ by
+orthogonality. Both sequences are multiplicative in $l$.
+By \cite[Theorem 1 and its local estimates]{Pointwise},
+\begin{equation}\label{prec}
+ \sum_{l\le Z} A_l(n)=\Sg(n)+O_n(Z^{-1/6}),
+ \qquad A_l(n)\ll_{n,\eps} l^{-1+\eps}.
+\end{equation}
+For the second bound use $|A_p(n)|\le6/p$ and
+$A_{p^h}(n)=0$ for $p\nmid6n$, $h\ge2$, and the finite support
+at each remaining prime.
+
+\begin{lemma}\label{twist}
+For every Dirichlet character $\chi$ modulo $e$ with $(e,6n)=1$,
+\[
+ \sum_{l>Z} A_l(n)\chi(l)\ll_n e Z^{-1/6}\qquad(Z\ge1).
+\]
+\end{lemma}
+\begin{proof}
+We spell out the uniformity needed here. The coefficient identity at
+the end of \cite[Theorem 1]{Pointwise} gives the Dirichlet convolution
+\[
+ A_l(n)=\sum_{dm=l} h(d)\frac{(b_3*b_{12})(m)}m,
+ \qquad \sum_d |h(d)|d^{1/6}<\infty.
+\]
+Here $b_j(m)$ sums a fixed nonprincipal ray class character
+$\lambda_j$ over ideals of norm $m$ in $K_j=\mathbb Q(\mu_j)$,
+omitting ideals not coprime to $6n$. Its conductor is supported
+above $6n$. These facts from the earlier draft, including
+nonprincipality even when $n$ is a cube, are used without change.
+
+In degrees $D=2,4$ respectively we have
+\begin{equation}\label{ideal}
+ \sum_{m\le X} b_j(m)\chi(m)\ll_n e X^{1-1/D},
+ \qquad\sum_{m\le X}|b_j(m)|\ll X.
+\end{equation}
+Indeed both fields have class number one. The Minkowski bound
+$(4/\pi)^{D/2}D!\sqrt{|\Delta_{K_j}|}/D^D$ is less than two for
+their discriminants $-3$ and $144$. Thus we may count generators,
+up to a fixed roots-of-unity factor. In degree two the region is a
+disk of radius $\sqrt X$. In degree four take one embedding from each
+complex-conjugate pair. By the unit theorem we may restrict the ratio
+of the two absolute values to a half-open interval $[1,c)$ for
+a fixed $c>1$, the ratio for a generator of the free part of the units.
+Together with the norm bound this is a region of size $X^{1/4}$
+times a fixed bounded set whose boundary is covered by finitely many
+Lipschitz images of bounded three-dimensional boxes. For example,
+in polar coordinates the two endpoint ratios give cones truncated at
+bounded radii, and the remaining outer boundary has the two radii
+bounded away from zero. The origin may be omitted.
+
+In integral-basis coordinates the weight on generators is periodic
+modulo $F e$ for some fixed positive integer $F$ supported on
+the primes dividing $6n$, chosen divisible by the conductor in the
+sense of ideals and by $6n$. The part modulo $F$ averages to zero
+on a complete box, by nonprincipality on principal ideals and the
+class number one property. The part $\chi(\Norm(\cdot))$ modulo $e$
+does not affect this, by coprimality. More explicitly, integral
+elements prime to $F$ map to ray classes through their unit residues,
+surjectively since all ideals are principal. With zeros inserted on
+the other residues, the nontrivial character sum vanishes.
+For $F e\le X^{1/D}$, tiling by such boxes discards only
+$O_n(e X^{1-1/D})$ lattice points in boxes meeting the boundary,
+by the Lipschitz description. The trivial count $O(X)$ suffices
+if $F e>X^{1/D}$ and also proves the second estimate.
+
+The hyperbola decomposition at $X^{1/3}, X^{2/3}$ now gives
+\[
+ \sum_{m\le X}(b_3*b_{12})(m)\chi(m)\ll_n e X^{5/6}.
+\]
+In the overlapping rectangle use an untwisted absolute bound for
+one factor, so only one factor $e$ is needed. Partial summation
+gives a tail bound $O_n(e Z^{-1/6})$ after division by $m$,
+also for $0<Z<1$ by enlarging the bound. Convolving with
+$h(d)\chi(d)$ proves the lemma.
+\end{proof}
+
+Let $\Phi$ be the inverse Fourier transform of $\phi$. Define
+\begin{align}
+ g(v)&=\int \frac{w(Y,X)}{2\zeta_0}
+     \Phi\left(-\frac{v}{2\zeta_0}\right)
+     \e\left(-\frac{\beta v}{2\zeta_0}\right)\dd Y\,\dd X,\label{g}\\
+ \B_a(d)&=\sum_{k\in\Z\setminus\{0\}}
+       \rho_{n+ka}(|k|d) g(k/T).\label{B}
+\end{align}
+These functions $g$ are uniformly Schwartz and $\widehat g$ is supported
+in a fixed compact set separated from zero, since $\beta\ge2$.
+For $d=1$ the value $\B_a(1)$ is independent of $a$ and denoted by $\B$.
+We have
+\begin{equation}\label{baseline}
+ \B=-c_n+O_n(T^{-1/6}).
+\end{equation}
+Indeed, writing $k=lv$ with $l\ge1$ gives
+$\B=\sum_l A_l(n)\sum_{v\ne0}g(lv/T)$. The inner sum as a function
+of $t=l/T$ equals $-g(0)$ for all sufficiently small $t$ by Poisson
+summation and decreases rapidly at infinity, also after differentiation.
+Now use \eqref{prec} and partial summation as in \cite{Shifted}.
+
+\begin{lemma}\label{filter}
+Uniformly in $a$ and $(d,6n)=1$, for $T\ge2$,
+\[
+ \B_a(d)=\B+O_{n,\eps}\big((dT)^\eps T^{-1/156}\big).
+\]
+For squarefree $d$ one can replace $1/156$ by $1/26$.
+Moreover $d^{-1}\sum_{a\bmod d}\B_a(d)=\B$ exactly.
+\end{lemma}
+\begin{proof}
+At a prime $p\mid(d,k)$ the target $n+ka$ is a unit so all its
+solutions modulo $p$ are smooth. Its density at $p$ is unchanged
+on lifting to any higher power, and equals the density for $n$.
+At primes dividing just $k$ the density is determined modulo the
+corresponding prime power of $k$. Thus
+\begin{equation}\label{expand}
+ \rho_{n+ka}(|k|d)=\rho_n(|k|)\sum_{e\mid d} C_e(k),\qquad
+ C_e(k)=\mathbf1_{(k,e)=1}A_e(n+ka).
+\end{equation}
+For $e>1$, $C_e$ is periodic modulo $e$ and vanishes at zero.
+The last assertion of the lemma follows by averaging:
+if $(k,e)=1$, then $n+ka$ is uniform modulo $e$, and the
+mean of $A_e$ vanishes. Equivalently each root residue modulo
+$|k|$ has $d^3$ lifts of the three variables and each lift
+determines exactly one $a\bmod d$.
+
+Set $\alpha=1/12$ in general, or $\alpha=1/2$ for squarefree $e$.
+For integers $l$ prime to $e$ and $r\in\Z$,
+\begin{align}
+ \left|\sum_{v\bmod e} C_e(lv)\e_e(rv)\right|
+    &\ll_\eps e^{-\alpha+\eps}(e,r)^\alpha,\label{dft}\\
+ \left(\sum_{v\bmod e}|C_e(v)|^2\right)^{1/2}
+    &\ll_\eps e^{-\alpha+\eps}.\label{rms}
+\end{align}
+It suffices to prove the first at prime powers $p^h$,
+by the Chinese remainder theorem, since $O(1)^{\omega(e)}
+\ll_\eps e^\eps$ with $\omega$ counting distinct prime divisors.
+For $p\nmid a$ first omit the exclusion of $p\mid v$. The sum in
+$v$ then singles out the numerator $\gamma$ satisfying
+$\gamma a l\equiv r\bmod p^h$. Unless $\gamma$ is a unit the
+answer is zero. Otherwise its absolute value is $p^h$ times the
+product of the three absolute normalized monomial sums at that
+unit numerator. The bound is $O(p^{-h/12})$ by
+\[
+ \left|p^{-h}\sum_{v\bmod p^h}\e_{p^h}(u v^j)\right|
+ \ll_j p^{-h/j}\qquad(p\nmid u,\ j=2,3,4).
+\]
+This follows at $h=1$ from the Gauss sum expansion, with
+the stronger $O_j(p^{-1/2})$. For $h\ge2$ the units cancel by
+a final digit shift, while the nonunits give $1/p$ times the
+normalized sum at $h-j$, interpreted as one at nonpositive exponents.
+At $h=1$ the product bound after multiplication by $p$ is thus
+$O(p^{-1/2})$. The omitted $v$ divisible by $p$ contribute zero
+when $h\ge2$ by smoothness at the unit target, and $O(1/p)$
+when $h=1$. Finally if $p\mid a$, the function vanishes identically
+for $h\ge2$. At $h=1$ we have a constant $O(1/p)$ times the
+indicator of the units, which gives the required estimate as well.
+Parseval implies \eqref{rms} since
+$e^{-1}\sum_{r\bmod e}(e,r)^{2\alpha}\le\sum_{b\mid e}b^{2\alpha-1}
+\ll_\eps e^\eps$.
+
+For a divisor $e>1$ of $d$ its contribution in \eqref{expand} is
+\[
+ E_e=\sum_{l\ge1} A_l(n)\sum_{v\in\Z} C_e(lv)g(lv/T).
+\]
+If $(l,e)>1$ the inner sum vanishes. Otherwise, writing $t=l/T$,
+it equals
+\[
+ \frac1{et}\sum_{r\in\Z}\widehat g(r/(et))
+                    \sum_{v\bmod e} C_e(lv)\e_e(rv).
+\]
+It is zero for $et$ sufficiently small and is
+$O_\eps(e^{-\alpha+\eps})$ in general by \eqref{dft},
+since $\sum_{0<|r|\le C et}(e,r)^\alpha\ll_\eps et\,e^\eps$
+by the divisor bound. For $t\ge1$ we also have
+$O_{N,\eps}(e^{-\alpha+\eps}t^{-N})$ by \eqref{rms} and the rapid
+decay of $g$. Absolute summation using \eqref{prec} therefore gives
+\begin{equation}\label{largee}
+ E_e\ll_{n,\eps}(eT)^\eps e^{-\alpha}.
+\end{equation}
+
+For small $e$, instead expand $C_e(v)=\sum_{\chi\bmod e}c_\chi\chi(v)$
+on the units, extending both sides by zero. By Cauchy--Schwarz
+and character orthogonality, $\sum_\chi |c_\chi|$ is at most the
+left side of \eqref{rms}. Define
+$P_\chi(t)=\sum_{v\in\Z}\chi(v)g(tv)$. Then
+\[
+ \int_0^\infty t^{-1/6}|P_\chi'(t)|\,\dd t\ll e^{7/6}.
+\]
+In fact the Poisson formula just used with $\chi$ replacing $C_e$
+vanishes when $et$ is small. For $t\le1$ its derivative is
+$O(e/t)$ by the trivial bound $e$ for the finite Fourier sum and
+the compact support away from zero. For $t>1$ use Schwartz decay.
+Partial summation with Lemma~\ref{twist} now gives
+\[
+ E_e=\sum_\chi c_\chi\sum_{l\ge1} A_l(n)\chi(l)P_\chi(l/T)
+ \ll_{n,\eps} e^{-\alpha+\eps}e^{13/6}T^{-1/6}.
+\]
+Use this estimate at $e\le T^{1/13}$ and \eqref{largee} at larger
+$e$. After summing over divisors the saving is $T^{-\alpha/13}$.
+\end{proof}
+
+\section{Sharp modulus intervals}
+
+\begin{lemma}\label{cdf}
+Under the parameter assumptions of Theorem~\ref{result}, let
+$I\subset[1,2]$ be any interval. Then
+\begin{equation}\label{cdfbound}
+ \frac1Q\sum_{\substack{Q\le q<2Q,\ q/Q\in I\\q\equiv a\bmod d}}
+    A(q)
+ =\frac{|I|}{d}\big(R+\B_a(d)\big)
+ +O_\eps\left(\frac1d Q^{-3/16+\eps}(dT)^{3/2}\right).
+\end{equation}
+We also have
+\begin{equation}\label{mass}
+ \frac1Q\sum_{Q\le q<2Q}|A(q)|\ll_{n,\eps}R+TQ^\eps .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We retain the entire smoothed frequency sum, and start with a smooth
+modulus weight. Put
+\[
+ J_0=Q^{3/16}d^{-3/2}T^{-1/2}.
+\]
+By hypothesis $J_0\ge T^2\ge1$. Let $\omega$ be supported in
+$[1/2,5/2]$ with $\|\omega\|_\infty\ll1$ and
+$\|\omega^{(i)}\|_1\ll_i J_0^{i-1}$ for every $i\ge1$.
+Put $\Psi(v)=\Phi(v)\e(\beta v)$.
+Poisson summation in $h$ gives, with $A$ extended by its formula,
+\[
+ \frac1Q\sum_{q\equiv a\bmod d}\omega(q/Q) A(q)
+ =\frac1{BC}\sum_{q\equiv a\bmod d}\omega(q/Q)
+     \sum_{y,x}w(Y,X)\!
+     \sum_{\substack{z\in\Z\\q\mid D-z^2}}
+     \Psi\left(\frac{H(z-\sqrt D)}q\right).
+\]
+The contribution at $z=\sqrt D$ is
+$(\int\omega)R/d+O(R/Q)$ by a bounded-variation sum estimate.
+Here $R\ll_\eps Q^{1/2+\eps}$: for each $y$ the pairs $(x^2,z)$
+represent $y^3-n>0$ as a sum of squares, with at most four times
+the divisor count possibilities. Thus $R/Q$ is admissible.
+
+For the other terms use the divisor switch of \cite{Shifted} with
+\[
+ k=(D-z^2)/q,\qquad
+ H(z-\sqrt D)/q=-H k/(z+\sqrt D).
+\]
+We may first insert a smooth cutoff on $z/Q$ to positive values
+near the range of $\sqrt D/Q$, equal to one on that range and
+a small neighborhood. We can then restrict to
+$0<|k|\le T Q^\eta$ for arbitrarily small fixed $\eta>0$.
+The losses are smaller than any inverse power by Schwartz decay.
+The same argument will work for any fixed Schwartz $\Psi$ in place
+of the given one after removal of $z=\sqrt D$.
+
+For fixed $k$ let $m=|k|d$. The restriction on $q$ becomes precisely
+\[
+ f(z,y,x)\equiv n+ka\bmod m,\qquad q=(D-z^2)/k.
+\]
+Split all three coordinates into residue classes modulo $m$,
+using the displayed congruence. Apply Poisson summation in $z$
+on each such class and put $v=q/Q$ in the integral. Write
+$Z_k=\zeta_{(n+kQv)/Q^2}$ and $\zeta_*=\zeta_{n/Q^2}$.
+At $z=QZ_k$ the additional cutoff is one. The absolute Jacobian
+is $|k|/(2 Z_k)$. Thus for a residue triple $(z_0,y_0,x_0)$
+and a Poisson frequency $j$ the term is
+\begin{align}
+ \frac{\e_m(jz_0)}{d\,BC}
+ \sum_{\substack{y\equiv y_0\bmod m\\x\equiv x_0\bmod m}}
+  \int \omega(v)\,F_k(Y,X,v)\,
+   \e(-jQZ_k/m)\,\dd v,\label{onefreq}\\
+ F_k(Y,X,v)=\frac{w(Y,X)}{2 Z_k}
+    \Psi\left(-\frac{k}{T(Z_k+\zeta_*)}\right).\notag
+\end{align}
+The number of triples is $m^2\rho_{n+ka}(m)$, and
+$\rho_{n+ka}(m)\ll_\eps m^\eps$ uniformly in $k,a$. For this
+last bound, use \eqref{expand}, the bound on $A_l(n)$ and
+the monomial estimate in Lemma~\ref{filter} at the good primes
+of $d$. The derivatives in $Y,X,v$ of $F_k$ of any fixed order
+are bounded uniformly, with arbitrary decay in $k/T$.
+
+For $j=0$, Poisson summation in $y,x$ retains only the zero
+frequencies up to a negligible error, since $C/m$ exceeds a fixed
+positive power of $Q$. Replacing $Z_k,\zeta_*$ by $\zeta_0$ now costs
+$O_{n,\eps}(T^2 Q^{-1+\eps}/d)$ in total, by the mean value theorem
+and the decay in $k/T$. Summing the zero frequencies thus gives
+$(\int\omega)\B_a(d)/d$ to this precision, restoring the omitted
+tails by rapid decay. Here for general $\Psi$ the definition of
+$g$ in \eqref{g} uses $\Psi(-v/(2\zeta_0))$ in place of the product
+of $\Phi$ and the exponential.
+
+For $j\ne0$ use the derivative in $v$ of the phase in
+\eqref{onefreq}, equal to $\operatorname{sgn}(k)j/(2d Z_k)$.
+After $i\ge1$ integrations by parts the amplitude is a finite sum
+of $(d/j)^i\omega^{(l)}(v)$ times uniformly smooth functions
+with $0\le l\le i$. In particular we can discard
+$|j|>dJ_0Q^\eta$ by sufficiently many integrations, at negligible
+cost. Below this cutoff
+\[
+ |j|m^2\le Q^{3/16+3\eta}(dT)^{3/2}\le Q^{3/8+3\eta}.
+\]
+Choose $\eta<1/24$. After the integrations by parts, apply
+Lemma~\ref{differ} to the sum in $y,x$ at each $v$. Its constants
+are uniform, since $(n+kQv)/Q^2=o(1)$. By taking zero, one,
+or many integrations, the modulus of \eqref{onefreq} is bounded by
+\[
+ \ll_N \frac{Q^{-1/4}}{dm^2}
+      (|j|m^2)^{1/3}(1+|k|/T)^{-N}
+      \min(1,d/|j|)(1+|j|/(dJ_0))^{-N}.
+\]
+Sum over triples, then $j$ and $k$. The sum of $|j|^{1/3}$ times
+the last two factors is $O(d^{4/3}J_0^{1/3})$ for $N\ge3$.
+The total cost of all nonzero frequencies is
+\[
+ \ll_\eps\frac{Q^{-1/4+\eps}}d\,d^2 T^{5/3}J_0^{1/3}
+ =\frac{Q^{-3/16+\eps}}d(dT)^{3/2}.
+\]
+
+To pass to a sharp interval, approximate its indicator by smoothing at
+scale $1/(10J_0)$. The error is supported near the two endpoints.
+The $z=\sqrt D$ part can always be evaluated separately with
+error $O(R/Q)$ for the sharp interval. For the rest majorize
+the endpoint strips by two smooth bumps of integral $O(J_0^{-1})$
+satisfying the above derivative conditions, and majorize $|\Psi|$
+by a nonnegative Schwartz function. Such a majorant is obtained
+by adding translates of a nonnegative bump equal to one on $[0,1]$,
+weighted by the suprema on unit intervals. The same calculation gives
+a zero-frequency bound $O_\eps(TQ^\eps/(dJ_0))$, which is exactly
+the permitted error. It also covers the change in the main integral
+caused by smoothing. This proves \eqref{cdfbound}. Using the same
+majorant on the full interval, now with $d=1$, gives \eqref{mass}.
+\end{proof}
+
+\section{The distant products}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+Define $\ell(v)=|[1,2]\cap(v+J)|$ for $v\in[1,2]$.
+This function has uniformly bounded variation and integral $P(J)$.
+Write $E=Q^{-3/16+\eps}(dT)^{3/2}$. For each $q'$ apply
+Lemma~\ref{cdf} to $q/Q\in [1,2]\cap(q'/Q+J)$ with
+$q\equiv q'+r\bmod d$. The inner normalized sum in $q$ is
+\[
+ \frac{\ell(q'/Q)}d\big(R+\B^1_{q'+r}(d)\big)+O_\eps(E/d).
+\]
+By \eqref{mass} the errors contribute $O_\eps(E(R+TQ^\eps))$
+to $d\D_{d,r}(J)$. Group the remaining $q'$ by residue and apply
+\eqref{cdfbound} by partial summation with $\ell$. Each
+$\B^1_{a+r}(d)$ is $O_\eps(Q^\eps)$ by Lemma~\ref{filter}.
+This gives, renaming the arbitrarily small losses,
+\begin{align}
+ d\D_{d,r}(J)&=\frac{P(J)}{d}\sum_{a\bmod d}
+  \big(R+\B^1_{a+r}(d)\big)\overline{\big(R+\B^2_a(d)\big)}
+  \notag\\
+ &\qquad + O_\eps\left((1+R)Q^{-3/16+\eps}d^{3/2}T^{5/2}\right).
+ \label{exactcorr}
+\end{align}
+By Lemma~\ref{filter} the terms linear in $\B_a^i(d)-\B^i$ average to zero
+exactly. The two errors from Lemma~\ref{filter} therefore enter as a product. Thus by \eqref{baseline} one gets $T^{-1/78}$ in the first error term of
+\eqref{theorem-main}, or $T^{-1/13}$ at squarefree $d$, retaining
+$T^{-1/6}$ for $d=1$.
+\end{proof}
+
+For example take any complex, $d$-periodic function $F$ of mean zero
+and modulus at most one. Sum \eqref{exactcorr} against $F(r)/d$.
+Even at a macroscopic distance between $q$ and $q'$, we have
+\[
+ \left|\sum_{\substack{q,q',h,h'\\(q-q')/Q\in J}}
+ F(q-q')U^1(q,h)\overline{U^2(q',h')}\right|
+ \ll_\eps Q^\eps\left(P(J)T^{-1/78}
+       +(1+R)Q^{-3/16}d^{3/2}T^{5/2}\right).
+\]
+For $d$ composed of distinct primes $p\equiv2\bmod3$ prime to $6n$
+the first term on the right can be deleted. Indeed
+$A_p(v)=0$ for all $v$ by the permutation property of the cube map,
+so $\B_a(d)=\B$ exactly. For general $d$ use the quadratic saving
+just proved. This is signed cancellation for the periodic variation
+of the distant products, independently of the locations of the two
+frequency windows.
+
+The constant test is different. The leading term in
+\eqref{theorem-main} is $P(J)(R-c_n)^2$. In particular a single
+exceptional target is compatible with all the bounds above.
+An estimate that forces a smaller leading constant on even one
+interval of positive mass, at infinitely many heights and with the
+errors tending to zero, would force actual solutions. That estimate
+is still missing.
+
+
+\section{Frequency separations larger than the window width}
+
+\begin{corollary}
+Permit either sign for the two frequency centers and assume
+$2\le |\beta_i|\le T/2$. Set $T_*=T/\max_i |\beta_i|$.
+In the first error term of \eqref{theorem-main}, replace $T$
+by $T_*$. With this change the theorem still holds, including its
+improvements for squarefree $d$ and for $d=1$. The second error term
+is unchanged.
+\end{corollary}
+\begin{proof}
+Work with either window separately and write $Z=T/|\beta|$.
+In the arithmetical sum \eqref{B} replace $g(k/T)$ by
+$\widetilde g(k/Z)$, where
+\[
+ \widetilde g(v)=\int \frac{w(Y,X)}{2\zeta_0}
+ \Phi\left(-\frac{v}{2|\beta|\zeta_0}\right)
+ \e\left(-\frac{\operatorname{sgn}(\beta)v}{2\zeta_0}\right)
+ \,\dd Y\,\dd X.
+\]
+These functions have uniform Schwartz bounds and their Fourier
+supports stay in a common compact set away from zero.
+Indeed, put $s=1/(2\zeta_0)$ in place of $Y$. The Fourier transform
+in $v$ of the inner product of the two factors is supported in
+$|\xi+\operatorname{sgn}(\beta)s|\le s/|\beta|$.
+For rapid decay, integrate by parts against the linear phase in $s$.
+Every derivative of $\Phi(-sv/|\beta|)$ in $s$ is uniformly bounded
+by Schwartz decay and the positive lower bound for $s$. The same
+argument works after differentiation in $v$. Therefore
+\eqref{baseline} and Lemma~\ref{filter} hold with $Z$ replacing $T$.
+
+For the sharp-interval estimate retain the cutoff
+$|k|\le TQ^\eta$. At $j=0$ the derivatives in $Y,X$ now cost
+$O_i((1+|k|)^i)$, which is harmless since $m(1+|k|)/C$
+is smaller than one by a fixed power. The replacement of
+$Z_k,\zeta_*$ by $\zeta_0$ costs
+$O_\eps(T^3Q^{-1+\eps}/d)$, still admissible.
+At $j\ne0$ place the additional oscillation
+\[
+ -\frac{\beta k}{T(Z_k+\zeta_*)}
+\]
+in the phase of \eqref{onefreq}. Its derivatives in $Y,X$
+of each fixed order are $O(|k|)$, and with at least one derivative
+in $v$ they are $O(k^2/Q)$. Thus the first derivative in $v$
+of the full phase is still of size $\asymp |j|/d$, with all mixed
+derivatives of that first derivative bounded by $O_i(|j|/d)$.
+After dividing the phase by $-jQ/m$, the change in every fixed
+$Y,X$ derivative is $O(d k^2/(|j|Q))=o(1)$. The proof of
+Lemma~\ref{differ} uses only finitely many derivatives and the open
+nonvanishing conditions on the two fixed neighborhoods of the fold
+directions and their complement. It consequently applies uniformly
+to the perturbed phase, including the finite differences used there.
+The absolute majorant at the sharp endpoints is independent of
+$\beta$. This proves \eqref{cdfbound} and \eqref{mass} with unchanged
+error terms. The same partial summations now give the result.
+\end{proof}
+
+For instance, at $\tau=1/100$ take $\beta_1=2$ and
+$\beta_2=T^{1/2}$. The two frequency windows are separated by
+$\asymp Q^{199/200}$, or $\asymp Q^{1/200}$ times their width.
+The conclusion for $d=1$ and shifts of length $Q^{17/20}$ in the
+interior still holds. This treats large separations in both coordinates
+at once.
+
+\begin{thebibliography}{9}
+\bibitem{Pointwise} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Pointwise.tex}
+{The singular series at a fixed integer}, Theorem 1 and its proof.
+\bibitem{Shifted} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/34441df7adf853cf8ed8857956368fe8bb4ff1f3/scratch/oeis-a266004/fixed-lifts/ShiftedRoots.tex}
+{A bias of shifted modular square roots}, research draft, 2026.
+\end{thebibliography}
+\end{document}

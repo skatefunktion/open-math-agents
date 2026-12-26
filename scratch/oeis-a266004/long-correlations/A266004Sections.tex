@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Cubic polynomial families at a fixed target},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Cubic polynomial families at a fixed target\\[4pt]
+\large A classification through quintic square bases and a sextic obstruction}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prescribed positive integer $n$ we study rational polynomial
+solutions to $Y^3=X^4+Z^2+n$ of degrees three and four in $X,Y$.
+With $\deg Z\le5$ the exact list of possible targets is $432u^6$
+for positive integers $u$. With $\deg Z=6$ there are no solutions
+when the depressed cubic $X$ is odd and the quartic $Y$ is
+depressed in the same coordinate. A linear term in $Y$ is allowed.
+We use a local isolation argument at $19$, an elementary descent,
+and two resultant identities. There is no height cutoff on the
+coefficients.
+\end{abstract}
+
+\begin{theorem}
+Let $n>0$ be an integer and $X,Y,Z\in\Q[t]$ satisfy
+\[
+ Y^3-X^4-Z^2=n,\qquad\deg X=3,\qquad \deg Y=4.
+\]
+\begin{enumerate}
+\item If $\deg Z\le5$ then after a rational affine change of
+variable and a possible change of sign of $Z$ we have
+\[
+ X=t^3,\quad Y=t^4+12u^2,\quad Z=6ut^4+36u^3,
+ \quad n=432u^6,\qquad u\in\Z_{>0}.
+\]
+Conversely these formulas work and give positive coordinates
+tending to infinity at each such fixed $n$.
+\item The same classification holds for arbitrary $Z$ if $X$
+vanishes at its inflection point and the cubic coefficient of $Y$
+vanishes after translating this point to the origin.
+\end{enumerate}
+\end{theorem}
+The earlier draft \emph{A sieve for polynomial sections} classified
+the case $\deg Z\le4$ and excluded a finite height range for
+$\deg Z=5$, allowing a linear right hand side. Here we fix the
+right hand side to be constant. The classification does not exclude
+individual solutions, sextic $Z$ with a general cubic $X$, or
+higher degrees. The exact checks are in \texttt{check\_sections.py}.
+No claim of completeness for the original integer problem follows.
+
+\section{A normalized system at nineteen}
+
+First let $\deg Z\le5$. If $A,B$ are the leading coefficients
+of $X,Y$, then $A^4=B^3$, so $A=(B/A)^3$, $B=(B/A)^4$.
+Normalize these two polynomials to be monic by a rational change
+of variable, and translate away the quadratic coefficient of $X$.
+Matching the highest coefficients gives
+\begin{align*}
+ X&=t^3+at+b,\\
+ Y&=t^4+(4a+H^2)t^2/3+(4b+2Hf)t/3+e,\\
+ Z&=Ht^5+ft^4+ct^3+dt^2+gt+h .
+\end{align*}
+All coefficients belong to $\Q$, and we may now work over
+$\Q_{19}$. Write $v(19)=1$ for the normalized valuation.
+The change $t\mapsto t/\pi$ followed by multiplication of $X,Y,Z$
+by $\pi^3,\pi^4,\pi^6$ preserves constancy of the remainder and
+scales $a,b,e,H,f$ by powers $2,3,4,1,2$ of $\pi$ respectively.
+If all five vanish, $Z$ is constant and $n\le0$. Otherwise choose
+$\pi$ so that all five are integral and at least one is a unit.
+For example use $v(\pi)$ equal to the negative minimum of the five
+valuations divided by their respective weights. Integral powers of
+a twelfth root of $19$ suffice, in a complete discretely valued
+field with residue field $\F_{19}$. In the rest of this section the
+letters denote the scaled coefficients.
+
+The coefficients of $Z^2$ of positive degree are integral. If $h$
+were nonintegral, the remaining coefficients of $Z$ would all have
+positive valuation by comparing the terms of degrees one to five
+in succession, each time dividing by $2h$. Thus $H,f$ would both
+vanish on reduction and $Y^3-X^4$ would vanish in degrees six and
+higher. More generally suppose $H,f$ reduce to zero. If $h$ is
+integral then all of $Z$ is integral, since otherwise scaling by a
+coefficient of maximal absolute value and reducing would produce
+a nonzero polynomial with square zero. So in either case $Y^3-X^4$
+reduces to zero in degrees seven and higher and its degree-six
+coefficient is a square. In the residue field these constraints give
+\[
+ e=2a^2/9,\qquad ab=0,\qquad
+ [t^6](Y^3-X^4)=4a^3/27-2b^2/3 .
+\]
+If $a=0$ then $b=0$ since $-6$ is a nonsquare modulo $19$.
+This contradicts normalization. Thus $a\ne0$, $b=0$, and the
+degree-six term does not vanish, forcing $Z$ integral and reducing
+to degree three. Its reduced square must have nonconstant part
+\[
+ (4a^3/27)t^6+(a^4/3)t^4+(16a^5/81)t^2 .
+\]
+The odd coefficients force the cubic to be odd, which is impossible
+since four times the product of the outer coefficients minus the
+middle coefficient squared is $13a^8/2187\ne0$.
+This proves integrality and shows that $H,f$ do not both reduce to zero.
+
+If $H$ is a unit we can scale again to achieve $H=1$.
+If $H$ reduces to zero, $f$ is a unit and after possibly negating
+$Z$ we can scale to achieve $f=1$. Indeed $-1$ is a nonsquare in
+$\F_{19}$, so one sign of $f$ has a square root in the residue field
+and that root lifts to the complete ring by the unit derivative.
+The following enumeration is in $\F_{19}$.
+\[
+\begin{array}{c|c|l}
+(H,f)&\text{number of solutions}&(a,b,e,c,d,g,h)\\ \hline
+(1,\text{arbitrary})&0&\\
+(0,1)&1&(0,0,13,0,0,0,16)
+\end{array}
+\]
+To check this, loop over $a,b,e,f$ in the first case and $a,b,e$
+in the second. Compare $Y^3-X^4$ with $Z^2$ in descending degree.
+Once the leading term of $Z$ is fixed, the four unknowns $c,d,g,h$
+are obtained in that order by dividing the remaining discrepancy by
+two, and all remaining positive degrees must agree. In particular
+the sole reduction is the point
+\[
+ a=b=0,\qquad(e,c,d,g,h,H)=(1/3,0,0,0,1/6,0)
+\]
+modulo the maximal ideal in the chart $f=1$.
+
+\section{Isolation in the complete field}
+
+With $f=1$ let $R_j=27[t^j](Y^3-X^4-Z^2)$. Solve the six equations
+with indices $8,7,6,5,4,1$ for $e,c,d,g,h,H$ in that order of
+variables, regarding $a,b$ as free. At the displayed point the
+Jacobian determinant is $1033121304$, a unit at nineteen.
+Thus there are unique integral power series over $\Z_{19}$ for
+the six variables near this point. Explicitly, at each degree
+in $a,b$ solve a linear system using the same invertible Jacobian.
+The series converge in the open unit polydisc. For any two solutions
+in this residue class, subtracting the equations gives the difference
+vector multiplied by a matrix congruent to the Jacobian, so the
+specialized series also give uniqueness among all lifts.
+
+To degree three in $a,b$ the series are
+\begin{align*}
+ e&=1/3+2a^2/9,& c&=-2ab/3,\\
+ d&=4a/3-b^2/3+2a^3/27,&g&=4b/3-8a^2b/3,\\
+ h&=1/6+2a^2/9-10ab^2/9,& H&=-4a^2b.
+\end{align*}
+Substitution in the two unused equations gives
+\[
+ R_3=6ab-20b^3+O_4,\qquad R_2=3b^2-2a^3/3+O_4
+\]
+where $O_j$ means terms of total degree at least $j$ with integral
+coefficients. By uniqueness, replacing $t$ by $-t$ and $X$ by $-X$
+changes $b$ to $-b$ and negates $R_3$. Hence its entire series
+is divisible by $b$.
+If $b\ne0$, the equation $R_3/b=0$ forces $v(a)\ge2v(b)$,
+since all terms other than $6a$ have valuation greater than $v(a)$
+if $v(a)<2v(b)$. But then in $R_2$ the term $3b^2$ has strictly
+least valuation. Thus $b=0$ and $R_2=0$ forces $a=0$.
+This proves isolation.
+
+Undoing the scaling yields $X=t^3$, $Y=t^4+f^2/3$,
+$Z=ft^4+f^3/6$ and $n=f^6/108$ with rational $f$ in the original
+monic coordinates. Put $u=|f|/6$. Its reduced denominator has sixth
+power dividing $432$, so it is one. The displayed formulas in
+part 1 follow and are verified by expansion.
+
+\section{A cubic vanishing at its inflection point}
+
+It remains to consider $Z$ of degree six. Translate the inflection
+point to zero. Suppose $X(0)=0$ and $[t^3]Y=0$. With leading coefficients $A,B,C$
+of $X,Y,Z$ we have $A^4+C^2=B^3$. Put $L=A^4/B^3$.
+Thus $0<L<1$ with $(1-L)/L=(C/A^2)^2$ a rational square, in
+particular $L\ne1/4$.
+After dividing the coordinates by their respective leading
+coefficients, the expression
+\begin{equation}\label{normalized}
+ (t^4+dt^2+rt+e)^3-L(t^3+bt)^4-(1-L)Z_0^2
+\end{equation}
+has degree zero. Here $Z_0$ is monic and $d,r,e,b$ are rational.
+
+We give the algebraic tests in detail so that the larger coefficients
+need not be tabulated. Let $F$ be the difference of the first two
+terms in \eqref{normalized}. Define $z_0=1$ and
+\[
+ z_j=\tfrac12\left(\frac{[t^{12-j}]F}{1-L}
+                    -\sum_{i=1}^{j-1}z_i z_{j-i}\right),\qquad
+ 1\le j\le6.
+\]
+Then $Z_0=\sum_{j=0}^6 z_jt^{6-j}$. For $i=5,4,3,2$ let $R_i$
+now denote the numerator of
+\[
+ \left([t^i]F-(1-L)\sum_{\substack{u+v=12-i\\0\le u,v\le6}}z_u z_v\right)
+ /r^{\,i\bmod2}
+\]
+after polynomial cancellation, with $r^2$ replaced by $k$.
+Only the even indices will be required if $r=0$. Polynomial
+factors below are given up to nonzero constant multiples.
+All eliminations, modular root certificates and identities can be
+checked by the supplied short exact-arithmetic program.
+
+\paragraph{Removing the linear term.}
+If $r\ne0$, use $R_5=0$ to solve linearly for $e$, then $R_3=0$
+to solve linearly for $k$. The respective coefficients are
+proportional to
+\[
+ (L-1)(4L-1),\qquad (L-1)(8L^2+20L-1).
+\]
+Neither vanishes for admissible rational $L$. Substitute in $R_4,R_2$
+and take reduced numerators. The resulting two forms in $(b,d)$
+are homogeneous of degrees four and five. At $b=0$ their gcd in
+$\Q[L,d]$ is $Ld^4$, so for $L\ne0$ one must have $d=0$
+(the specialized forms are single monomials in $d$).
+The formula for $k$ then gives zero, which is impossible.
+Otherwise set $b=1$ by homogeneity. The resultant in $d$ equals
+\[
+ L^{11}(L-1)^{14}(4L-1)^4(8L^2+20L-1)^3 J(L).
+\]
+Here $J$ has degree 21 and, in primitive integral form, a unit
+leading coefficient modulo 59 and no root in $\F_{59}$. Hence it
+has no rational root, proving $r=0$.
+
+\paragraph{The two remaining factors.}
+Put $k=0$. For $b=0$ the resultant of $R_4,R_2$ in $e$ equals
+\[
+ L^2(L-1)^6d^{10}(4L-1)(8L+1)(64L^3-48L^2+228L-1).
+\]
+The cubic has no root modulo seven and leading coefficient a unit
+there. Thus $d=0$. Matching the coefficients of $Z_0$ now gives
+$Z_0=t^6+3et^2/(2(1-L))$, and the degree-four equation forces
+$e=0$ or $L=1/4$. The first gives target zero, the second is excluded.
+
+For $b\ne0$ use $s=t^2$, substitute $s\mapsto bs$ and divide the
+identity by $b^6$. This sets $b=1$ with rational coefficients,
+since $Z_0$ is even. The resultant in $e$ becomes
+\[
+ L^2(L-1)^6 P(d,L) Q(d,L).
+\]
+The first factor $P$ has degree two in $L$. Its leading and
+linear coefficients are
+\[
+ 16(d-1)^2,\qquad 72d^4-384d^3+760d^2-672d+224
+\]
+and its discriminant is
+\[
+ 192(d-2)^2(d-1)^2(3d-4)^2(3d^2-6d+4).
+\]
+To specify $Q$ compactly, put
+\begin{align*}
+ q&=t^2+30t-1962,& h&=2t^3-153t^2+7182t-28242,\\
+ U&=(t-66)(t^3+126t^2-3456t+100332),\\
+ W&=162(t^3-117t^2+2376t-52758).
+\end{align*}
+Then $Q$ is a quartic in $L$ satisfying
+\[
+ 2^8 3^{84}Q(d,L)=\operatorname{Res}_t
+       \big(dU-W,\,L(2187q^2+h^2)-2187q^2\big).
+\]
+For reference the exceptional specializations, up to constants, are
+\[
+\begin{array}{c|c|c}
+ d&P&Q\\ \hline
+0& L^2+14L+1&L(4L^3-3L^2+18L-3)\\
+1&1&1\\
+2&L^2&L^2\\
+4/3&(L-1)^2&(L-1)^3(4L-1)
+\end{array}
+\]
+None works, since the indicated cubic at zero has no root modulo
+five and leading coefficient a unit there.
+
+\paragraph{The quartic factor.}
+The discriminant of $Q$ in $L$ is proportional to
+\[
+ (d-2)^6(d-1)^{12}(3d-4)^{12}
+ (27d^6-216d^5+702d^4-1180d^3+1071d^2-486d+81).
+\]
+The sextic has no rational root by reduction modulo two. Suppose
+$Q(d,L)=0$ at a nonexceptional rational pair. The polynomial
+$dU-W$ has degree four. By the product formula for the resultant
+each of its roots $t$ supplies one linear factor in $L$,
+possibly constant. No such factor vanishes identically, since
+$\gcd(q,h)=1$. There must be a root producing the prescribed $L$.
+This root is rational: otherwise its conjugates give the same $L$,
+contradicting the nonzero discriminant. It follows that
+\[
+ (1-L)/L=h(t)^2/(2187q(t)^2),
+\]
+a nonzero rational square divided by $3^7$. This contradicts the
+required square class.
+
+\paragraph{The quadratic factor.}
+Suppose $P(d,L)=0$ at a nonexceptional rational pair. Its discriminant
+forces a rational square $v^2=9(d-1)^2+3$. Parametrize by
+\[
+ d=1+(s-3/s)/6,\quad v=(s+3/s)/2,\qquad s\in\Q^\times.
+\]
+Choose the sign of $v$ so that the quadratic formula uses
+$8(d-2)(d-1)(3d-4)v$ as the square root of the discriminant.
+The formula gives
+\[
+ \frac{1-L}{L}=\frac{-9(s-3)(s+1)^3}{(s+3)^2(s^2-6s-3)} .
+\]
+The exceptional zeros or poles on the right are excluded by
+$0<L<1$ and $d\notin\{0,1,2,4/3\}$. Consequently
+$w^2=-(s-3)(s+1)(s^2-6s-3)$ for rational $w$. This produces
+\[
+ x=3(s+1)/(s-3),\qquad y=6w/(s-3)^2,\qquad
+ y^2=x^3-6x^2-3x,\qquad x\ne0.
+\]
+The descent below excludes this final possibility.
+
+\section{The rational-point calculation}
+
+Consider
+\[
+ E:\ y^2=x^3-6x^2-3x,\qquad
+ E':\ Y^2=X^3+12X^2+48X .
+\]
+For $w^2=z(z^2+az+b)$ with integral $a,b$ and $zb\ne0$,
+write $z=dU^2/V^2$ for $d$ signed squarefree and $U,V$ coprime.
+Then $d\mid b$: at primes not dividing $b$ a positive valuation
+of $z$ must be even, and a negative valuation is always even.
+Also
+\[
+ dU^4+aU^2V^2+(b/d)V^4
+\]
+is an integer square, as it equals $(wV^3/(dU))^2$.
+Replacing $z$ by $b/z$ gives another abscissa on the same curve.
+
+On $E$ the class $d=-1$ would require
+$-U^4-6U^2V^2+3V^4$ square. Modulo three this forces $3\mid U$,
+then the valuation is one. The class $3$ is excluded by $x\mapsto-3/x$,
+leaving $1,-3$. On $E'$ the abscissa must be positive, since
+$X^2+12X+48=(X+6)^2+12$. The class $2$ requires
+$2U^4+12U^2V^2+24V^4$ square, impossible modulo four for odd $U$
+or modulo sixteen for even $U$ and odd $V$. The class $6$ is
+excluded by $X\mapsto48/X$, leaving $1,3$.
+
+Any nonzero abscissa on $E$ therefore gives a positive square
+abscissa. Take such an $x$ of minimum rational height, with height
+the maximum of absolute numerator and positive denominator in
+lowest terms. Solve
+\[
+ X+12+48/X=4x.
+\]
+The discriminant is $16y^2/x$, a square, and both roots are
+abscissas on $E'$ since the cubic there equals $4xX^2$.
+Their product is $48$, so one is a square. For this root solve
+$z-6-3/z=X$. The discriminant is $X^2+12X+48=4xX$, a square.
+The positive root is an abscissa on $E$ since the cubic there
+equals $Xz^2$. Thus $z=A/B$ for coprime positive squares $A,B$, and
+\[
+ x=\frac{(A^2+3B^2)^2}{4AB(A^2-6AB-3B^2)}.
+\]
+A common prime greater than three cannot divide $AB$, and would
+divide $6B(A+B)$, then $4B^2$, an impossibility.
+The valuation of $A^2+3B^2$ at two is at most two, and at three
+at most one. Consequently the cancellation factor is at most
+$2^4 3^2=144$, and minimality gives
+$H(z)\ge H(x)\ge H(z)^4/144$. Thus $H(z)\le5$.
+But positivity on $E$ requires $z\ge3+2\sqrt3>6$.
+This contradiction proves the theorem.
+
+\end{document}
