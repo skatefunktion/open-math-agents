@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Degree-six maps from Pell conics},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries Degree-six maps from Pell conics}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent Fix $n>0$ rational. One way to seek solutions to
+$y^3=x^4+z^2+n$ is to use an auxiliary Pell equation
+$w^2=D(t^2-k)$ and to make the fourth-power base $x$ an odd cubic
+in $t$. This would give degree six as a function on the conic.
+We analyze the case where $y$ is an even quartic and $z=w Z(t)$.
+Our conclusions concern only these identities. No obstruction to
+the existence of individual integer solutions follows.
+
+\begin{theorem}\label{main}
+Suppose $n$ is not a cube, and let $x,y,Z$ be rational polynomials
+with $x$ an odd cubic and $y$ an even quartic. Suppose that
+$D\ne0$ and $k$ are rational and
+\[
+ y(t)^3-x(t)^4-n=D(t^2-k) Z(t)^2.
+\]
+As the data vary, only finitely many classes of $n$ modulo rational
+sixth powers are possible. More explicitly, after a rational
+rescaling of $t$ we have
+\[
+ x=t(t^2+b),\qquad y=t^4+et^2+f,\qquad b\ne0 .
+\]
+The maximum of the absolute numerator and positive denominator of
+$e/b$ in lowest terms must exceed $8192$.
+\end{theorem}
+The same conclusions apply to positive cubes if $Z$ is even and
+nonzero. Finiteness here gives no effective upper bound for the
+height. The proof uses a curve of genus at least seven.
+
+\paragraph{Normalization.}
+Since $Z^2$ is even, $Z$ is even or odd. An odd or zero $Z$ would
+give $n=y(0)^3$. For a nonzero even $Z$, the degree on the right
+is $2$ modulo $4$, so the leading terms on the left must cancel.
+If $\alpha,\beta$ are the leading coefficients of $x,y$, then
+$\alpha^4=\beta^3$, so $\alpha=(\beta/\alpha)^3$ and
+$\beta=(\beta/\alpha)^4$. A rescaling gives the displayed monic
+forms. With $s=t^2$ the identity becomes
+\begin{equation}\label{form}
+ (s^2+es+f)^3-s^2(s+b)^4-n=D(s-k)Q(s)^2,\qquad 0\le\deg Q\le2.
+\end{equation}
+If $b\ne0$, substitute $s\mapsto b s$ and divide by $b^6$.
+This replaces $(b,e,f,k,n)$ by $(1,e/b,f/b^2,k/b,n/b^6)$
+and changes $D,Q$ harmlessly. If $b=0,e\ne0$ we can set $e=1$
+in the same way. This substitution acts on polynomial identities
+and does not require $b$ or $e$ to be squares.
+
+\paragraph{Coefficient equations.}
+Write the left side of \eqref{form} as
+$A s^5+B s^4+C s^3+J s^2+E s+f^3-n$, where
+\begin{align*}
+ A&=3e-4b,& B&=3f+3e^2-6b^2,& C&=e^3+6ef-4b^3,\\
+ J&=3f^2+3e^2 f-b^4,& E&=3ef^2.
+\end{align*}
+If $A=0$ then $B=0$ by parity of degree. When $b=0$ this
+would give $e=f=0$, impossible. For $b=1$, $e=4/3$ and $f=2/9$,
+we get a cubic with $C=4/27$, $J=1/3$, $E=16/81$.
+Its derivative has no rational root since $J^2-3CE=17/729$,
+whereas the right side has a repeated rational root.
+
+Suppose $A\ne0$. Write the right side as $A(s-k)(s^2+us+v)^2$.
+Comparing $s^4,s^3$ fixes $u=M/(2A)$ and $v=N/(8A^2)$ with
+\[
+ M=Ak+B,\qquad N=4AC-M^2+4kAM .
+\]
+The remaining equations are
+\begin{align*}
+ F&=8A^2J-MN+2kAM^2+2kAN=0,\\
+ G&=64A^3 E-N^2+8kAMN=0,\qquad
+ n=f^3+kN^2/(64A^3).
+\end{align*}
+For $(b,e)=(0,1)$ the resultant of $F,G$ in $k$ is a degree-ten
+polynomial in $f$ with no rational root. The exact algebra in this
+paper is reproducible with the accompanying SymPy script
+\texttt{verify\_degree\_six.py}.
+
+\paragraph{A curve of high genus.}
+Set $b=1$ and
+\[
+ H(e,k)=\operatorname{Res}_f(F,G)/(3e-4)^8.
+\]
+This integer polynomial has degrees $14,10$ in $e,k$ respectively.
+The leading coefficient in $k$ equals $19349176320(3e-4)^6$ and
+$H(4/3,k)$ is not identically zero. Thus $H$ is primitive over
+$\Q[e]$. The specialization $H(3,k)$ is irreducible of degree ten
+modulo $13$, so $H$ is irreducible over $\Q$. The point $(1,1/3)$
+is a smooth rational point, since it is a simple root in $k$ there.
+Therefore $H$ is absolutely irreducible. Indeed its geometric
+components would be permuted transitively, whereas the unique
+component containing the smooth rational point must be fixed.
+
+The discriminant of $H$ in $k$, reduced modulo $311$, has $32$
+simple roots over the algebraic closure away from $3e-4=0$.
+There are at least as many such roots in characteristic zero.
+To see this, factor the integral discriminant into primitive
+irreducible factors with multiplicities before reducing. Each
+simple root must come from a factor of multiplicity one other
+than $3e-4$, and their total degree can only decrease on reduction.
+
+Each such value branches on the smooth projective model of $H=0$.
+Indeed, at an unramified value the ten roots are holomorphic germs
+in $e$ since the leading coefficient is nonzero. Their pairwise
+differences enter the discriminant squared, giving even order.
+The degree-ten map to the $e$-line now gives
+$2g-2\ge-20+32$ by
+\href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}.
+Thus $g\ge7$. By
+\href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{Faltings' theorem
+(Poonen, \emph{Rational Points on Varieties}, Theorem 9.5.1)},
+there are only finitely many rational points on the smooth
+projective model. The affine curve adds at most finitely many
+singular points. For each pair $(e,k)$ the equation $F=0$ is cubic
+in $f$ with leading coefficient $27$. The formula for $n$ proves
+finiteness modulo sixth powers.
+
+\paragraph{A finite lower bound for height.}
+For each reduced $e=j/l$ of height at most $8192$, the script uses
+primes $7\le p<280$ coprime to $l$. If the leading coefficient
+of $H(e,k)$ is a unit at $p$, every rational root is $p$-integral,
+so absence of a root modulo $p$ excludes the ratio. For all surviving
+ratios other than $4/3$, the script takes all rational roots first
+of $H$ in $k$ and then of $F$ in $f$, and checks $G$. The complete
+list of normalized $(e,f,k,n)$ is
+\[
+ \left(-\tfrac23,-\tfrac13,-\tfrac12,0\right),\quad
+ \left(1,-\tfrac49,\tfrac13,-\tfrac{256}{729}\right),\quad
+ (1,0,-1,0),\quad (2,1,-\tfrac12,0),\quad
+ \left(\tfrac73,\tfrac43,-1,0\right).
+\]
+None is positive in the final coordinate, which proves the height
+claim of Theorem~\ref{main}.
+\end{document}

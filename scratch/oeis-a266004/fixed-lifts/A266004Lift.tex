@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Controlling the square multiplier},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Controlling the square multiplier\\[4pt]
+\large Local lifting and an irreducible cubic at a prescribed integer}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the target first. Even if $n$ is exceptional for OEIS A266004,
+the positive integers $m$ for which $nm^2$ is represented contain
+arbitrarily large members in every reduced residue class, with at most
+four prime factors, arbitrarily large least prime factor and no common
+prime factor with the three coordinates or $n$. The multiplier is the
+remaining obstacle. We give a separate formal proof of the unbounded
+construction for the class $1$ without the sieve conditions.
+\end{abstract}
+
+\section{A distinct quantifier for each restriction}
+Put $F(x,y,z)=y^3-x^4-z^2$ and let $\Omega$ count prime factors with
+multiplicity. The conjecture asks whether $F$ represents every positive
+integer on nonnegative integer triples.
+\begin{theorem}\label{main}
+For every $n,M>0$ and every $a$ coprime to $M$ there are polynomials
+$x,y,z,m\in\Z[j]$ with $m$ an irreducible cubic such that
+\[
+ F(x(j),y(j),z(j))=n m(j)^2,\qquad
+ x(j)\equiv0,\quad m(j)\equiv a\pmod M .
+\]
+For every $B\ge1$ there are infinitely many positive $j$ with all four
+values greater than $B$ and
+\[
+ \Omega(m(j))\le4,\qquad
+ \gcd(m(j),B!\,n\,x(j)y(j)z(j))=1.
+\]
+The same polynomials work for every $B$.
+\end{theorem}
+
+For instance a finite collection of tests comparing $m$ with $1$
+modulo prescribed integers, even together with these size and
+coprimality conditions, cannot isolate $m=1$. Use their least common
+multiple for $M$ and $a=1$. This does not permit passage to $m=1$.
+A sequence converging to $1$ in every finite quotient can tend to
+infinity in the usual order.
+
+\section{Local inputs}
+Write
+\[
+ R=l^2+nv^2,\qquad
+ P(h,l,v)=\big((3h-nh^3)l+(1-3nh^2)v\big)R .
+\]
+\begin{lemma}\label{local}
+For each prime power $p^e$ and unit $c$ modulo it, one can choose
+$h,l,v$ with $P\equiv c\pmod{p^e}$.
+\end{lemma}
+\begin{proof}
+First we explain the finite-field fact used here. For any $b\ne0$
+over $\F_p$, $y^3=b+z^2$ has a point. If cubing is bijective take
+$z=0$. Otherwise $p\equiv1\bmod3$, and the lack of a point would
+make $(y^3-b)^{(p-1)/2}$ identically $-1$. Its sum would vanish.
+On expansion only the term with $3i=p-1$ contributes to the sum,
+and that term gives $-\binom{(p-1)/2}{i}(-b)^{(p-1)/2-i}\ne0$.
+Here the constant term sums to zero and we used the power sums on
+$\F_p^\times$.
+
+For $p\mid n$ take $h=0,l=1,v=c$ modulo $p$.
+For other $p$ take $b=nc^2$. If $y$ is a unit take
+$h=0,l=z/y,v=c/y$ so $R=y$. At $p=2$ we can always arrange $y=1$.
+If $y=0$ and $p$ is odd, $-n$ is a nonzero square, so choose $nh^2=-1$.
+In this case
+\[
+ P=4h(l+v/h)^2(l-v/h).
+\]
+Set the two linear factors to $1$ and $c/(4h)$ respectively.
+For $p\ne3$, the derivative in direction $(l,v)$ is $3P$, a unit.
+At $p=3$ we can solve with $c=1$ first. For $n=0,1,2$ modulo $3$
+use respectively $(h,l,v)=(0,1,1),(0,1,-1),(1,0,-1)$.
+In each case the partial derivative in $l$ is nonzero. Negate
+$(l,v)$ for $c=-1$ modulo $3$.
+A unit derivative lifts one digit at a time, by adding $p^i$ times a
+suitable multiple of the direction at the step from $i$ to $i+1$.
+\end{proof}
+
+\section{A rotation that keeps integral coordinates}
+Choose $h\ge2$, $l,v$ with $w=hl+v>0$ and set
+\[
+ H=1+nh^2,\quad C=nh^2-1,\quad t=l-nhv,\quad N=nw^2.
+\]
+Take $b$ a positive multiple of $HM$ and $T=t+HMj$. Write
+$U=Nb^4$, $D=1+4U$, $L=48U^2-24U-1$. Define
+\begin{align*}
+ x&=8Nb^3T,& y&=D^2T^2+N,\\
+ S&=D^3T^3+N(1-12U)T,& W&=w(LT^2-N),\\
+ Hz&=CS-2nhW,& Hm&=2hS+CW .
+\end{align*}
+Expansion gives $y^3=x^4+S^2+nW^2$. Since $C^2+4nh^2=H^2$,
+the last line preserves $S^2+nW^2$. The identity
+$t^2+N=HR$ gives, coefficient by coefficient in $\Z[j]$,
+\[
+ S\equiv tHR,\quad W\equiv-wHR\pmod {HM}.
+\]
+Thus $z,m$ are integral polynomials and
+$m\equiv (2ht-Cw)R=P(h,l,v)\pmod M$. The leading coefficients of
+all four polynomials are positive.
+
+The accompanying Lean files prove the part with $a=1$ and no sieve
+conditions. They take $b=HM$ and positive lifts of $l,v$ and give
+explicit inequalities for the simultaneous growth, using
+\[
+ T>\max\{HB,12NU+2nhwL+1\}.
+\]
+All variables in the output are integers strictly larger than $B\ge0$.
+The following additional choices are used only in the paper proof.
+
+\section{Making the multiplier irreducible}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\mathcal P$ be the primes dividing $6nM$. By Lemma~\ref{local}
+prescribe residues of $h,l,v$ modulo the prime powers in $M$ giving
+$P\equiv a$. At the remaining primes of $\mathcal P$ prescribe
+$P\equiv1$ modulo the prime.
+
+Choose a prime $\ell\equiv1\bmod 24nM$ by Dirichlet's theorem.
+Both $n$ and $12$ are nonzero squares modulo $\ell$ by quadratic
+reciprocity. Choose $h$ simultaneously in its prescribed residues and
+with $nh^2-1$ divisible by $\ell$ exactly once. There is just one
+lift of a given root modulo $\ell$ to a root modulo $\ell^2$, so
+one can avoid it. Choose this $h$ at least two. Now $\ell\nmid Hh$.
+
+For $q\mid H$ outside $\mathcal P$ impose $l=1,v=0$ modulo $q$.
+This gives $P=4h\ne0$ there. For $q\mid h$ outside $\mathcal P$
+impose $v=1$ modulo $q$, ensuring $q\nmid w$. These two sets
+are disjoint. Modulo $\ell$ prescribe $l=0$ and $v$ with
+$12nv^2=1$, so $12N=1$. All conditions are compatible by the
+Chinese remainder theorem. Take positive representatives $l,v$.
+Finally take $b$ divisible by $HM\prod_{p\in\mathcal P}p$ and
+$b\equiv1\bmod\ell$.
+
+We make one adjustment to the step in $T$ to keep the extra local
+conditions. Set $K=M\prod_{p\mid H\text{ or }p\in\mathcal P}p$,
+take $b$ divisible by $HK$ in the preceding choice, and set
+$T=t+HKj$. Neither $H$ nor $K$ is divisible by $\ell$.
+The preceding integral calculation applies with $K$ in place of $M$.
+In particular $m$ is a unit at every prime of $HK$ for every $j$.
+
+Before the substitution for $T$, the polynomial $Hm$ has coefficients
+in descending order
+\[
+ 2hD^3,\quad CwL,\quad 2hN(1-12U),\quad -CwN .
+\]
+Modulo $\ell$, $12U=1$ and $D=4/3$. The leading coefficient is a unit,
+the next two vanish, and the constant has valuation one. Eisenstein's
+criterion and the invertible rational change of variable imply
+irreducibility of $m(j)$ over $\Q$.
+
+No prime divides every value. Indeed, take $q\nmid HK$, so $q>3$
+and $q\nmid n$. If $q\mid h$, then $q\nmid w$ and the constant
+coefficient is nonzero. If $q\nmid h$ the leading coefficient suffices
+unless $q\mid D$. In that event $1-12U=4\bmod q$ and $q\nmid N$, so
+the linear coefficient suffices. As $j$ varies, $T$ runs over the
+whole field, and a nonzero cubic or lower-degree polynomial cannot
+vanish everywhere. This also proves primitivity of the coefficients.
+
+The polynomials $x,y$ have degrees one and two. The two cubics $m,z$
+are not proportional, since $S,W$ are linearly independent and the
+matrix defining the rotation is invertible. Thus $m$ is relatively
+prime to $xyz$ over $\Q$, so there is a nonzero integer $E$ in the
+ideal generated by $m$ and $xyz$ in $\Z[j]$.
+
+For every prime dividing $B!\,nE$ choose a residue of $j$ avoiding
+divisibility of $m$. Combine these into a progression whose step is
+the product of these primes. The restricted cubic still has no fixed
+prime divisor since the step is invertible at every other prime.
+Richert's weighted sieve theorem for an irreducible polynomial of
+degree three gives infinitely many positive arguments with
+$\Omega(m)\le4$ \cite{richert,irving}. Removing an initial interval
+ensures all four values exceed $B$. The choice of progression and
+the integer $E$ give the asserted coprimality.
+\end{proof}
+
+\section{Excluding the desired value throughout this family}
+
+\begin{proposition}
+Assume $n\ge1$, $h,w\ge2$, $b\ge H$. For \emph{every} integer $T$,
+even one outside the prescribed progression,
+$|2hS+CW|>H$. Thus neither $m=1$ nor $m=-1$ occurs.
+\end{proposition}
+\begin{proof}
+We have $C\ge3$, $H=C+2$, $U\ge N$, $Cw\le U$ and $H\le U$.
+At $T=0$ the absolute value is $CwN>H$. For $T\ge1$,
+\[
+ S\ge(64U^3-12U^2)T^2\ge52U^3T^2,\qquad
+ 0\le CW\le48U^3T^2.
+\]
+Here $L\ge N$, $NU\le U^2$ and $D\ge4U$.
+Consequently $2hS>H+CW$. The same separation holds in absolute
+value for negative $T$, since $S$ is odd and $W$ is even.
+\end{proof}
+This proposition is verified in \texttt{A266004Separation.lean}.
+In particular the failure to attain one in this construction is
+independent of the quality of the sieve. For a different construction
+with actual solutions, $n=3u^2$ has
+\[
+  (4u^2+1)^3=1^4+(8u^3+3u)^2+3u^2.
+\]
+The latter identity is also verified in the same Lean file.
+
+\begin{thebibliography}{9}
+\bibitem{richert} H.-E. Richert, Selberg's sieve with weights,
+\emph{Mathematika} 16 (1969), 1--22, Theorem 6.
+\bibitem{irving} A. J. Irving,
+\href{https://arxiv.org/abs/1410.3333}{Almost-prime values of polynomials at prime arguments},
+introduction, p.~1, for the version with unrestricted integer arguments.
+\end{thebibliography}
+\end{document}

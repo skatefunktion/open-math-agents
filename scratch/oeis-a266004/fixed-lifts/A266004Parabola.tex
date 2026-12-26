@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Classification on square progressions},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{\color{ink}\bfseries Classification on square progressions\\[4pt]
+\large A constant or linear fourth-power base}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify polynomial identities $Y^3-X^4-Z^2=nt^2$ over the
+rationals for positive $n$ and $\deg X\le1$. A nonconstant linear
+$X$ is impossible. For constant $X$, the identities exist precisely
+when $n$ is three times a rational square. We give all of them.
+The proof uses polynomial degree bounds and an elementary descent
+on a cubic curve. The classification also applies to rational
+formulas producing integral triples at infinitely many integers.
+\end{abstract}
+
+\section{Statement}
+
+\begin{theorem}\label{main}
+Let $n$ be a positive rational number. Suppose $X,Y,Z\in\Q[t]$
+satisfy
+\begin{equation}\label{target}
+ Y(t)^3=X(t)^4+Z(t)^2+nt^2,\qquad \deg X\le1,
+\end{equation}
+where the degree bound allows $X=0$. Then for some
+$b\in\Q^\times$ and $u\in\Q_{>0}$ one has
+\begin{equation}\label{formulas}
+\begin{aligned}
+ n&=3u^2, & X(t)&=b^3,\\
+ Y(t)&=r^2t^2+b^4, & Z(t)&=\pm(r^3t^3+3ut),\qquad r=2u/b^4.
+\end{aligned}
+\end{equation}
+Conversely every choice of these parameters gives an identity.
+\end{theorem}
+
+\begin{corollary}\label{integral}
+Suppose $X,Y,Z\in\Q(t)$, with $\deg X\le1$, satisfy
+\eqref{target} and give integral triples at infinitely many
+integer arguments. It suffices to assume the equation only at those
+arguments. Then the formulas are exactly \eqref{formulas} with
+$b\in\Z\setminus\{0\}$. In particular for a positive integer $n$
+such a formula exists if and only if $n=3u^2$ with $u$ a positive
+integer. In this case a formula valid for every integer argument is
+\[
+ X=1,\qquad Y=4u^2t^2+1,\qquad Z=8u^3t^3+3ut .
+\]
+\end{corollary}
+
+\begin{proof}[Proof of the corollary assuming Theorem~\ref{main}]
+The equation is an identity because its difference vanishes
+infinitely often. Divide any coordinate as $P+R/S$ with
+$P,R,S\in\Q[t]$ and $\deg R<\deg S$. If $m$ clears the
+coefficients of $P$, the numbers $mR(t)/S(t)$ are integers at
+the given arguments and tend to zero as $|t|\to\infty$.
+Thus $R=0$. The coordinates are polynomials, so the theorem
+applies. Since $b^3$ is integral, $b$ is integral. Conversely
+for such $b$ we may take $t$ divisible by the denominators of
+$r$ and $u$. Finally, if $3u^2\in\Z$, the square of the reduced
+denominator of $u$ divides $3$, so $u\in\Z$.
+\end{proof}
+
+The question here concerns one formula along the entire family
+$nt^2$. It leaves open the existence of individual representations
+for fixed $n$ and the use of higher-degree $X$.
+
+\section{An elementary descent}
+
+We give the rational-point calculation needed for the linear case.
+The paired cubics arise in a two-isogeny descent. Only their
+equations and a height bound will be needed.
+
+\begin{lemma}\label{curve}
+The only affine rational point on
+\[
+ E:\quad y^2=x^3+18x^2-27x
+\]
+is $(0,0)$.
+\end{lemma}
+
+\begin{proof}
+Consider also
+\[
+ E':\quad Y^2=X^3-36X^2+432X .
+\]
+For a nonzero rational abscissa $z$ on a curve
+$w^2=z(z^2+az+b)$ with $a,b\in\Z$, $b\ne0$, write
+$z=d U^2/V^2$ with $d$ a signed squarefree integer, $U,V$ coprime
+nonzero integers. Then $d\mid b$. Indeed, if $v_p(z)<0$, the
+valuation of the right side is $3v_p(z)$, hence even. If
+$v_p(z)>0$ and $p\nmid b$, it is $v_p(z)$, also even.
+Moreover
+\begin{equation}\label{classes}
+ dU^4+aU^2V^2+(b/d)V^4
+\end{equation}
+is an integer square, since it is $(wV^3/(dU))^2$.
+Replacing $z$ by $b/z$ again gives an abscissa, because the
+right side is multiplied by $(b/z^2)^2$.
+
+On $E$ the possibilities are $1,-1,3,-3$ for $d$.
+For $d=-1$, \eqref{classes} is
+$-U^4+18U^2V^2+27V^4$. Reduction modulo $3$ forces
+$3\mid U$, whereupon the valuation at $3$ is exactly three,
+a contradiction. The case $d=3$ is excluded by replacing $x$
+by $-27/x$, which would give $d=-1$. Thus every positive
+abscissa on $E$ is a square, and any negative abscissa produces
+a positive one by this replacement.
+
+On $E'$ we have $X>0$ for a nonzero abscissa since
+$X^2-36X+432=(X-18)^2+108$. The possibilities are $1,2,3,6$.
+For $d=2$ the expression in \eqref{classes} is
+$2U^4-36U^2V^2+216V^4$. It is $2$ modulo $4$ for $U$ odd
+and $8$ modulo $16$ for $U$ even, since then $V$ is odd.
+The case $d=6$ reduces to $d=2$ by $X\mapsto432/X$.
+Only $1$ and $3$ remain.
+
+Suppose now that $E$ has a positive abscissa $x$. Choose one
+of minimal height, where $H(A/B)=\max(|A|,B)$ for coprime
+integers $A,B$ with $B>0$. Since $x$ is a square, the equation
+\[
+ X-36+432/X=4x
+\]
+has two rational roots counted with multiplicity. Its quadratic
+discriminant is $16(x^2+18x-27)=16y^2/x$.
+Both are abscissas on $E'$ since the cubic there equals $4xX^2$.
+Their product is $432$, so by the preceding classes one is a
+square. Use this $X$ and solve
+\[
+ z+18-27/z=X .
+\]
+The discriminant is $X^2-36X+432=4xX$, a square.
+The product of the two roots is negative, so we can choose the
+positive rational root $z$. It is an abscissa on $E$ since the
+cubic there equals $Xz^2$. In particular $z$ is a square.
+Substitution gives
+\begin{equation}\label{duplication}
+ x=\frac{(z^2+27)^2}{4z(z^2+18z-27)}
+  =\frac{(A^2+27B^2)^2}{4AB(A^2+18AB-27B^2)},\qquad z=A/B
+\end{equation}
+with $A,B$ coprime positive squares.
+
+The gcd of the numerator and denominator on the right divides
+$2^4 3^6$. Indeed a common prime $p>3$ cannot divide $AB$
+and must divide the difference $18B(A-3B)$ of the two quadratic
+forms. But then $A^2+27B^2\equiv36B^2\not\equiv0\pmod p$.
+At two the form $A^2+27B^2$ is odd unless both entries are
+odd, when it is $4$ modulo $8$. At three it is a unit unless
+$3\mid A$, when its valuation is $\min(2v_3(A),3)\le3$.
+Consequently
+\[
+ H(z)\ge H(x)\ge H(z)^4/11664 .
+\]
+Thus $H(z)\le22$. We must have $A,B\in\{1,4,9,16\}$.
+Since $z$ is a square, $A^2+18AB-27B^2$ must be a square
+as well. Among the eleven coprime pairs the nonnegative values
+are exactly
+\[
+ 61,\quad216,\quad297,\quad517,\quad661.
+\]
+None is a square. This rules out a positive abscissa and hence
+every nonzero abscissa.
+\end{proof}
+
+\section{Degree reduction and the constant case}
+
+We prove Theorem~\ref{main}. Set $f=X^4+nt^2$. Its degree
+$D$ is two or four and its leading coefficient is positive.
+The leading term of $Y^3-Z^2=f$ cannot come from $Y^3$
+alone, since $3\nmid D$, or from $-Z^2$ alone, by the sign.
+The two terms therefore cancel at the top, with $\deg Y=2j$,
+$\deg Z=3j$ for some $j\ge1$. Let $G=3Y'Z-2YZ'$.
+Then
+\[
+ ZG=Yf'-3Y'f .
+\]
+If $G=0$, the derivative of $Y^3/Z^2$ vanishes and the
+rational function is constant. Leading coefficients force the
+constant to be one, contradicting $f\ne0$. Hence
+$3j\le 2j+D-1$, or $j\le D-1$.
+
+Change the sign of $Z$ if necessary to make its leading
+coefficient positive. The leading coefficients of $Y,Z$ are
+$r^2,r^3$ for a positive rational $r$, obtained by dividing
+the latter coefficient by the former. Translate $t=T+\tau$
+with $\tau\in\Q$ chosen to remove the degree $2j-1$ term of
+$Y$. The monic polynomials $y=Y(T+\tau)/r^2$,
+$z=Z(T+\tau)/r^3$ satisfy
+\begin{equation}\label{normalize}
+ y^3-z^2=r^{-6} X(T+\tau)^4+\alpha(T+\tau)^2,\qquad
+ \alpha=n/r^6>0.
+\end{equation}
+
+If $X$ is constant we have $j=1$. Thus $y=T^2+k$ and
+$z=T^3+vT+w$, the coefficient of $T^2$ in $z$ vanishing
+by comparison at degree five. Degrees four and three give
+$v=3k/2$ and $w=0$. This leaves
+\[
+ (3k^2/4) T^2+k^3=r^{-6}X^4+\alpha(T+\tau)^2 .
+\]
+Thus $\tau=0$, $n=3(r^3k/2)^2$, and $X^4=(r^2k)^3$.
+In particular $k>0$ and $X\ne0$. Put $b=X/(r^2 k)$,
+so $X=b^3$ and $r^2 k=b^4$. Taking $u=r^3k/2$ now gives
+\eqref{formulas}, including both signs upon undoing the sign
+choice. Direct expansion proves the converse.
+
+\section{A linear base with a quadratic cube base}
+
+Suppose $X$ has slope $c\ne0$. In \eqref{normalize} the
+right side takes the form
+\begin{equation}\label{linear}
+ C(T+h_0)^4+\alpha(T+\tau)^2,\qquad C=(c^2/r^3)^2>0,
+ \quad h_0,\tau\in\Q .
+\end{equation}
+Here $j\le3$. First suppose $j=1$. Set $\rho=c^2/r^3$,
+replace $T$ by $\rho t$, and divide $y,z$ by $\rho^2,\rho^3$
+respectively. Denoting the monic polynomials again by $y,z$,
+we obtain
+\[
+ y^3-z^2=(t+d)^4+\beta(t+e)^2,\qquad
+ d=h_0/\rho,\quad e=\tau/\rho,\quad \beta=\alpha/\rho^4>0 .
+\]
+We have $y=t^2+k$. Degrees five, four and three give
+\[
+ z=t^3+\ell t-2d,\qquad \ell=(3k-1)/2 .
+\]
+Therefore $y^3-z^2-(t+d)^4=A t^2+B t+C_0$, where with
+$q=d^2$ we have
+\[
+ A=3k^2-\ell^2-6q,\qquad B=4d(\ell-q),\qquad
+ C_0=k^3-4q-q^2 .
+\]
+We must have $A>0$ and $\Delta=B^2-4AC_0=0$.
+
+At $k=-3$ one has $\Delta=-8(q-3)^3$, impossible since
+$q$ is a rational square. Otherwise set $K=k+3$ and
+$m=(q-3)/K$. Expanding and collecting gives
+\[
+ \Delta=K^3\big[-3K^2+3(13+8m+m^2)K-(5+2m)^3\big].
+\]
+If $m=-1$ the bracket is $-3(K-3)^2$, forcing $k=q=0$
+and $A=-1/4$. For $m\ne-1$ the discriminant of the bracket
+as a quadratic in $K$ is $3(m+1)^3(3m+7)$. Thus
+\[
+ h=\frac{6K-3(13+8m+m^2)}{(m+1)^2}
+ \quad\text{satisfies}\quad
+ h^2=\frac{3(3m+7)}{m+1}=9+\frac{12}{m+1}.
+\]
+In particular $h\ne\pm3$. Solving for $m,K$ and substituting
+in $q$ gives
+\[
+ m=\frac{21-h^2}{h^2-9},\qquad
+ K=\frac{3(h-1)^3}{(h-3)^2(h+3)},\qquad
+ q=\frac{-24(h^2-18h+33)}{(h-3)^3(h+3)^2}.
+\]
+Since $q=d^2$, setting $s=d(h-3)^2(h+3)/2$ now yields
+\[
+ s^2=-6(h-3)(h^2-18h+33).
+\]
+But $x=-3(h-3)/2$, $y_0=3s/4$ then satisfy
+$y_0^2=x^3+18x^2-27x$, with $x\ne0$. This contradicts
+Lemma~\ref{curve}.
+
+\section{The two higher degrees}
+
+Return to \eqref{normalize}--\eqref{linear} with $j=2$ or
+$3$. Write $y=Q^2+R$ with $Q$ monic of degree $j$ and
+$\deg R<j$. Successively matching the coefficients from
+degree $2j-1$ down to $j$ determines $Q$, whose term of
+degree $j-1$ is zero. Let $P$ be the quotient in division of
+$R^2$ by $Q$, so $\deg P\le j-2$. Then
+\begin{align}
+ z&=Q^3+\tfrac32 QR+\tfrac38 P,\nonumber\\
+ y^3-z^2&=\tfrac34 Q^2(R^2-QP)+R^3-\tfrac98 QRP
+                         -\tfrac9{64}P^2 .\label{remainder}
+\end{align}
+Indeed, using the proposed expression for $z$ gives the
+second line by expansion. The right side has degree less
+than $3j$ since $\deg(R^2-QP)<j$. As $4<3j$, the actual
+$z$ also has this property. Two distinct monic polynomials
+of degree $3j$ have squares whose difference has degree
+at least $3j$, proving both identities.
+
+\paragraph{Degree four for $y$.}
+Write $Q=T^2+a$, $R=vT+w$, $P=v^2$.
+The degree-five coefficient in \eqref{remainder} is $3vw/2$,
+forcing $vw=0$. For $v=0$ the quartic coefficient is
+$3w^2/4$, which cannot equal the nonzero rational square $C$.
+For $v\ne0$ we have $w=0$ and the degree-two coefficient is
+$-3a^2v^2/2$. This cannot equal $6Ch_0^2+\alpha>0$.
+
+\paragraph{Degree six for $y$.}
+Write $Q=T^3+aT+b$, $R=wT^2+vT+s$, $P=w^2T+2wv$.
+If $w=0$ then either $R=0$, giving zero, or
+$\tfrac34 Q^2R^2$ has degree at least six and dominates
+$R^3$. Hence $w\ne0$. The coefficients of degrees eight
+and seven in \eqref{remainder} give
+\[
+ v^2+2sw-aw^2=0,\qquad 2vs-2awv-bw^2=0 .
+\]
+Thus $R^2-QP$ is constant. The degree-five coefficient
+in \eqref{remainder} is now $-3w^2v/8$, so $v=0$ and
+the second relation gives $b=0$. Hence $Q,P$ are odd and
+$R$ is even. The expression in \eqref{remainder} is even.
+In \eqref{linear} the cubic coefficient forces $h_0=0$ and
+then the linear coefficient forces $\tau=0$. Comparing constant
+terms gives $s^3=0$. The first relation gives $a=0$, so
+$Q=T^3$, $R=wT^2$, $P=w^2T$. Now \eqref{remainder} equals
+\[
+ -\tfrac18 w^3 T^6-\tfrac9{64}w^4 T^2 ,
+\]
+of degree six, a final contradiction. This completes the proof of
+Theorem~\ref{main}.
+
+\paragraph{Verification.}
+The accompanying script \texttt{verify\_parabola.py} checks the
+polynomial expansions, transformations of the cubic equations,
+finite residue calculations and the final height enumeration.
+The arguments for the degree bounds and descent are given above.
+\end{document}

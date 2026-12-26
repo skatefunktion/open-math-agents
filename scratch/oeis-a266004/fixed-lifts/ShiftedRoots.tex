@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\usepackage[colorlinks,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\MM}{\mathcal M}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}\bfseries A bias of shifted modular square roots\\[4pt]
+\large Moving the modulus and the frequency at a fixed target}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a positive integer $n$. For $D=y^3-x^4-n$ of size $Q^2$ we
+compare the roots of $D$ modulo $q$ with the real root $\sqrt D$.
+We show that if $D$ is never a square, then the associated exponential
+sums have weighted mean $-c_n/Q$ with a power saving in every one
+of a family of moving rectangles in the modulus and the frequency,
+where $c_n>0$. The family contains $\gg Q^{1/24}$ disjoint rectangles.
+On each of these rectangles we also prove a power saving for the normalized
+sum of squared moduli, after combining all the terms for the same
+modulus and frequency. The proof switches divisors against a
+modulated weight. In another range the mean estimate holds on
+rectangles with only $O_\eps(Q^{3/2+\eps})$ pairs.
+The remaining issue is cancellation between
+different pairs of modulus and frequency. No averaging over $n$ is used.
+\end{abstract}
+
+\section{Statement}
+Write $\e(t)=\exp(2\pi i t)$ and use the Fourier transform with
+kernel $\e(-t\xi)$. As $Q$ tends to infinity set
+\[
+ B=Q^{2/3},\qquad C=Q^{1/2},\qquad D=D(y,x)=y^3-x^4-n.
+\]
+Let $w(Y,X)$ be a smooth nonnegative weight supported in a sufficiently
+small neighborhood of $(2^{1/3},1)$, positive at that point. We sum over
+integer $y,x$ on its scaled support, so $y,x>0$ and $D\asymp Q^2$.
+For $q\ge1$ and $h\in\Z$ put
+\begin{align*}
+ \MM_q(h)&=\frac1{BC}\sum_{y,x}w(y/B,x/C)
+ \sum_{\substack{r\bmod q\\r^2\equiv D\bmod q}}
+        \e\left(\frac{h(r-\sqrt D)}q\right),
+ \\
+ R_n(Q)&=\sum_{y,x}w(y/B,x/C)\mathbf1_{D\text{ is a square}} .
+\end{align*}
+The inner phases compare modular roots with the positive real
+root. Each square in the indicated range gives precisely one positive
+$z$ in $y^3=x^4+z^2+n$.
+
+Choose smooth nonnegative functions $\omega,\phi$ supported in
+$(0,1)$ and $(-1,1)$, respectively, each of integral one, and take
+$\phi$ even. Fix parameters
+\[
+ 0<\epsilon<\sigma<1/12,\qquad
+ 0<\delta<\tau<1/6,\qquad
+ \gamma=1/12-\tau-\sigma+2\epsilon>0.
+\]
+Here $\epsilon$ is fixed throughout, and $\eps>0$ in bounds denotes
+an arbitrarily small loss. Put
+\[
+ S=Q^{1+\sigma},\quad L=Q^{1+\epsilon},\quad
+ T=Q^\tau,\quad H=Q/T .
+\]
+For any real $S\le s\le2S$ and $2H\le b\le Q^{1-\delta}$ let
+\[
+ U_{s,b}(q,h)=\frac{Q}{LH}\,
+ \omega\left(\frac{q-s}{L}\right)
+ \phi\left(\frac{h-b}{H}\right)\MM_q(h).
+\]
+
+\begin{theorem}\label{moving}
+For a constant $c_n>0$, uniformly in $s,b$,
+\begin{align}
+ \sum_{q,h}U_{s,b}(q,h)
+     &=Q^{-1/6}R_n(Q)-c_n+O_n(Q^{-\delta/6}),\label{mean}\\
+ \sum_{q,h}|U_{s,b}(q,h)|^2
+     &\ll_{n,\eps} Q^{-\gamma+\eps}.\label{diag}
+\end{align}
+The constants may depend on the fixed weights and parameters.
+The squared-modulus estimate includes all cross products inside
+a single $\MM_q(h)$. Each such coefficient is itself a sum over
+$y,x$ and modular roots.
+\end{theorem}
+
+For example take
+\[
+ (\epsilon,\sigma,\delta,\tau)=(1/96,1/48,1/32,1/16).
+\]
+Then $\gamma=1/48$, the error in \eqref{mean} is $O_n(Q^{-1/192})$,
+and one may place $\gg Q^{1/96}$ disjoint intervals in $q$
+and $\gg Q^{1/32}$ disjoint intervals in $h$ independently.
+If $n$ has only finitely many positive representations, then
+$R_n(Q)=0$ for all large $Q$. On \emph{every} such rectangle,
+\[
+ \frac{1}{LH}\sum_{q,h}
+ \omega\left(\frac{q-s}{L}\right)
+ \phi\left(\frac{h-b}{H}\right)\MM_q(h)
+ =-\frac{c_n}{Q}+O_n(Q^{-1-1/192}).
+\]
+In particular the unweighted sum of the squared absolute values
+of the left side of \eqref{mean} over a disjoint grid of this size
+is $\gg_n Q^{1/24}$.
+
+We use two results of earlier research drafts. To state them,
+write $f(z,y,x)=y^3-z^2-x^4$, $\e_d(t)=\e(t/d)$ and
+\begin{align*}
+ K_d(m)&=\sum_{a\bmod d}^{*}\sum_{\xi\bmod d}
+       \e_d\big(a(f(\xi)-n)+m\cdot\xi\big),\\
+ A_d&=d^{-3}K_d(0),\qquad W(d)=d^{-2}\max_{m\in\Z^3}|K_d(m)|.
+\end{align*}
+The first sum is over units and the second over triples. We use
+\begin{align}
+ \sum_{d\le X} A_d&=\mathfrak S(n)+O_n(X^{-1/6}),\qquad
+             \mathfrak S(n)>0,\label{previous1}\\
+ \sum_{d\le X}W(d)^2&\ll_{n,\eps} X^{1+\eps} \qquad(X\ge1)
+             \label{previous2}
+\end{align}
+from \cite[Theorem 1]{Pointwise} and \cite[Lemma 1]{Delta}.
+Only the proof of \eqref{diag} needs \eqref{previous2}.
+With $\zeta=(Y^3-X^4)^{1/2}$ on the support of $w$, the constant is
+\[
+ c_n=\mathfrak S(n)\int_{\R^2}\frac{w(Y,X)}{2\zeta}\,\dd Y\,\dd X .
+\]
+
+\section{The divisor switch}
+
+Let $\Phi$ be the inverse Fourier transform of $\phi$. Thus $\Phi$ is
+Schwartz, $\Phi(0)=1$ and $\widehat\Phi=\phi$.
+Poisson summation in $h$ gives the exact expression
+\begin{equation}\label{start}
+ \sum_{q,h}U_{s,b}(q,h)=
+ \frac{Q^{-1/6}}{L}\sum_q\omega\left(\frac{q-s}{L}\right)
+ \sum_{y,x}w(y/B,x/C)
+ \sum_{\substack{z\in\Z\\q\mid D-z^2}}
+ \Phi\left(\frac{H(z-\sqrt D)}q\right)
+ \e\left(\frac{b(z-\sqrt D)}q\right).
+\end{equation}
+Indeed the Fourier coefficient of index $h$ in the periodization
+of $u\mapsto\Phi(Hu)\e(bu)$ is $H^{-1}\phi((h-b)/H)$ and
+$Q/(BC)=Q^{-1/6}$.
+
+We may insert a smooth cutoff on $z/Q$, equal to one near the
+range of $\sqrt D/Q$ and supported in a fixed compact subinterval of
+$(0,\infty)$, at cost $O_A(Q^{-A})$ for every $A$. In fact the width
+$q/H\ll Q^{\sigma+\tau}$ is smaller than $Q$ by a fixed power.
+Now set $k=(D-z^2)/q$. For $k=0$ we obtain
+$Q^{-1/6}R_n(Q)+O_A(Q^{-A})$ by Poisson summation in $q$.
+For $k\ne0$ use
+\[
+ \frac{z-\sqrt D}q=-\frac{k}{z+\sqrt D}.
+\]
+We may restrict to $0<|k|\le K=TQ^\eta$ for sufficiently small fixed
+$\eta>0$, with the same negligible cost by Schwartz decay.
+For each such $k$ the variable $q$ is now determined as
+$(D-z^2)/k$. We need $|k|\mid D-z^2$, with the factor
+$\omega(((D-z^2)/k-s)/L)$ imposing positivity of $q$.
+In particular this step puts the small modulus $|k|$ in place of $q$.
+
+\begin{lemma}\label{switch}
+Let
+\[
+ \rho(j)=j^{-2}\#\{(z,y,x)\bmod j:f(z,y,x)\equiv n\bmod j\}.
+\]
+For the nonzero $k$ in \eqref{start} the total contribution equals
+\[
+ \sum_{k\ne0}\rho(|k|)\,g_{\lambda}(k/Z)+O_n(Q^{-1/6}),
+ \qquad Z=Q/b,\qquad \lambda=H/b,
+\]
+where
+\[
+ g_\lambda(v)=\int_{\R^2}
+ \frac{w(Y,X)}{2\zeta}
+ \Phi\left(-\frac{\lambda v}{2\zeta}\right)
+ \e\left(-\frac{v}{2\zeta}\right)\,\dd Y\,\dd X .
+\]
+\end{lemma}
+\begin{proof}
+For $u\in\operatorname{supp}\omega$ set
+\[
+ Z_k(Y,X,u)=
+ \left(Y^3-X^4-\frac{n+k(s+Lu)}{Q^2}\right)^{1/2},\qquad
+ \zeta_n=\left(Y^3-X^4-\frac n{Q^2}\right)^{1/2}.
+\]
+These quantities stay in a compact positive interval. The inserted
+cutoff equals one at $z=QZ_k$. Poisson summation in $z$ on each
+root class modulo $|k|$, followed by
+$u=((D-z^2)/k-s)/L$, has Jacobian $|k|L/(2Q Z_k)$.
+The zero frequency in each class thus contributes $L/Q$ times
+\[
+ F_k(Y,X)=\int \frac{\omega(u)}{2 Z_k}
+   \Phi\left(-\frac{H k}{Q(Z_k+\zeta_n)}\right)
+   \e\left(-\frac{b k}{Q(Z_k+\zeta_n)}\right)\,\dd u .
+\]
+For a nonzero frequency $j$, the additional phase
+$-j Q Z_k/|k|$ has $u$-derivative of size $\asymp |j|L/Q$ and
+higher derivatives $O_i(|j|L/Q)$. The amplitude, including the
+displayed exponential, has bounded $u$-derivatives of each fixed
+order. Indeed derivatives of either argument have size at most
+$O_i(K^2 L/Q^2)$ using $b,H\le Q$. Since $L/Q=Q^\epsilon$,
+repeated integration by parts makes the total of the nonzero
+frequencies negligible to every power of $Q$.
+
+We now sum $w F_k$ in $y,x$ modulo $|k|$, with the number of root
+classes in $z$ as multiplicity. Derivatives of order $j$ in $Y,X$
+cost $O_j((1+K)^j)$. Thus the nonzero Poisson frequencies are
+again negligible, since $K(1+K)/C$ is smaller than one by a fixed
+power. The two zero-frequency steps, including the prefactor in
+\eqref{start}, give
+\[
+ \rho(|k|)\int_{\R^2}w(Y,X)F_k(Y,X)\,\dd Y\,\dd X.
+\]
+The root count is at most $|k|$ per pair of classes, so
+$\rho(|k|)\le |k|$ suffices throughout.
+Replacing $Z_k,\zeta_n$ by $\zeta$ costs at most
+$O_n(K^2 S/Q^2)$ per integrand by the mean value theorem.
+The total cost $O_n(K^4 S/Q^2)$ is $O_n(Q^{-1/6})$ for sufficiently
+small $\eta$, since $4\tau+\sigma<3/4$. Finally one may restore
+$|k|>K$ by Schwartz decay of $\Phi$ in $k/T$.
+\end{proof}
+
+\section{The boundary term of the short sum}
+
+The functions $g_\lambda$ in Lemma~\ref{switch} are uniformly
+Schwartz for $0<\lambda\le1/2$. To see this, change variables from
+$Y$ to $1/(2\zeta)$ on the support of $w$. This last variable ranges
+in a compact subset of $(0,\infty)$ and carries the linear phase
+in $v$. All derivatives of the amplitude in the new variable are
+bounded uniformly, by Schwartz decay of $\Phi$ and its derivatives.
+The same argument after differentiating in $v$ proves the claim.
+Also
+\[
+ g_\lambda(0)=\int \frac{w}{2\zeta},\qquad
+ \int_\R g_\lambda(v)\,\dd v=0 .
+\]
+The last equality follows since the inner Fourier integral evaluates
+$\phi$ at a point of absolute value $1/\lambda\ge2$.
+
+For any such function $g$ set
+\[
+ P_g(t)=\sum_{j\in\Z\setminus\{0\}}g(jt),\qquad t>0.
+\]
+Poisson summation and the vanishing integral show that
+$P_g(t)=-g(0)+O_A(t^A)$ as $t\downarrow0$ for every $A>0$.
+At infinity it is rapidly decreasing. The corresponding estimates
+hold after differentiation of the errors, by the uniform Schwartz bounds.
+By additive orthogonality, grouping numerators by reduced denominator,
+$\rho(j)=\sum_{d\mid j} A_d$. Therefore the short sum equals
+\[
+ \sum_{d\ge1} A_d P_{g_\lambda}(d/Z)
+ =-\mathfrak S(n)g_\lambda(0)+O_n(Z^{-1/6})
+ =-c_n+O_n(Q^{-\delta/6}).
+\]
+The first equality on the right follows by partial summation using
+\eqref{previous1}, with
+$\int_0^\infty t^{-1/6}|P'_{g_\lambda}(t)|\,\dd t\ll1$.
+This proves \eqref{mean}.
+
+\section{A second moment after summing the modular roots}
+
+Form a finite positive measure $\mu_q$ on $\R/\Z$ by assigning
+mass $w(y/B,x/C)/(BC)$ to each point $(r-\sqrt D)/q$
+in the definition of $\MM_q$. Then $\MM_q(h)=\int\e(hv)\,\dd\mu_q(v)$.
+Write $V(q)=\sum_{r\mid q} W(r)$.
+Throughout this section use the parameter range of
+Theorem~\ref{moving}.
+
+\begin{lemma}\label{low}
+Uniformly for $S\le q\le3S$ we have
+\[
+ |\MM_q(0)|\ll V(q),\qquad
+ |\MM_q(j)|\ll Q^{-1/6}(Q^\sigma+|j|)V(q)\quad(j\ne0).
+\]
+\end{lemma}
+\begin{proof}
+Expand the condition $r^2\equiv D\bmod q$ by additive characters.
+If the reduced denominator is $l\mid q$, the sum over root residues
+vanishes unless $q/l\mid j$, and then gives $q/l$ times its reduction
+modulo $l$. Poisson summation in $y,x$ yields
+\[
+ \MM_q(j)=\sum_{\substack{d\mid q,\ d\mid j\\l=q/d}}
+ \frac{1}{l^3}\sum_{a,b'\in\Z}
+ K_l(j/d,a,b') I_j(aB/l,b'C/l),
+\]
+where
+\[
+ I_j(\xi_1,\xi_2)=\int_{\R^2} w(Y,X)
+ \e\left(-\frac{jQ}{q}\zeta_n-\xi_1 Y-\xi_2 X\right)\,\dd Y\,\dd X .
+\]
+For $j=0$ rapid decay gives an upper bound
+$\ll\sum_{l\mid q} W(l)l^{-1}(1+l/B)(1+l/C)\ll V(q)$,
+since $q\ll BC$.
+
+For $j\ne0$ put $A=\max(1,|j|Q/q)$. Uniformly for every $J>0$,
+\[
+ |I_j(\xi)|\ll_J A^{-1}(1+|\xi|/A)^{-J}.
+\]
+For $|\xi|$ larger than a sufficiently large constant times $A$
+this follows by integration by parts. In the remaining range use
+two-dimensional stationary phase when $A>1$ and the trivial bound
+otherwise. Indeed the Hessian determinant of $\zeta$ is
+$3YX^2(4X^4-3Y^3)/(2\zeta^4)$, nonzero at the center of the support.
+The determinant for $\zeta_n$ stays bounded away from zero there
+for all large $Q$, and the neighborhood may be taken small enough
+for a uniform inverse gradient map. Alternatively, separate a ball
+of radius $A^{-1/2}$ around the critical point in a slightly larger
+neighborhood, then integrate by parts on dyadic annuli. The phase
+gradient has size $\gg A$ times the distance to the critical point,
+giving a summable bound after more than two integrations. If no such
+critical point exists the normalized gradient is bounded away from
+zero on the smaller support.
+
+Since $d\mid j$, one has $Al\ge |j|Q/d\ge Q$. Summing the
+decaying bound over the two frequency coordinates gives a cost
+$\ll W(l)Al/(BC)$ for this $l$. Now
+$Al\le q+|j|Q$, which proves the estimate.
+\end{proof}
+
+Let $\mathcal I$ be any interval of at most $\lfloor Q^{1/12}\rfloor$
+consecutive integers. The Gram matrix of the exponentials
+$\e(hv)$ for $h\in\mathcal I$ in $L^2(\mu_q)$ has entries
+$\MM_q(h-h')$. Lemma~\ref{low} bounds every absolute row sum by
+\[
+ \ll V(q)\big(1+Q^{-1/6}(Q^{1/12+\sigma}+Q^{1/6})\big)
+ \ll V(q).
+\]
+The operator norm is bounded by the same quantity, by
+$2|ab|\le|a|^2+|b|^2$. Applying the dual inequality to the
+constant function of squared norm $\MM_q(0)$ gives
+\[
+ \sum_{h\in\mathcal I}|\MM_q(h)|^2\ll V(q)^2 .
+\]
+This works at any position of the interval. Cover the support of
+$\phi((h-b)/H)$ by $O(HQ^{-1/12})$ such blocks. Also
+$\sum_{q\le3S}V(q)^2\ll_{n,\eps}S^{1+\eps}$ by Cauchy--Schwarz
+over divisors, the divisor bound and \eqref{previous2}, using
+$\sum_{l\le3S}W(l)^2/l\ll_{n,\eps}S^\eps$ by partial summation.
+Consequently
+\[
+ \sum_{q,h}|U_{s,b}(q,h)|^2
+ \ll_{n,\eps} Q^\eps
+ \frac{Q^2 S}{L^2 H}\,Q^{-1/12}
+ =Q^{-\gamma+\eps} O_{n,\eps}(1).
+\]
+This proves \eqref{diag}.
+
+\section{Shorter frequency intervals for the moving mean}
+
+The mean identity itself holds in much shorter rectangles if
+the center frequency is lowered as well. We retain all definitions
+but replace the restrictions on the four parameters in this section.
+
+\begin{theorem}\label{short}
+Fix $0<\nu<1/24$ and take
+\[
+ \epsilon=\nu,\quad \sigma=2\nu,\quad
+ \tau=1/2-3\nu,\quad \delta=1/2-4\nu.
+\]
+Then uniformly for the same definitions of $s,b$,
+\[
+ \sum_{q,h}U_{s,b}(q,h)
+       =Q^{-1/6}R_n(Q)-c_n+O_n(Q^{-\nu}).
+\]
+There are $O(Q^{3/2+4\nu})$ pairs $(q,h)$ per rectangle,
+and $\gg Q^{2\nu}$ disjoint rectangles are available.
+\end{theorem}
+\begin{proof}
+Here $H=Q^{1/2+3\nu}$ and $2H\le b\le H Q^\nu$.
+We check the modifications to the divisor switch.
+Use $K=TQ^\eta$ with $0<\eta<\nu/4$. The localization to
+$z\asymp Q$ still holds as $q/H\ll Q^{1/2-\nu}$.
+Since the phases in $F_k$ cost at most $bK/Q\le Q^{\nu+\eta}$,
+their derivatives in $u$ are bounded at each fixed order, using
+\[
+ (bK/Q)(KL/Q^2)\ll Q^{-1/2-\nu+2\eta}.
+\]
+The $z$-frequency argument is unchanged since $L/Q=Q^\nu$.
+Now derivatives of $w F_k$ of order $j$ in $Y,X$ cost only
+$O_j(Q^{j(\nu+\eta)})$, so the $y,x$-frequency argument works
+since $K Q^{\nu+\eta}/C=Q^{-2\nu+2\eta}$.
+
+For the replacement by $\zeta$, use
+$\sum_{k\le K}\rho(k)\ll_n K$. This follows from
+$\rho(k)=\sum_{d\mid k}A_d$ and
+$\sum_d |A_d|/d\le\sum_d W(d)/d^2<\infty$
+by \eqref{previous2}. Alternatively it follows by partial summation
+of $\sum_{d\le K}A_d$ with the decreasing weights
+$\lfloor K/d\rfloor$ using \eqref{previous1} alone.
+Thus the replacement error is
+\[
+ \ll_n K(1+bK/Q)KS/Q^2\ll_n Q^{-3\nu+3\eta}.
+\]
+The last partial summation with $g_\lambda$ still costs
+$O_n(Q^{-\delta/6})$, and $\delta/6>\nu$ in this range.
+The pair and rectangle counts follow from $LH=Q^{3/2+4\nu}$,
+$S/L=Q^\nu$ and $Q^{1-\delta}/H=Q^\nu$.
+\end{proof}
+
+Subtracting the two mean estimates gives cancellation across
+different regions of moduli. Write
+\[
+ \mathcal B(s,b)=\frac{1}{LH}\sum_{q,h}
+ \omega((q-s)/L)\phi((h-b)/H)\MM_q(h).
+\]
+With the parameters of Theorem~\ref{short}, any two such rectangles
+satisfy
+\[
+ |\mathcal B(s_1,b_1)-\mathcal B(s_2,b_2)|\ll_n Q^{-1-\nu}
+\]
+by subtraction, even if one is near each end of both ranges.
+Controlling the common offset is a separate question.
+The squared-modulus saving in \eqref{diag} is only asserted in
+the parameter range of Theorem~\ref{moving}.
+
+
+\section{The remaining correlations}
+
+Return to the parameter range of Theorem~\ref{moving}.
+
+Denote a pair $(q,h)$ by $i$ and abbreviate $U_{s,b}(q,h)$ by $U_i$.
+For a fixed $0<\eta<\gamma$ discard from the correlation sum
+all pairs with
+\[
+ (1+|q-q'|)(1+|h-h'|)\le Q^{\gamma-\eta}.
+\]
+Each index has $O(Q^{\gamma-\eta}\log Q)$ such neighbors. Thus the
+total discarded absolute contribution is $o(1)$ by \eqref{diag}
+and the arithmetic-geometric mean inequality.
+
+If there are only finitely many positive representations, the
+remaining sum of $\operatorname{Re}(U_i\overline{U_{i'}})$ over
+ordered pairs must converge to $c_n^2$, uniformly over the moving
+rectangles. In particular, a limsup strictly below $c_n^2$ for
+even one choice of rectangles along an unbounded sequence of heights
+would imply $R_n(Q)\gg_n Q^{1/6}$ along that sequence. The estimates
+here do not control these distant correlations. The bias in
+\eqref{mean} is a necessary condition for an exceptional target.
+Whether such a target exists remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{Pointwise} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/59eb88d2118b0ba81dd0e8cd1603300b7b47ada9/scratch/oeis-a266004/pointwise/A266004Pointwise.tex}
+{The singular series at a fixed integer}, Theorem 1.
+\bibitem{Delta} skatefunktion,
+\href{https://github.com/skatefunktion/open-math-agents/blob/2fc6659cfc203ee127245f8daa039c5f4d6f7b24/scratch/oeis-a266004/fixed-target/FixedDelta.tex}
+{A correlation at one prescribed integer}, Lemma 1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,404 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Exact solutions and a failed local principle},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\title{\color{ink}\bfseries Exact solutions and a failed local principle\\[4pt]
+\large Two constructions at the same positive integer}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n=343+47T^2$ we give an integral solution of
+$y^3=x^4+z^2+n$. At the same inputs we examine a second, more
+restrictive formula. For $T$ a power of four that formula works modulo
+every positive integer and has a rational solution, yet it has no
+integral solution. We prove the same modular and integral conclusions
+for products of primes congruent to $1$ modulo $168$.
+The failure concerns the second formula only.
+\end{abstract}
+
+\section{The direct test}
+Given any positive integer $n$, test whether $(n-343)/47$ is the
+square of a nonnegative integer $T$. If so, take
+\[
+ x=T,\qquad y=T^2+7,\qquad z=T^3+10T .
+\]
+Indeed
+\begin{equation}\label{eq:direct}
+ (T^2+7)^3-T^4-(T^3+10T)^2=343+47T^2 .
+\end{equation}
+For $T=1$ this gives $8^3=1^4+11^2+390$.
+For $T$ prime to $7$, $y$ is coprime to $xz$.
+Indeed $y$ is coprime to $T$, $z=T(y+3)$, and $3\nmid T^2+7$.
+The common divisor of $x$ and $z$ is $T$.
+More generally the same cancellation with $x=cT$ gives
+\[
+ (T^2+a)^3-(cT)^4-\left(T^3+\tfrac{3a-c^4}{2}T\right)^2
+ =a^3+\tfrac{3a^2+6ac^4-c^8}{4}T^2.
+\]
+This is an integral rule for $a,c$ of equal parity.
+
+A separate choice $y=4u^2+7$, $z=8u^3+21u$ gives
+$y^3-z^2=343+147u^2$. Thus representing the same $n$ with this
+restriction is equivalent to
+\begin{equation}\label{eq:quartic}
+ x^4+47T^2=147u^2 .
+\end{equation}
+
+\begin{theorem}\label{main}
+For every integer $s\ge0$ set $T=4^s$. Equation \eqref{eq:quartic}
+has a rational point and solutions modulo every positive integer,
+but no integral point. The unrestricted equation has the explicit
+solution \eqref{eq:direct}.
+\end{theorem}
+The Lean modules \texttt{A266004FortySeven} and
+\texttt{A266004EveryModulus} verify the direct identity, the equivalence
+of the restriction, the integer impossibility and the modular assertion.
+
+\section{Every modulus}
+In fact take $T=q^2$ for any integer $q$. The rational point
+$(x,u)=(q,4q^2/7)$ gives the required solution at every prime power
+away from $7$. At $7$ take $u=0$ and $x=qv$. The polynomial $v^4+47$
+has the simple root $2$ modulo $7$. If $v^4+47=7^k c$ with
+$k\ge1$ and $v\equiv2\bmod7$, then $v-2\cdot7^k c$ works at the
+next power, since $1-8v^3$ is divisible by $7$. Combine the two
+coordinates separately by the Chinese remainder theorem.
+
+\section{Integral descent}
+\begin{lemma}\label{descent}
+There are no integers $A,B$ satisfying all three conditions
+\[
+ A^2+47=3B^2,\qquad 2\mid B,\qquad 7\mid AB .
+\]
+\end{lemma}
+\begin{proof}
+Take absolute values and minimize $B$. For $0\le B<8$ the only
+even possibility giving a square is $B=4$, $A=1$, which fails
+the divisibility condition. For $B\ge8$, the equation implies
+$3B/2<A<2B$. Put
+\[
+ A'=|7A-12B|,\qquad B'=|7B-4A|.
+\]
+This preserves the equation, the parity of $B$, and the vanishing
+of $AB$ modulo seven. The inequalities give $B'<B$,
+contradicting minimality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $s>0$, reduction of \eqref{eq:quartic} modulo $16$ forces $x$
+even and $u$ divisible by four. Division by $16$ then gives the
+same equation with $x/2,u/4,s-1$ in place of $x,u,s$. At $s=0$
+the equation modulo eight forces $u$ even. Taking $A=x^2$ and
+$B=7u$ contradicts Lemma~\ref{descent}.
+\end{proof}
+
+\section{A different infinite set of inputs}
+\begin{theorem}
+Let $T$ be any product, allowing repetitions, of primes
+$p\equiv1\bmod168$. Equation \eqref{eq:quartic} is soluble modulo
+every positive integer and has no integral solution. In particular,
+among $n\le X$ there are $\gg\sqrt X/\log X$ distinct inputs
+with these two properties and the explicit unrestricted solution.
+\end{theorem}
+
+\begin{proof}
+First consider local solutions. At $2$ we have $T\equiv1\bmod8$,
+so $T$ has a square root in $\Z_2$ and the argument of Section 2
+applies. At $3$ and $7$ take $u=0$ and lift $x=1$ and $2$
+respectively, using $T\equiv1\bmod21$. At a prime dividing $47T$,
+$3$ is a quadratic residue by reciprocity. Take $x=1$ and lift a
+unit $u$ with $147u^2\equiv1$.
+
+At all other primes $p$ the double cover $147u^2=x^4+47T^2$
+has four distinct branch points. Its smooth projective model
+is geometrically integral of genus one by Riemann--Hurwitz.
+At most two points lie over infinity. The Hasse--Weil lower bound
+$p+1-2\sqrt p$ exceeds two for $p\ge7$. At $5$ there are no points
+over infinity since $147$ is a nonsquare, and the lower bound is
+positive. Thus a smooth affine point always exists and can be lifted.
+
+Suppose next there were an integral solution. Set
+$A=x^2$, $B=7u$, so $A^2-3B^2=-47T^2$ and $B$ is even by reduction
+modulo eight. Let $g=\gcd(A,B)>0$. Then $g\mid T$ since $47$ is
+squarefree. Put $R=\Z[\sqrt3]$. We claim that
+\[
+ (A+B\sqrt3)/g=\eta\beta^2,\qquad
+ N(\eta)=-47,\qquad |N(\beta)|=T/g
+\]
+in $R$, with $N$ the usual field norm.
+
+Indeed $R$ is Euclidean for the absolute norm. Round both rational
+coordinates of a quotient to the nearest integers. The resulting
+error $r+s\sqrt3$ has $|r^2-3s^2|\le3/4$. For any prime $p\mid T$,
+$R/pR$ is the product of two copies of $\F_p$, since $3$ is a
+nonzero square modulo $p$. Thus $p$ splits into two conjugate prime
+factors of absolute norm $p$. Only one can occur in $(A+B\sqrt3)/g$,
+as the two coefficients are coprime. Its exponent is twice the
+exponent of $p$ in $T/g$. Removing the corresponding squares proves
+the claim.
+
+All divisors of $T$ are $1$ modulo $168$. Since a norm in $R$
+cannot be $-1$ modulo three, $N(\beta)=T/g$. In particular
+$\beta^2=1\bmod2$ by expanding the square and using the odd norm.
+Modulo $7$, the ring is $\F_{49}$ and Frobenius acts as conjugation.
+Thus $\beta^8=N(\beta)=1\bmod7$. It follows that
+$(\beta^2)^2=\pm1$ in this field. The coefficient of $\sqrt3$
+in this square vanishes, so $\beta^2$ modulo seven is either a
+nonzero scalar or a nonzero multiple of $\sqrt3$.
+
+Write $\eta=C+D\sqrt3$. The congruence modulo two forces $D$
+even. Since $7\mid B$ and $7\nmid g$, the congruence modulo seven
+forces $7\mid CD$. This contradicts Lemma~\ref{descent}.
+Finally restrict $T$ to primes congruent to one modulo $168$
+up to $\sqrt{(X-343)/47}$ and apply the prime number theorem in
+arithmetic progressions.
+\end{proof}
+
+The last theorem is a paper proof. The formal verification is limited
+to the statements described after Theorem~\ref{main}.
+
+\section{Letting the constant vary}
+
+One might try to bypass the obstruction at seven by replacing it with a
+different integer $a$ for each input. Set $y=4u^2+a$, $z=8u^3+3au$.
+The exact target now has the form
+\[
+  G(a,u,x)=a^3+3a^2u^2-x^4 .
+\]
+The next two facts illustrate why the order of the quantifiers matters.
+
+\begin{proposition}
+For every integer $n$ and every $M>0$, $G(a,u,x)\equiv n\bmod M$
+has a solution. In contrast, for any finite set of rational numbers
+$\mathcal A$ and every progression $r\bmod D$ with $D>0$, infinitely
+many positive integers $n$ in the progression have positive integral
+solutions of the original equation but no representation $G(a,u,x)=n$
+with $a\in\mathcal A$, even for rational $x,u$.
+\end{proposition}
+
+\begin{proof}
+For the first assertion it suffices to exhibit a solution with a unit
+partial derivative at each prime, then lift and combine. At $2$ put
+$a=1,u=0$ and choose $x$ of appropriate parity. At $3$ take
+$x=1,u=0,a=n+1$. At $p>3$ with $p\equiv2\bmod3$ take $u=0$,
+choose $x=0$ or $1$ with $n+x^4\ne0$, and take the unique cube root
+as $a$. At seven, in order of residues from zero through six, use
+\[
+ (a,u,x)=(4,1,0),(1,0,0),(6,1,0),(1,1,1),
+           (1,1,0),(3,1,0),(3,0,0).
+\]
+For $p\ge13$, $p\equiv1\bmod3$, again choose $x$ with
+$c=n+x^4\ne0$. The smooth elliptic curve $a^3+3s^2=c$ has at least
+$p+1-2\sqrt p>3$ points including infinity by Hasse's bound.
+At most two affine points have $a=0$. Take $a\ne0$ and $u=s/a$.
+When $u\ne0$ differentiate in $u$, otherwise differentiate in $a$.
+
+For the second assertion choose for each $a$ a distinct prime
+$p_a\equiv5\bmod12$ not dividing $D$ or the numerator or denominator
+of $a^3+2$, nor the denominator of $a$. There is no rational cube
+equal to $-2$. At $p=p_a$ impose
+\[
+ x=z=1\pmod{p^2},\qquad y^3\equiv a^3+2+p\pmod{p^2}.
+\]
+The latter unit has a cube root since $3\nmid p(p-1)$.
+These conditions force $v_p(y^3-x^4-z^2-a^3)=1$. But $3$ is a
+quadratic nonresidue at $p$. Thus the valuation of
+$X^4-3(aU)^2$ at $p$ is even whenever the expression is nonzero
+and $X,U$ are rational. Indeed, factoring off the smaller of the
+valuations of $X^2$ and $aU$ from both entries leaves a unit norm.
+This excludes that $a$.
+
+Use the first assertion to prescribe the three coordinates modulo
+$D$ giving target $r$. Combine all conditions on $x,y,z$
+by the Chinese remainder theorem. Fix positive representatives
+for $x,z$ and let $y$ grow along its progression. The resulting
+targets are positive and strictly increasing from some point on.
+\end{proof}
+
+The exclusion has a quantitative form. Fix $D,r$ and take
+$\mathcal A=\{-H,\ldots,H\}$. For large $H$ one can choose the
+primes in $[C H\log H,2C H\log H]$ with an absolute large $C$,
+by the prime number theorem in arithmetic progressions. At each
+assignment at most two primes of this interval divide $a^3+2$.
+Put $Q=D\prod p_a^2$. Choose $1\le x,z\le Q$ and
+$2Q^2< y\le 2Q^2+Q$. Then $\log n\ll H\log H$ and $n$ tends to
+infinity. Along this sequence, any integer $a$ that works must have
+$|a|\gg\log n/\log\log n$. Taking all reduced fractions with
+numerator of absolute value at most $H$ and denominator at most
+$H$ gives the analogous lower bound
+$\gg\sqrt{\log n/\log\log n}$ for the rational height, by using
+$O(H^2)$ primes of size comparable to $H^2\log H$.
+The proposition does not decide whether unrestricted $a$ always works.
+
+The local estimates for curves used here are the classical
+\href{https://www.math.canterbury.ac.nz/~f.voloch/Pdfs/algff.pdf}{Hasse--Weil bounds}.
+
+\section{A height cost even with arbitrary integer constants}
+
+In this section $a$ may depend on $n$ and may have either sign,
+with no bound on its size. We ask how often this particular formula
+can succeed if the fourth-power base $x$ has a given size limit.
+\begin{theorem}
+Let $N,X\ge2$. The number of integers $1\le n\le N$ having a
+representation $n=G(a,u,x)$ with $a,u,x\in\Z$ and $|x|\le X$ is
+\[
+ \ll N^{3/4}\log(2N)+X^{5/3}\log(2X).
+\]
+Thus for every fixed $\epsilon>0$ the proportion tends to zero
+when $X=N^{3/5-\epsilon}$, even though the congruence problem
+is soluble for every input. There is no bound here for arbitrarily
+large $x$.
+\end{theorem}
+
+\begin{lemma}\label{spacing}
+On a subinterval of $[V,2V]$, $V\ge1$, suppose a twice continuously
+differentiable function $f$ satisfies
+$|f''|\asymp\lambda>0$ and $|f'|\asymp V\lambda$.
+The number of integer pairs $(j,k)$ with $j$ in the interval and
+$|k-f(j)|\le\delta$ is
+\[
+ \ll V\delta+V\lambda^{1/3}+\sqrt V+(V\lambda)^{-1}.
+\]
+Constants may depend on those in the derivative assumptions.
+\end{lemma}
+\begin{proof}
+For $\delta$ or $\lambda$ bounded below by a fixed positive constant,
+the trivial bound $O(V(1+\delta))$ suffices. Otherwise take an integer
+$H\asymp\min(\lambda^{-1/3},\delta^{-1})$ with $H\delta\le1/4$,
+omitting $\delta^{-1}$ when $\delta=0$. The square
+$H^{-2}|\sum_{j=1}^H\e(jt)|^2$ with $\e(t)=\exp(2\pi i t)$
+is bounded below by an absolute positive constant when
+$\|t\|\le\delta$ by the sine formula. Expanding bounds the count by
+\[
+ \ll V/H+H^{-1}\sum_{h=1}^H\left|\sum_j\e(hf(j))\right|.
+\]
+For $hV\lambda$ smaller than a sufficiently small absolute constant
+depending on the derivative bounds, $|hf'|\le1/2$, so the
+Kusmin--Landau first derivative estimate gives $O(1/(hV\lambda))$.
+Otherwise the second derivative estimate gives
+\[
+ O(V\sqrt{h\lambda}+(h\lambda)^{-1/2})
+ =O(V\lambda^{1/3}+\sqrt V).
+\]
+Together with $V/H\ll V\lambda^{1/3}+V\delta$ this proves the lemma.
+For the derivative bounds see
+\href{https://archimede.pages.math.cnrs.fr/tme-emt-wiki/_downloads/7c45357d156132d1bf94ff51ee6d5c75/tme-emt-wiki.pdf}{TME--EMT Wiki, Section 5}.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Count triples, taking $x,u\ge0$ by symmetry. Put $A=|a|>0$.
+For $x\le N^{1/4}$,
+\[
+ 0<A^2(a+3u^2)\le2N.
+\]
+Hence $A\le\sqrt{2N}$, and for each $A$ the interval for $u^2$ has
+length $O(N/A^2)$, giving $O(1+\sqrt N/A)$ choices of $u$.
+These $x$ contribute $O(N^{3/4}\log(2N))$.
+
+Fix $x>N^{1/4}$ and put $R=x^{4/3}$. We prove a bound
+\begin{equation}\label{perx}
+ O\big((x^{2/3}+N/x^2)\log(2x)\big)
+\end{equation}
+per $x$. Throughout,
+$x^4<A^2(a+3u^2)\le x^4+N<2x^4$.
+
+\paragraph{Small $A$.}
+For $A\le R/2$ and $a=\sigma A$, $\sigma=\pm1$, on a dyadic interval
+$A\asymp V$ we have
+\[
+ |u-f(A)|\ll N/(V x^2),\qquad
+ f(A)=\frac{\sqrt{x^4-\sigma A^3}}{\sqrt3 A}.
+\]
+Here $|f'|\asymp x^2/V^2$ and $|f''|\asymp x^2/V^3$.
+Indeed with $s=\sigma A^3/x^4$, the derivative factors after
+removing $x^2/(\sqrt3 A^2)$ and $x^2/(\sqrt3 A^3)$ are
+$-(1+s/2)/\sqrt{1-s}$ and $(8-16s-s^2)/(4(1-s)^{3/2})$.
+Apply Lemma~\ref{spacing} with $\lambda=x^2/V^3$.
+The three error terms are bounded by $O(x^{2/3})$, since
+$V\le R$. This gives \eqref{perx} after summation.
+
+\paragraph{Positive $a$ larger than $R/2$.}
+Here $u\ll x^{2/3}$. At fixed $u$ the derivative of $A^2(A+3u^2)$
+is at least $3R^2/4$. Thus this part contributes
+$O(x^{2/3}(1+N/R^2))$.
+
+\paragraph{Negative $a$ with $A\ge4R$.}
+Put $b=3u^2-A$, so $1\le b\le R/8$. On a dyadic interval $b\asymp V$
+write
+\[
+ |u-f(b)|\ll N/(x^3 V^{1/4}),\qquad
+ f(b)=\frac1{\sqrt3}\sqrt{b+\frac{x^2}{\sqrt b}} .
+\]
+This follows by solving for $A=\sqrt{(x^4+n)/b}$ and then for $u$.
+The pair $(b,u)$ determines $A$. Differentiation gives
+$|f'|\asymp x/V^{5/4}$ and $|f''|\asymp x/V^{9/4}$, since
+$b^{3/2}/x^2\le8^{-3/2}$. For clarity the second derivative is
+\[
+ f''(b)=\frac{5x^4+10b^{3/2}x^2-4b^3}
+ {16\sqrt3\,b^{9/4}(b^{3/2}+x^2)^{3/2}}.
+\]
+In Lemma~\ref{spacing} the main term is
+$O(N V^{3/4}/x^3)=O(N/x^2)$, and the remaining terms are bounded by
+$O(x^{1/3}V^{1/4}+\sqrt V+V^{5/4}/x)=O(x^{2/3})$.
+
+\paragraph{Negative $a$ with $R/2\le A\le4R$.}
+In this range
+\[
+ |u-f(A)|\le\delta=C N/x^{10/3},\qquad
+ f(A)=x^{2/3}g(A/R),\qquad
+ g(v)=\sqrt{(v+v^{-2})/3}
+\]
+for a suitable absolute $C$. On $[1/2,4]$ the only critical point
+of $g$ is a nondegenerate minimum at $v_0=2^{1/3}$.
+Put $m=f(Rv_0)$. By Taylor expansion at $v_0$ and compactness
+away from it,
+\[
+ f(A)-m\asymp (A-Rv_0)^2/x^2,\qquad
+ |f'(A)|\asymp\sqrt{f(A)-m}/x.
+\]
+If $\delta\ge1$ the trivial bound $O(R\delta)$ suffices.
+Otherwise at most a bounded number of integers $u$ have
+$|u-m|\le2$. They contribute $O(1+x\sqrt\delta)$:
+the inverse image of any interval of length $2\delta$ on either
+branch has length $O(x\sqrt\delta)$ by integrating the inverse
+derivative from the minimum. This is
+$O(x^{2/3}+N/x^2)$ by the arithmetic--geometric mean inequality.
+For the remaining $u$, put $j=\lfloor u-m\rfloor\ge2$.
+Each contributes $O(1+x\delta/\sqrt j)$ by the same derivative
+bound. Summing up to $j\ll x^{2/3}$ gives
+$O(x^{2/3}+x^{4/3}\delta)=O(x^{2/3}+N/x^2)$.
+
+This proves \eqref{perx}. Sum it over $N^{1/4}<x\le X$, using
+$\sum_{x>N^{1/4}}x^{-2}\log(2x)\ll N^{-1/4}\log(2N)$, to finish.
+\end{proof}
+
+Only the specified substitution is counted here. A solution of the
+original problem can have $y,z$ unrelated to this parametrization,
+as the explicit example at $390$ illustrates for the fixed choice
+$a=7$.
+\end{document}

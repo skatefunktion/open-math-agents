@@ -1,0 +1,786 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={Seven prime factors in four additional classes},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\mQ}{\mathcal Q}
+\title{\color{ink}\bfseries Seven prime factors in four additional classes\\[4pt]
+\large A moving direction in a cubic norm construction}
+\author{skatefunktion \quad $\cdot$ \quad Research draft for OEIS A266004}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a prescribed positive integer congruent to two modulo eight
+we give a degree-six polynomial in place of the previous degree-eight
+polynomial governing an auxiliary coefficient. The construction
+uses a line of matrices whose determinant vanishes at one point.
+The direction of this line is essential at the prime two.
+We prove irreducibility by examining a quadratic equation for the
+inverse image of a general matrix, and use an integral specialization
+and a sieve. No assertion that the auxiliary coefficient can be
+made one is proved.
+\end{abstract}
+
+\section{Statement}
+\begin{theorem}\label{result}
+Fix $n>0$ with $n\equiv2\pmod8$ and positive integers $M,B$.
+There are arbitrarily large primes $x$ for which infinitely many
+triples of integers $y,z,d>B$ satisfy
+\[
+ y^3=n+z^2+x^4 d^2,\qquad d\equiv1\pmod M,\qquad
+ \gcd(d,nx)=1,\qquad \Omega(d)\le7.
+\]
+Here $\Omega$ counts prime factors with multiplicity. We may
+require that $d$ have no prime factor at most $B$.
+\end{theorem}
+The four classes modulo 32 in this theorem are disjoint from
+the nineteen classes treated by the earlier cubic construction.
+The general degree-eight construction gives a bound of nine
+for $\Omega$ and permits a wider choice of $x$. Here we choose
+$x$ by congruences. The input $n$ is unchanged throughout.
+A positive square value of $d$ would give a solution of the original
+problem with fourth-power base $x\sqrt d$. An almost-prime value
+need not be a square.
+
+We include the norm and matrix arguments.
+The script \texttt{check\_seven.py} verifies algebraic identities
+and finite examples. The theorem itself is a paper argument.
+
+\section{Cubic norms and a line of matrices}
+A Gaussian pair $a+ib$ means $(a,b)$ with $i^2=-1$, also over
+fields where the quadratic algebra splits. Write
+$|F|^2=F\bar F$, $J(a,b)=(-b,a)$, and use the ordinary dot
+product and determinant. In the algebra with $\theta^3=n$ let
+$\N$ denote the cubic norm, the determinant of multiplication
+with the Gaussian variable fixed. Thus
+\[
+ \N(u+v\theta+w\theta^2)=u^3+nv^3+n^2w^3-3nuvw .
+\]
+If $\alpha=u+v\theta+w\theta^2$, the equation
+$\alpha\bar\alpha=Y-\theta$ amounts to
+\begin{equation}\label{dots}
+ 2u\cdot v=-1-n|w|^2,\quad 2u\cdot w=-|v|^2,\quad
+ Y=|u|^2+2n v\cdot w.
+\end{equation}
+When $\det(v,w)\ne0$ these uniquely specify $u,Y$.
+Writing $P+iZ=\N(\alpha)$ gives
+\begin{equation}\label{identity}
+ Y^3=n+P^2+Z^2.
+\end{equation}
+
+\paragraph{The new family.}
+Take $r,F=a+ib$ with $Q=r^3-n=|F|^2\ne0$. Set
+\begin{equation}\label{line}
+ w_0=F/Q,\quad \delta=A F+JF,\quad
+ w=w_0+t\delta,\quad v=rw_0+Lt\delta,\qquad L\ne r .
+\end{equation}
+We have $\det(w_0,\delta)=1$ and $\det(v,w)=(r-L)t$.
+Although the determinant vanishes at zero, $u$ extends there as
+a polynomial of degree at most two. Indeed, subtracting $r$ times
+the second dot product in \eqref{dots} from the first and
+cancelling $t$ gives
+\begin{align}
+ u\cdot\delta&= A\frac{r^2 L-n}{L-r}
+       +t\frac{rL^2-n}{2(L-r)}|\delta|^2,\label{udir}\\
+ u\cdot w_0&=-|v|^2/2-t(u\cdot\delta).\label{uorig}
+\end{align}
+Solving these two linear equations introduces no further
+denominator. Their quadratic coefficient vector in $u$ is
+$H J\delta$, where
+\[
+ H=\frac{L^3-n}{2(L-r)}|\delta|^2 .
+\]
+In particular the degree-six coefficients in $P,Z$ are
+\begin{equation}\label{lead}
+ [t^6]P=H^3\Ima(\delta^3),\qquad
+ [t^6]Z=-H^3\Rea(\delta^3).
+\end{equation}
+The identity \eqref{identity} holds at every $t$ by polynomiality.
+
+\paragraph{The value at zero.}
+Introduce a parameter
+\begin{equation}\label{kappa}
+ \kappa=A\left(3r^2/2+Q/(L-r)\right).
+\end{equation}
+We can use $L,\kappa$ instead of $L,A$ away from the vanishing
+of the factor in parentheses. Equations \eqref{udir} and
+\eqref{uorig} give
+\[
+ u(0)=(-r^2/2+i\kappa)F/Q,\qquad
+ \alpha(0)=(\gamma+i\kappa)/\bar F,\quad
+ \gamma=\theta^2+r\theta-r^2/2 .
+\]
+Since $\gamma^2=r^4/4+2rn-Q\theta$, we have
+\begin{equation}\label{endpoint}
+ Y(0)=\frac{\kappa^2+r^4/4+2rn}{Q},\qquad
+ P(0)+iZ(0)=\frac{F^3\N(\gamma+i\kappa)}{Q^3}.
+\end{equation}
+In particular these three values are independent of $L$ at
+fixed $\kappa$.
+
+\paragraph{Reconstructing the line.}
+Conversely, let $v,w$ be given with $D=\det(v,w)\ne0$.
+Put $E=v-rw$. The inverse problem reduces to a scalar $s$ with
+\begin{equation}\label{inverse}
+ Q|w-sE|^2=1,\qquad s\ne0 .
+\end{equation}
+Indeed take $F=Q(w-sE)$, $L=r+1/s$, $t=-Ds$ and
+$\delta=-E/D$. Then $\det(F,\delta)=Q$ and
+$\delta=A F+JF$ with $A=F\cdot\delta/Q$. These formulas
+recover \eqref{line}. For a given line with $t\ne0$ the reverse
+construction takes $s=1/(L-r)$. The discriminant of the quadratic
+in \eqref{inverse} is
+\begin{equation}\label{disc}
+ 4Q\big(|v-rw|^2-QD^2\big).
+\end{equation}
+
+\section{Local seeds and a prime fourth-power base}
+We choose local $r,F$ which can be obtained from an auxiliary
+element $\beta$ satisfying
+\begin{equation}\label{seed}
+ \beta\bar\beta=r-\theta,\qquad \N(\beta)=F.
+\end{equation}
+The seed $\beta$ and the point $\alpha(t)$ are separate elements.
+
+\subsection{A point on the line at two}
+Start with $v=(1,0)$, $w=(j/2,1/2)$ and
+\[
+ u_1=-(4+n(j^2+1))/8,\qquad u_2=-1-ju_1 .
+\]
+These satisfy \eqref{dots}. For $n\equiv2\pmod8$ the two
+components of $u$ are integral. So are $Y,P,Z$: the cube
+of $(j+i)$ has even components and $n^2$ is divisible by four.
+The following entries give the reduction of $P$.
+\[
+ \begin{array}{c|rrrr}
+ n\bmod32&2&10&18&26\\ \hline
+ j&-3&-1&-1&-3\\
+ P\bmod8&1&7&1&7
+ \end{array}
+\]
+They follow by substitution. Adding 32 to $n$ preserves
+$u\bmod8$ and the reductions of all terms of the cubic norm.
+If needed negate $u,v,w$ together to obtain $P\equiv1\pmod8$.
+
+Choose $r=3$ and $Q=27-n\equiv1\pmod8$ in $\Q_2$.
+Now $D=1/2$, $v_2(|E|^2)=-1$, and
+\[
+ \frac{|E|^2}{QD^2}-1=
+ \frac{(2-3j)^2+9}{Q}-1\equiv1\pmod8 .
+\]
+Thus \eqref{disc} is a square and \eqref{inverse} has a root.
+Indeed both roots are units: after dividing the quadratic by
+$Q$ and multiplying by two, its leading and constant coefficients
+are odd, while its linear coefficient is even since
+$w\cdot E=(2j-3j^2-3)/4$ is integral.
+In particular $s\ne0$ and $3r^2/2+Qs$ has valuation $-1$.
+The inverse construction gives local $F,L,\kappa,t$ at this
+point. Its $F$ is integral because $|F|^2=Q$ is a 2-adic unit.
+
+\paragraph{Realizing the seed at two.}
+We include the necessary norm test. Let $n=2u_0$ with $u_0$
+odd, and take $\lambda\in\Z_2^\times$ with $\lambda^3=u_0$.
+Then $\theta=\lambda\pi$, $\pi^3=2$, in the totally ramified
+cubic field. Every unit $V=a+b\pi+c\pi^2$ of this field whose
+rational norm is one modulo four is a Gaussian norm.
+Here $a,b,c$ are integral and $a$ is odd by the distinct
+valuations of the basis elements modulo three. If $b$ is odd,
+first divide by the unit
+\[
+ 1+\pi+\pi^2=(1/\pi)^2+((1+\pi)/\pi)^2.
+\]
+The new coefficient of $\pi$ is even as seen modulo $\pi^2$,
+and the rational norm condition is unchanged since a Gaussian
+norm of odd rational norm has that norm one modulo four.
+With $b$ even the norm formula gives $a\equiv1\pmod4$.
+Choose $B,C,J_0\in\{0,1\}$ with
+$B+2C\equiv c\pmod4$ and $2(B+C+J_0)\equiv b\pmod4$.
+Then
+\[
+ (1+B\pi+C\pi^2)^2+(J_0\pi^2)^2\equiv V\pmod4 .
+\]
+In the integer ring, each $1+4d$ is a Gaussian norm. Choose $e$
+with $e^2\equiv d$ in the residue field and lift
+$f^2+f=d-e^2$ from the simple root zero. Then
+$(1+2f)^2+(2e)^2=1+4d$. This proves the test.
+
+Apply it to $3-\theta$, of rational norm $Q$. After finding
+$\beta\bar\beta=3-\theta$, the ratio $F/\N(\beta)$ is a
+norm-one unit of $\Q_2(i)$. It has a cube root by lifting
+over the residue field $\F_2$. The cube root has norm one since
+$\Q_2$ has no nontrivial cube roots of unity. Multiply $\beta$
+by it to obtain \eqref{seed}.
+
+\subsection{Odd primes and the choice of base}
+Initially take all odd primes dividing $3nM$ and all odd primes
+at most $\max(13,B)$. At each we choose $r,F,\kappa$ with
+$Q$ a unit and $P(0)$ a square unit.
+
+\paragraph{Primes dividing $3n$.}
+Let $\lambda^3\equiv n\pmod p$, so the reduction of
+$\theta-\lambda$ has cube zero. Take $r=1+\lambda$ and
+$\beta=\sqrt{1-(\theta-\lambda)}$, lifting the square root with
+constant term one in the nilpotent. This is possible since the
+derivative is a unit. Then $Q\equiv1$, $F\equiv1$.
+At 3 the constant term of $\gamma$ in this reduction is
+$(3\lambda^2-1)/2\equiv1$, so $P(0)\equiv1$ at $\kappa=0$.
+At $p\ge5$ dividing $n$, take $\lambda=0$. Now
+$P(0)\equiv-1/8+3\kappa^2/2$. This takes a nonzero square
+value: the sum of the quadratic character on this quadratic
+is $\pm1$, so there are at least $(p-3)/2$ such arguments.
+The character sum follows by counting solutions of
+$X^2-Y^2=c$ for nonzero $c$ using the two linear factors.
+
+\paragraph{Remaining primes.}
+For $p\nmid6n$ take $r=0$ and $Q=-n$. We can prescribe
+any $F\bmod p$ with $|F|^2=Q$. Here are details for
+\eqref{seed}. Put $R=\F_p[\theta]/(\theta^3-n)$.
+If the Gaussian algebra is split, choose one component of
+$\beta$ in $R^\times$ with prescribed first cubic norm by
+finite-field norm surjectivity, and divide $-\theta$ by it
+to get the other component. Otherwise choose $\beta$ of norm
+$-\theta$ over $R$, possible factor by factor. The quotient
+of the desired cubic norm by the current cubic norm has norm
+one over $\F_p$. If $R$ has a linear factor, multiply $\beta$
+on that factor by the quotient. If $R=\F_{p^3}$, the subgroup
+of $\F_{p^6}^\times$ of order $p^3+1$ maps by the cubic norm
+onto the subgroup of $\F_{p^2}^\times$ of order $p+1$ since
+$\gcd(p^3+1,1+p^2+p^4)=p^2-p+1$. This proves the claim
+modulo $p$. Lift arbitrarily and multiply by the square root
+congruent to one of $-\theta/(\beta\bar\beta)$ to lift the
+norm equation exactly.
+
+Now $\N(\gamma+i\kappa)=n^2-i\kappa^3$, and
+\begin{equation}\label{pk}
+ P(0)=\Rea(F^3)/Q+\Ima(F^3)\kappa^3/Q^3 .
+\end{equation}
+If $Q$ is a square modulo $p$, take $F=ib$ and
+$\kappa=-b$ modulo $p$, giving $P(0)\equiv1$.
+For nonsquare $Q$ both coefficients in \eqref{pk} are nonzero.
+Indeed a zero would give an axis or $a^2=3b^2$ or $b^2=3a^2$,
+in each case making $Q$ a square. For $p\equiv2\pmod3$ use
+bijectivity of cubing. For $p=7$ choose a sign of $F$ and
+$\kappa=0$. For $p\equiv1\pmod3$, $p\ge13$, the sum of the
+quadratic character on \eqref{pk} has absolute value at most
+$2\sqrt p$. In fact the cube root count at $c$ is
+$1+\chi(c)+\bar\chi(c)$ with $\chi$ of order three, extended
+by zero. The constant term contributes zero, and the other
+terms are Jacobi sums up to scalars of absolute value one.
+Each has absolute value $\sqrt p$ by the Gauss sum identity,
+since both characters and their product are nontrivial.
+There are at least $(p-3-2\sqrt p)/2>0$ suitable arguments.
+All nonzero square residues at odd primes lift to square units.
+
+\paragraph{The prime $x$.}
+Choose a large prime $x$ approximating the chosen local square roots
+of $P$ at two and $P(0)$ at the initial odd primes, closely enough to
+ensure
+\begin{equation}\label{localx}
+ Y,P,Z\text{ integral},\qquad
+ P\equiv x^2\pmod{p^{2v_p(x)+v_p(M)+1}} .
+\end{equation}
+Here $P$ is evaluated at the local $t$ at two and at zero elsewhere.
+Use the Chinese remainder theorem and Dirichlet's theorem, choosing
+the sign at three to impose $x\equiv2\pmod3$.
+Take $x$ outside the initial primes. At $p=x$ use \eqref{pk},
+choosing $F$ so both coefficients are nonzero. This is possible
+for large $x$, since the norm conic has $x\pm1$ points and
+at most twelve lie on the six excluded lines.
+The cubic in \eqref{pk} has a simple nonzero root modulo $x$.
+Lift $\kappa$ to satisfy \eqref{localx} at zero also at $x$.
+
+Let $\mathcal S$ consist of all these primes, including two and $x$.
+All required conditions are open to sufficiently high finite precision
+on their local data. In particular at two we can keep $t$ fixed
+as the other local data are varied slightly. The values at zero
+at odd primes depend only on $r,F,\kappa$.
+
+\section{The seed parameter space}
+We next produce integral polynomial parametrizations of the seed
+$r,F$ preserving the local conditions. Some parameters will be
+specialized later. We denote seed coordinates with primes to
+distinguish them from the final line.
+
+\subsection{Integral approximation}
+First perturb each local $\beta$ arbitrarily little so its coefficient
+pairs at $\theta,\theta^2$ have nonzero determinant.
+Multiply by $(1+iT)/(1-iT)$ with $T$ small in the cubic algebra
+over $\Q_p$. This preserves $\beta\bar\beta$.
+The determinant is a nonzero rational function of the three
+coordinates of $T$. Indeed in splitting coordinates over an algebraic
+closure let $a_j,b_j$ be the values of $\beta$ at the three roots
+$\lambda_j$ of $\theta^3=n$ and the two signs of $i$.
+Each pair has product $r-\lambda_j\ne0$.
+The perturbation multiplies $a_j,b_j$ by $t_j,1/t_j$
+respectively with independent fractional linear parameters $t_j$.
+Up to a nonzero factor the determinant is now
+$\sum_{j\bmod3}(a_j b_{j+1}t_j/t_{j+1}-a_{j+1}b_j t_{j+1}/t_j)$.
+Its six Laurent monomials are distinct. Thus it cannot vanish on
+a whole local open ball.
+
+Choose a positive integer $h$ supported on $\mathcal S$ so that
+\[
+ h\beta=u'+v'\theta+w'\theta^2
+\]
+has integral coefficients at these places. Set $D'=\det(v',w')$.
+The seed equations are \eqref{dots} with the constant $-1$ in
+the first equation replaced by $-h^2$, and
+\[
+ r=(|u'|^2+2n v'\cdot w')/h^2,\qquad
+ F=\N(u'+v'\theta+w'\theta^2)/h^3.
+\]
+Choose a positive integer $D'$ approximating the local determinants,
+and at each place multiply the first column by the ratio of $D'$
+to the local determinant. This preserves all required open
+conditions by taking the approximations sufficiently close.
+
+At any new prime $p\mid D'$ outside $\mathcal S$, choose a unit
+$j$ with $j^3-n$ a unit and a vector $w'$ with
+$R=|w'|^2=h^2/(j^3-n)$ and $\Ima((w')^3)$ a unit.
+At most six points of this norm conic are excluded, and the norm
+equation lifts. Set $a'=-Jw'/R+c w'$, $v'=jw'+D'a'$.
+Then $\det(a',w')=1$, and the dot products give
+\[
+ u'\cdot w'=-|v'|^2/2,\qquad
+ u'\cdot a'=j^2 w'\cdot a'+jD'|a'|^2/2 .
+\]
+Hence $u'$ is integral and reduces to
+$-j^2 w'/2-(3/2)c j^2 R Jw'$ modulo $p$.
+Thus $a=\Rea(F)$ is a cubic in $c$ modulo $p$ with a nonzero
+leading coefficient. Choose $c$ so $a$ is a unit.
+
+Write $\mathcal S'=\mathcal S\cup\{p:p\mid D'\}$.
+An integral matrix of determinant $D'$ can approximate these local
+matrices simultaneously. Let $g$ be the product over $\mathcal S'$
+of $p$ raised to the minimum valuation of an entry. Locally divide
+by $g$ and use a unit entry to diagonalize by determinant-one
+row and column operations. Thus each original matrix is locally
+$L_p\operatorname{diag}(g,D'/g)R_p$ with $L_p,R_p$ in
+$\SL_2(\Z_p)$. The two families can be approximated by
+matrices in $\SL_2(\Z)$ by CRT on elementary shears.
+Indeed these generate the local reductions by elimination,
+with signed swaps and diagonal scalings supplied by products of
+\[
+ \begin{pmatrix}1&c\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-1/c&1\end{pmatrix}
+ \begin{pmatrix}1&c\\0&1\end{pmatrix}
+ =\begin{pmatrix}0&c\\-1/c&0\end{pmatrix}
+\]
+for units $c$. Take each shear parameter zero at the other places.
+
+\subsection{Three parameters}
+Write the resulting integral matrix by rows $R_0,S_0$.
+Use the following rows with independent variables $I,J_1,T$:
+\[
+ R_1=R_0+NI S_0,\qquad S=S_0+NJ_1R_1,
+ \qquad R=R_1+NT S.
+\]
+Choose $N>0$ supported on $\mathcal S'$ and sufficiently
+divisible there. The resulting $r,a,b$ are integer polynomials
+in the three parameters and preserve the required local conditions.
+Indeed their initial values are integral at all primes since their
+only possible denominators divide powers of $2hD'$.
+The nonconstant coefficients gain a factor $N$ before division
+by the same fixed denominators. Geometrically the three shears
+give an isomorphism of open sets on $J_1\ne0$, since the two
+coefficients of $S$ in the original basis are $NJ_1,1+N^2IJ_1$
+and then $R$ determines $T$.
+
+For every $p\notin\mathcal S'$ the polynomial $a$ in $T$
+has a nonzero value modulo $p$ for every fixed $I,J_1$.
+To see this put $R_1=(a_0,b_0)$, $S=(c,e)$ and $s=NT$.
+Solving the dot products gives
+\begin{align*}
+ 2D'u'_1&=c((a_0+sc)^2+c^2)-e(h^2+n((b_0+se)^2+e^2)),\\
+ 2D'u'_2&=(b_0+se)(h^2+n((b_0+se)^2+e^2))
+ -(a_0+sc)((a_0+sc)^2+c^2).
+\end{align*}
+If $C=(c^3-ne^3)/(2D')\ne0$ modulo $p$, the leading terms
+of $u'_1,u'_2$ are $Cs^2,-Cs^3$ respectively.
+The term $-3u'_1(u'_2)^2/h^3$ gives a nonzero degree-eight
+coefficient in $a$. Otherwise $ce\ne0$, and the leading terms
+are $c^2s/e,-3c^2s^2/(2e)$. The same product gives a nonzero
+degree-five coefficient. Both degrees are smaller than $p$.
+
+\section{Irreducibility before specialization}\label{geometry}
+In this section the ground field is $\C$. We use the dimension
+theorem for fibers and the fact that a nonzero principal equation
+on a smooth irreducible variety has all its components of codimension
+one. Varieties below are restricted to the indicated nonempty open
+sets. To prove irreducibility of a polynomial we track generic
+reducedness as well as components.
+
+\subsection{The unrestricted matrix}
+On the four-dimensional space of pairs $v,w$ with $D\ne0$,
+the equation $P=0$ defines an irreducible, generically reduced
+threefold $\mathcal H$. To see this, use the splitting coordinates
+$a_j,b_j$ for $\alpha$ as above. This is an invertible linear
+change of the six components of $u,v,w$. The equations become
+\[
+ a_j b_j=Y-\lambda_j,\qquad \prod a_j+\prod b_j=0.
+\]
+Indeed the first three equations give \eqref{dots} by interpolation,
+and the last is $2P=0$. For $Y^3\ne n$, the equation for
+$m=\prod a_j$ is $m^2=n-Y^3$, giving an integral quadratic
+cover since $n-Y^3$ has simple zeros. The two invertible variables
+$a_1,a_2$ then determine all remaining coordinates by division.
+The determinant restriction removes only a proper closed set:
+up to a nonzero scalar the determinant is the cyclic sum
+$\sum(a_j b_{j+1}-a_{j+1} b_j)$, a combination of six distinct
+Laurent monomials in $a_1,a_2$ here. At $Y=\lambda_1$ both
+$a_1,b_1$ must vanish and the other two pairs have prescribed
+nonzero products. This gives dimension at most two, as at the
+other two roots. Thus there are no vertical components. This
+also shows $P$ is a nonzero function, since away from the section
+the product $m$ can vary freely.
+
+\subsection{The moving direction}
+First treat $(r,F)$ as an independent point of the smooth
+irreducible surface
+\[
+ \mathcal B=\{(r,a,b): a^2+b^2=r^3-n\ne0\}.
+\]
+The equation $P(t)=0$ on \eqref{line} with $t\ne0$ and $L\ne r$
+is irreducible and generically reduced. Indeed \eqref{inverse}
+identifies it with the space over $\mathcal H$ cut out by
+\[
+ Q|w-s(v-rw)|^2-1=0,\qquad sQ\ne0 .
+\]
+The forward and inverse formulas are regular on these opens.
+Every fiber has dimension at most one, because the equation in
+$r,s$ is a nonzero polynomial, equal to $-1$ at $r^3=n$.
+The generic fiber is integral. In fact the discriminant
+\eqref{disc} has an odd order at some root of $r^3=n$:
+$|v-rw|^2$ is a polynomial of degree at most two and cannot vanish
+identically as its three coefficients would force $D^2=0$
+by the Gram determinant identity. Thus the quadratic in $s$
+is irreducible over the rational function field in $r$.
+Its three coefficients have no common factor in $r$.
+Indeed a common root would have $Q\ne0$ and give both
+$|v-rw|^2=0$ and $w\cdot(v-rw)=0$, again implying $D=0$.
+This proves the generic fiber assertion by Gauss's lemma.
+No other component is possible, since a component over a proper
+subset of $\mathcal H$ would have dimension at most three
+whereas all components have dimension four.
+
+The section dominates $\mathcal B$. For generic $r,F,A,L$,
+\eqref{lead} gives degree six, and \eqref{endpoint} is nonzero
+at zero since $\kappa$ is free and $\Ima(F^3)\ne0$ generically.
+Thus there are roots with $t\ne0$. Replacing $A$ by $\kappa$
+on the open where \eqref{kappa} is invertible preserves the result.
+
+\subsection{Substitution of the seed matrices}
+We justify that substituting the three seed parameters cannot
+split this section. On the variety of seed matrices with
+determinant $D'\ne0$ fixed, the map to $(r,F)$ has geometric
+generic fiber an integral curve. For every point of $\mathcal B$
+the fiber has dimension at most one.
+
+To prove both facts, use splitting coordinates $a_j,b_j$ now
+for $\beta$, and write $c_j=r-\lambda_j$. Here all the $c_j$
+are nonzero. We have $a_j b_j=c_j$ and $m=\prod a_j$ prescribed
+and nonzero, namely one split component of $F$. The other component
+is $Q/m$. The determinant gives
+\[
+ \sum_{j\bmod3}(a_j b_{j+1}-a_{j+1} b_j)=C_0,
+\]
+where $C_0\ne0$ is a constant depending only on the roots,
+$h,D'$. This follows by expanding the determinant with rows
+$(1,a_j,b_j)$ and using the invertible evaluation matrix with rows
+$(1,\lambda_j,\lambda_j^2)$. The sum is nonconstant in $a_1,a_2$
+after eliminating $a_3$, just as for $\mathcal H$, proving the
+fiber dimension bound.
+
+Set $R=a_1/a_3$, $S=a_2/a_3$. Multiplying the determinant
+equation by $RS$ gives
+\begin{equation}\label{cubic}
+ c_2R^2-c_1S^2+c_3RS^2-c_2R+c_1S-c_3 R^2S-C_0RS=0 .
+\end{equation}
+Over an algebraic closure of the function field of $\mathcal B$
+this cubic has no line factor. Such a line would be $R=d$, $S=d$
+or $R-S=d$ by the top part. In the first case the constant and
+quadratic coefficients in $S$ require $d\in\{0,1\}$ and
+$d=c_1/c_3$ respectively. In the second case the requirements
+are $d\in\{0,1\}$ and $d=c_2/c_3$. Neither is possible.
+Substitution of $R=S+d$ forces $d=0$ or $1$ by the constant
+term. At zero the linear coefficient is $c_1-c_2\ne0$, and
+at one the quadratic coefficient is $c_2-c_1-c_3-C_0\ne0$
+because $r$ is transcendental. Hence the cubic is irreducible.
+
+It remains to adjoin $a_3$ with $a_3^3=m/(RS)$.
+On \eqref{cubic} the point $(0,1)$ has derivative $-c_1\ne0$
+in $S$, so $R$ is a uniformizer and $RS$ has a simple zero.
+The quotient has a simple pole, hence is not a cube.
+The monic equation gives an integral extension on the open
+$RS\ne0$: its quotient ring is free of rank three over the
+base ring and injects into the degree-three field extension.
+The remaining coordinates are recovered by division. This proves
+geometric integrality and in particular dominance of the seed map.
+
+There is also a bound needed for primitivity. On the seed matrix
+variety the locus $a=b=0$ has dimension at most one.
+Here $r^3=n$, say $r=\lambda_1$. Both $a_1,b_1$ vanish,
+while $a_2,a_3$ are nonzero with
+$c_3 a_2/a_3-c_2 a_3/a_2=C_0$.
+Cycling the roots accounts for all cases.
+
+Upon pulling the four-dimensional section of the preceding
+subsection back along the seed map, the generic fiber remains
+integral by geometric integrality and dominance over $\mathcal B$.
+Every fiber over the section has dimension at most one.
+Thus any additional component could have dimension at most four,
+whereas the pulled-back section is one equation in the
+six-dimensional space of seed matrices and $L,\kappa,t$.
+This proves irreducibility and generic reducedness.
+After the open change to $I,J_1,T$ we conclude that
+\begin{equation}\label{hilb}
+ P(t)\ \text{is irreducible in }\Q(I,J_1,T,\kappa,L)[t]
+ \text{ of degree six}.
+\end{equation}
+Indeed the section meets the open of the shear parametrization
+since for generic seed matrices and $L,\kappa$ there are nonzero
+roots in $t$. Generic reducedness gives multiplicity one and
+$P(0)$ is generically nonzero, so restricting to $t\ne0$
+lost no factor of positive degree in the function field.
+
+\section{Specializing in order}
+We use ordinary Hilbert irreducibility over $\Q$ in its integral
+specialization form: an irreducible polynomial over a rational
+function field in parameters admits a Zariski dense set of integral
+specializations retaining irreducibility and degree, in characteristic
+zero. We need only irreducibility over $\Q$, including with some
+variables left as indeterminates. For the latter application take
+a primitive polynomial representative over the polynomial ring
+in the variables left free, apply Hilbert irreducibility with those
+variables and $t$ as polynomial variables, then use Gauss's lemma.
+One may exclude the vanishing of finitely many nonzero polynomial
+expressions. An invertible rational affine change of a parameter
+preserves the hypotheses, hence permits integral progressions
+or fixed rational denominators. In the final application we also
+use an invertible fractional linear change, clearing denominators.
+For clarity, the version just used follows from
+\cite[Theorem 1.1]{hilbert} even in the presence of fixed prime
+divisors of the coefficients. Clear denominators and let $c$ be
+the positive gcd of all coefficients in the remaining polynomial
+variables taken over every integral parameter tuple.
+For each $p\mid c$ choose a tuple attaining the minimal valuation
+in some coefficient, combining the choices by CRT into a tuple
+$z_0$ modulo $m=c\prod_{p\mid c}p$. Substitute $z=z_0+mw$
+in the parameters and divide by $c$. This gives an integer
+polynomial because all nonconstant terms in $w$ gain a factor $m$.
+It has no fixed prime divisor of the coefficients: at primes
+dividing $c$ this is by construction and elsewhere the substitution
+is surjective modulo the prime. It remains irreducible over the
+rationals and is primitive, so the cited integral theorem applies.
+
+\subsection{Choosing a primitive seed}
+The bound for the locus $a=b=0$ above and the open isomorphism
+of the shears imply that $a,b$ are coprime in $\Q(I,J_1)[T]$.
+Otherwise a common factor of positive degree would give a
+two-dimensional component in the open set. A polynomial
+Bézout relation after clearing denominators gives
+\[
+ L_1a+L_2b=H_0(I,J_1)\ne0,\qquad L_1,L_2\in\Z[I,J_1,T].
+\]
+Specialize $I,J_1$ to integers by Hilbert irreducibility, retaining
+\eqref{hilb} over the remaining variables, with $J_1H_0\ne0$.
+For every prime outside $\mathcal S'$ dividing this value of $H_0$,
+choose $T$ modulo the prime to keep $a$ nonzero, possible by the
+degree calculation. Specialize $T$ to an integer in the resulting
+progression, again preserving irreducibility.
+The values $r,a,b$ are now integers and $\gcd(a,b)=1$.
+Indeed the other primes outside $\mathcal S'$ are excluded by
+the Bézout relation, and inside $\mathcal S'$ either $Q$ is a
+unit or $a$ is a unit. Moreover $Q>0$ and $r>0$ by the norm
+identity. We can and do avoid $ab=0$ in specialization, since
+the seed map is dominant. Thus $\Rea(F^3)\ne0$ and
+$\Ima(F^3)\ne0$ as 3 is not a rational square.
+
+\subsection{Handling primes of the seed norm}
+Recall that $Q$ is a unit at all primes in $\mathcal S$.
+At a prime $p\mid Q$ the primitivity of $F$ implies that
+$p$ splits in the Gaussian algebra. Write $e=v_p(Q)$ and
+choose the embedding at which $\bar F$ has valuation $e$
+and $F$ is a unit. In particular $p\nmid6n$ and $p\nmid r$.
+In this embedding $\N(\gamma+i\kappa)$ has a simple root
+modulo $p$ at $i\kappa=-3r^2/2$. Indeed the three values
+of $\gamma$ at the roots of $\theta^3=n$ in the algebraic
+closure of the residue field are $3r^2/2,-3r^2/2,-3r^2/2$,
+the first at $\theta=r$. Let $\lambda$ be the lift of that
+root of $\theta^3=n$ and set
+$i\kappa_*=-\gamma(\lambda)$. Take
+\[
+ \kappa=\kappa_*+p^{3e}j\quad (j\in\Z_p)
+\]
+locally. By \eqref{endpoint} both split components of $P(0)+iZ(0)$
+are now integral. The first is affine with nonzero slope in
+$j$ modulo $p$ by the simple derivative after division by
+$\bar F^3$. The second is constant modulo $p$ since its
+denominator is a unit. Choose $j$ so that $P(0)$ is a unit.
+Also $Y(0)$ is integral, either by \eqref{identity} or by
+$\kappa_*^2=-r^4/4-2rn+Q\lambda$.
+
+We specialize $\kappa$ integral at every odd prime, with a
+possible power of two in its denominator. Besides the conditions
+at $\mathcal S$ and the primes dividing $Q$, require it to be
+a unit at all odd primes outside these sets dividing
+\[
+ C=\Rea(F^3)\,\N(\gamma).
+\]
+Here $C$ is a nonzero rational number integral outside two:
+$\gamma\ne0$ in the cubic field over $\Q$ since $n$
+has 2-adic valuation one and so is not a cube.
+All these requirements and the 2-adic approximation give
+an affine progression by CRT. Apply Hilbert irreducibility on
+that progression, retaining irreducibility over $\Q(L)$ and
+avoiding $\kappa=0$ and $P(0)=0$. This last avoidance is
+possible by the cubic term in \eqref{endpoint}. Thus $Y(0),P(0),Z(0)$
+are integral at all odd primes and satisfy \eqref{localx}
+at the odd primes of $\mathcal S$.
+
+\subsection{Choosing the direction}
+Let $\mathcal T$ be the finite set of primes outside
+$\mathcal S$ at which $P(0)$ is not a unit. These primes
+do not divide $Q$. At every $p\in\mathcal T$ we have
+$\kappa\not\equiv0\pmod p$. Otherwise
+$P(0)\equiv C/Q^3\pmod p$, contrary to the imposed conditions.
+
+At such a prime vary $L$ modulo $p$. The expression
+\[
+ A=\frac{\kappa(L-r)}{(3r^2/2)(L-r)+Q}
+\]
+is an invertible fractional linear function. Exclude $L=r$,
+its possible pole, and the at most three roots of $L^3=n$.
+Also exclude $|\delta|^2=0$ and $\Ima(\delta^3)=0$.
+The latter two tests exclude at most two and three further
+values respectively: $|\delta|^2=Q(A^2+1)$ and
+$\Ima((AF+JF)^3)$ is nonzero as a polynomial modulo $p$,
+since its coefficients include $\Ima(F^3)$ and $-\Rea(F^3)$
+and $Q$ is a unit. There are at most ten exclusions and $p>13$.
+This makes the three polynomials $Y,P,Z$ integral at $p$ by
+\eqref{line}--\eqref{uorig}, with $[t^6]P$ a unit.
+Keep these choices as open conditions on $L$, along with the
+previous approximation at two.
+
+We want a positive leading coefficient for $P$. Over the reals,
+as $L$ tends to $r$ we have $A\to0$ and
+$\Ima(\delta^3)\to-\Rea(F^3)\ne0$,
+$\Rea(\delta^3)\to\Ima(F^3)\ne0$.
+The sign of $H$ changes across $r$ since $Q>0$.
+Choose a rational $L_*$ in an open interval where
+$[t^6]P>0$ and $[t^6]Z\ne0$.
+Select $L=L_*+1/(c+Nj)$ for a rational $c$ and positive
+integer $N$ chosen as follows. In each of the finitely many
+specified local open sets take a point $L_p\ne L_*$.
+Approximate $(L_p-L_*)^{-1}$ simultaneously by $c$, and take
+$N$ sufficiently divisible there so every integral $j$ preserves
+the local conditions. This is ordinary rational approximation at
+finitely many finite primes by CRT after clearing denominators.
+As $|j|$ tends to infinity the real condition holds also.
+Apply Hilbert irreducibility after this invertible parameter change
+to fix such an $L$, so that $P(t)\in\Q[t]$ is irreducible of
+degree six. The values \eqref{endpoint} are unchanged.
+
+\section{The final progression}
+All coefficients of $Y,P,Z$ are now rational. Choose a progression
+$t=t_0+Kj$, $j\in\Z$, allowing a power of two in the denominator
+of $t_0$. At two approximate the chosen local $t$. At the odd
+primes in $\mathcal S$ approximate zero. At every other prime
+occurring in a coefficient denominator approximate zero also.
+Take $K$ a positive integer supported on precisely these primes,
+with sufficiently large exponents. These choices make
+\[
+ Y(t_0+Kj),\qquad Z(t_0+Kj),\qquad
+ f(j)=P(t_0+Kj)/x^2
+\]
+integer polynomials. Indeed the constant terms are integral at
+each of the specified places by continuity from the chosen value,
+and the nonconstant coefficients acquire arbitrarily high local
+valuations from $K$. Elsewhere all data are integral with $x$
+a unit. The same choices preserve \eqref{localx} throughout and
+give $f(j)\equiv1\pmod M$.
+
+At every prime in $\mathcal S$, $f$ always has unit value.
+The same holds at any additional coefficient denominator prime
+since the set $\mathcal T$ was made disjoint from those primes
+and the approximation to zero may be arbitrarily close.
+At other primes outside $\mathcal T$ the variable $t$ can be
+made zero modulo $p$, giving a unit. At $p\in\mathcal T$ the
+polynomial $P$ has degree six modulo $p$, so has a nonzero
+value, and all residues of $t$ are attained since $p\nmid K$.
+This proves that $f$ has no fixed prime divisor. Thus it is
+primitive and irreducible in $\Z[j]$. Its leading coefficient
+is positive.
+
+Richert's theorem on almost-prime polynomial values, as stated
+in \cite[p.~1]{richert}, gives infinitely many positive arguments
+with $\Omega(f(j))\le6+1$, counting multiplicity. Set
+$d=f(j)$, $y=Y(t_0+Kj)$, $z=|Z(t_0+Kj)|$. All three tend to
+infinity by the leading terms and \eqref{identity}.
+The choice of $\mathcal S$ gives the claimed coprimality and
+prime exclusions. Since $x$ could be arbitrarily large,
+this proves Theorem~\ref{result}.
+
+\paragraph{An example.}
+For $n=2$, take $r=3$, $Q=25$, $F=(-3,-4)$, $A=-5$,
+$\delta=(19,17)$, $L=28$ and $t=49/50$. The line gives
+\begin{align*}
+ x&=11, & d&=2279523406229516143,\\
+ y&=48571630250283, & z&=196245738211972917624.
+\end{align*}
+Here $P=x^2d$, $d$ is prime and $d\equiv1\bmod 18$.
+The accompanying script \texttt{check\_seven.py} verifies these
+values, including primality by multiplicative orders, and checks
+several of the polynomial identities and local calculations.
+
+\paragraph{Limitation.}
+A square value $d$ would suffice, but the argument does not force
+any of the prime exponents to be even. The irreducible sextic
+defines a smooth projective hyperelliptic curve of genus two
+after completing $s^2=f(j)$. Varying the seed, direction and
+progression changes this curve. The original integral existence
+assertion for every $n$ remains unresolved here.
+
+\begin{thebibliography}{9}
+\bibitem{hilbert}
+A. Bodin, P. Dèbes, J. König and S. Najib,
+\href{https://arxiv.org/abs/2009.07254}{arXiv:2009.07254},
+Theorem 1.1.
+\bibitem{richert}
+H.-E. Richert, Theorem 6 (1969), as quoted in the introduction
+to A. J. Irving,
+\href{https://arxiv.org/abs/1410.3333}{arXiv:1410.3333}, p.~1.
+We use integer inputs.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,83}
+\definecolor{link}{RGB}{14,94,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,pdftitle={A restriction on induction by rational identities},pdfauthor={skatefunktion}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}OEIS A266004}
+\fancyhead[R]{\small\color{ink}Research draft \enspace / \enspace skatefunktion}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\SL}{\operatorname{SL}}
+\title{\color{ink}\bfseries A restriction on induction by rational identities}
+\author{skatefunktion}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent Write $F(x,y,z)=y^3-x^4-z^2$. A possible induction strategy
+would start with a solution at a smaller positive integer $m$ and
+apply a formula to obtain a solution at $n$. We investigate
+identities of the form
+\begin{equation}\label{identity}
+ F(H(x,y,z))=L(F(x,y,z)),\qquad L\in\Q(T)
+\end{equation}
+with $L$ nonconstant. The obstruction below applies even to rational
+functions of the level $T$, with poles allowed. It concerns specific
+maps on entire complex fibers, so it does not decide representability
+of any individual integer.
+
+\begin{theorem}\label{main}
+Let $X_t=\{F=t\}\subset\C^3$. Suppose $H$ is a rational map from
+$\C^3$ to $\C^3$ satisfying \eqref{identity}, regular on $F^{-1}(U)$
+for some nonempty Zariski open $U\subset\C$ on which $t,L(t)$
+are finite and nonzero. For example, the coordinates of $H$
+may be polynomials divided by polynomials in $F$.
+Suppose at one $t\in U$ the induced map
+\[
+ (H_t)_*:H_2(X_t,\C)\longrightarrow H_2(X_{L(t)},\C)
+\]
+is nonzero. Then
+\[
+ L(T)=cT^r G(T)^3,\qquad c\in\Q^\times,\quad
+ G\in\Q(T)^\times,\quad r\in\Z,\quad 3\nmid r.
+\]
+If the induced map is invertible, then we can instead write
+$L(T)=cT^rG(T)^{12}$ with $\gcd(r,12)=1$. Invertibility holds
+in particular if one such fiber map $H_t$ is proper with finite fibers.
+\end{theorem}
+
+\begin{proposition}\label{prime}
+Fix any finite list of rules as in Theorem~\ref{main}, each with
+nonzero induced map. Only finitely many primes $p$ can be obtained
+as $p=L(m)$ from integers $0<m<p$, even allowing the rule to depend
+on the input.
+\end{proposition}
+\begin{proof}
+Exclude primes dividing the numerator or denominator of any
+constant $c$. Since $p\nmid m$, the $p$-adic valuation of
+$c m^r G(m)^3$ is a multiple of three whenever this expression
+is finite and nonzero. It cannot equal the valuation of $p$.
+\end{proof}
+
+Thus any induction that reaches all new primes by a finite list of
+these rational identities must include a rule killing all the middle
+homology or leaving the regularity hypotheses. An identity with
+$L(T)=T+1$ must kill all the middle homology. These conclusions
+allow maps factoring through the level $F$ itself, unrestricted
+case-dependent constructions, and methods using selected points
+or divisibility on proper subsets of the fibers.
+
+\section*{The action of a loop}
+The complex linear change $(a,b,c)=(iz,y,e^{\pi i/4}x)$ puts $F$
+in the form $a^2+b^3+c^4$. For $t\ne0$ the fiber is a smooth
+complex surface. A choice of twelfth root of $t$ identifies
+$X_1$ with $X_t$ by multiplying the coordinates respectively by
+$t^{1/2},t^{1/3},t^{1/4}$. A positive loop around zero changes the
+identification by
+\[
+ M(a,b,c)=(\zeta_2 a,\zeta_3 b,\zeta_4 c),
+ \qquad \zeta_j=\exp(2\pi i/j).
+\]
+We compute its action directly. For a point of $X_1$ write
+$u=(a^2,b^3,c^4)$ and set
+\[
+ v_i=\frac{\max(0,\mathrm{Re}\,u_i)}
+ {\sum_j\max(0,\mathrm{Re}\,u_j)} .
+\]
+The denominator is at least one because $\sum u_i=1$.
+The deformation $u_i\mapsto(1-s)u_i+sv_i$ for $0\le s\le1$
+lifts to $X_1$. For a nonzero coordinate $q$ with $q^j=u_i$,
+multiply $q$ by the principal $j$-th root of
+$1-s+sv_i/u_i$, using zero at zero. This lies over the closed
+right half-plane, since $\mathrm{Re}(v_i/u_i)\ge0$.
+The multiplier is bounded by one because $v_i\le |u_i|$.
+Leaving zero coordinates at zero is therefore continuous.
+The result is an $M$-equivariant deformation retraction onto
+the locus where all three powers are real and nonnegative.
+
+This locus is the join of the three sets of second, third and
+fourth roots of unity. Its triangles are indexed by one choice
+from each set with barycentric coordinates $u_i$. A face omits the
+choice whose coordinate vanishes. In particular the fiber is
+connected. With the same order of vertices on each triangle, a
+two-chain is a cycle exactly when its coefficient array sums to
+zero in each index separately. There are no three-simplices.
+Thus $H_2$ is the tensor product of the three zero-sum subspaces
+of dimensions $1,2,3$. Cyclic permutation of each set acts on its
+zero-sum subspace with all nontrivial roots of unity of that order
+as eigenvalues. The six eigenvalues of $M_*$ are consequently
+\[
+ \zeta_{12}^j,\qquad j\in\{1,4,5,7,8,11\}.
+\]
+Every eigenvalue has order three or twelve.
+
+\section*{Local orders of the rational function}
+Choose a base point in $U$ and identifications with $X_1$ as above,
+and let $A$ denote the resulting linear map on $H_2(X_1,\C)$.
+Along any path in $U$ continue the two twelfth roots for the source
+and target. In these identifications the maps on the fixed surface
+vary by homotopy, so the induced matrix remains constant.
+For a loop with winding numbers $j$ around zero in the source
+and $l$ around zero after applying $L$, this gives
+\[
+ A M_*^j=M_*^l A .
+\]
+The same argument identifies the ranks at all points of $U$,
+which is a plane minus finitely many points.
+
+For any nonzero zero or pole $\alpha$ of $L$, take a small positive
+loop around $\alpha$, connected to the base point by a path and
+its reverse. Then $j=0$ and $l=\operatorname{ord}_{\alpha} L$.
+Since $A\ne0$, some eigenvalue of $M_*$ raised to the power $l$
+must equal one. Thus $3\mid l$. If $A$ is invertible then all
+eigenvalues give one, so $12\mid l$.
+
+A loop around zero gives $j=1$, $l=r=\operatorname{ord}_0 L$.
+If $3\mid r$ then every eigenvalue of $M_*^r$ has order dividing
+four. The spectra would be disjoint, forcing $A=0$ by diagonalization.
+If $A$ is invertible the two matrices are similar, so the presence
+of an eigenvalue of order twelve forces $\gcd(r,12)=1$.
+Factoring the numerator and denominator over $\Q$, the orders just
+computed give the asserted expression over $\Q$.
+
+\section*{Proper maps and a stronger polynomial case}
+We use ordinary and compactly supported cohomology of smooth complex
+surfaces, both with complex coefficients. The standard duality
+between $H^2$ and $H_c^2$ here follows from
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Poincar\'e
+duality for orientable manifolds, Hatcher, \emph{Algebraic Topology},
+Section 3.3} and the finite-dimensional calculation above.
+
+A proper holomorphic map $h$ with finite fibers between two of
+these smooth fibers has positive degree. There
+is a point of full complex rank since the constant rank theorem
+at a point of maximal rank would give a positive-dimensional fiber
+if that rank were smaller than two. A regular value in the resulting
+open image has a nonempty finite preimage, all local signs positive.
+For a compactly supported class $\beta\in H_c^2$ and ordinary
+$\gamma\in H^2$ on the target we have
+\[
+ \int h^*\beta\smile h^*\gamma=\deg(h)\int\beta\smile\gamma .
+\]
+Indeed the product has compact support and the degree formula in
+top degree follows by taking a representative supported in a small
+ball about that regular value and summing the local degrees.
+Duality gives injectivity on both cohomology groups. Equal finite
+dimensions then give the asserted invertibility on $H_2$.
+This proves Theorem~\ref{main}.
+
+\begin{proposition}
+If $H$ is a polynomial map proper with finite fibers on all of
+$\C^3$, then $L(T)=cT^r$ with $r>0$ coprime to twelve.
+\end{proposition}
+\begin{proof}
+The composition $L(F)$ has no poles at finite levels since $F$
+is surjective and $F(H)$ is a polynomial. Hence $L$ is a polynomial,
+and Theorem~\ref{main} applies on the smooth fibers away from its zeros.
+Suppose $L(\alpha)=0$ for some $\alpha\ne0$. For $t$ close to
+$\alpha$, identify the source fibers with $X_\alpha$ using a
+continuous choice of the twelfth root of $t/\alpha$.
+
+Take a nonzero class in $H_c^2(X_1)$ supported on a compact set $K$.
+For $t\ne\alpha$ sufficiently close to $\alpha$, transport the
+class to $X_{L(t)}$ by the weighted scaling above. Its support
+shrinks to the origin as $t\to\alpha$. In the source the pullback
+is then supported in any prescribed union of disjoint small coordinate
+balls around the finite set $H^{-1}(0)\cap X_\alpha$. Indeed a
+sequence outside these balls mapping into the shrinking supports
+would have a convergent subsequence by properness, with limit
+in that finite set. But $H_c^2$ of a union of finitely many disjoint
+real four-balls is zero. By extension from this open set the pulled
+back class vanishes, contradicting injectivity on compactly supported
+cohomology. This excludes every nonzero root.
+\end{proof}
+\end{document}
